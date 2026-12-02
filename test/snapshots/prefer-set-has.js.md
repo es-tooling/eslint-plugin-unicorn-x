@@ -12,7 +12,42 @@ exports[`invalid(0): 'const a: Array<\\'foo\\' | \\'bar\\'> = […' > Code 1`] =
 "
 `;
 
+exports[`invalid(0): 'const a: Array<\\'foo\\' | \\'bar\\'> = […' > Code 2`] = `
+"
+  1 | const a: Array<'foo' | 'bar'> = ['foo', 'bar']
+  2 |
+  3 | for (let i = 0; i < 3; i++) {
+  4 | 	if (a.includes(someString)) {
+  5 | 		console.log(123)
+  6 | 	}
+  7 | }
+"
+`;
+
 exports[`invalid(0): 'const a: Array<\\'foo\\' | \\'bar\\'> = […' > Error 1/1 1`] = `
+"
+> 1 | const a: Array<'foo' | 'bar'> = ['foo', 'bar']
+    |       ^^^^^^^^^^^^^^^^^^^^^^^ \`a\` should be a \`Set\`, and use \`a.has()\` to check existence or non-existence.
+  2 |
+  3 | for (let i = 0; i < 3; i++) {
+  4 | 	if (a.includes(someString)) {
+  5 | 		console.log(123)
+  6 | 	}
+  7 | }
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Switch \`a\` to \`Set\`.
+  1 | const a: Array<'foo' | 'bar'> = new Set(['foo', 'bar'])
+  2 |
+  3 | for (let i = 0; i < 3; i++) {
+  4 | 	if (a.has(someString)) {
+  5 | 		console.log(123)
+  6 | 	}
+  7 | }
+"
+`;
+
+exports[`invalid(0): 'const a: Array<\\'foo\\' | \\'bar\\'> = […' > Error 1/1 2`] = `
 "
 > 1 | const a: Array<'foo' | 'bar'> = ['foo', 'bar']
     |       ^^^^^^^^^^^^^^^^^^^^^^^ \`a\` should be a \`Set\`, and use \`a.has()\` to check existence or non-existence.
@@ -897,35 +932,7 @@ exports[`invalid(24): 'const foo = Array.of(1, 2);\\nfunction…' > Output 1`] =
 "
 `;
 
-exports[`invalid(25): 'const foo = bar.concat();\\nfunction u…' > Code 1`] = `
-"
-  1 | const foo = bar.concat();
-  2 | function unicorn() {
-  3 | 	return foo.includes(1);
-  4 | }
-"
-`;
-
-exports[`invalid(25): 'const foo = bar.concat();\\nfunction u…' > Error 1/1 1`] = `
-"
-> 1 | const foo = bar.concat();
-    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
-  2 | function unicorn() {
-  3 | 	return foo.includes(1);
-  4 | }
-"
-`;
-
-exports[`invalid(25): 'const foo = bar.concat();\\nfunction u…' > Output 1`] = `
-"
-  1 | const foo = new Set(bar.concat());
-  2 | function unicorn() {
-  3 | 	return foo.has(1);
-  4 | }
-"
-`;
-
-exports[`invalid(26): 'const foo = bar.copyWithin();\\nfuncti…' > Code 1`] = `
+exports[`invalid(25): 'const foo = bar.copyWithin();\\nfuncti…' > Code 1`] = `
 "
   1 | const foo = bar.copyWithin();
   2 | function unicorn() {
@@ -934,7 +941,7 @@ exports[`invalid(26): 'const foo = bar.copyWithin();\\nfuncti…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(26): 'const foo = bar.copyWithin();\\nfuncti…' > Error 1/1 1`] = `
+exports[`invalid(25): 'const foo = bar.copyWithin();\\nfuncti…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.copyWithin();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -944,7 +951,7 @@ exports[`invalid(26): 'const foo = bar.copyWithin();\\nfuncti…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(26): 'const foo = bar.copyWithin();\\nfuncti…' > Output 1`] = `
+exports[`invalid(25): 'const foo = bar.copyWithin();\\nfuncti…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.copyWithin());
   2 | function unicorn() {
@@ -953,7 +960,7 @@ exports[`invalid(26): 'const foo = bar.copyWithin();\\nfuncti…' > Output 1`] =
 "
 `;
 
-exports[`invalid(27): 'const foo = bar.fill();\\nfunction uni…' > Code 1`] = `
+exports[`invalid(26): 'const foo = bar.fill();\\nfunction uni…' > Code 1`] = `
 "
   1 | const foo = bar.fill();
   2 | function unicorn() {
@@ -962,7 +969,7 @@ exports[`invalid(27): 'const foo = bar.fill();\\nfunction uni…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(27): 'const foo = bar.fill();\\nfunction uni…' > Error 1/1 1`] = `
+exports[`invalid(26): 'const foo = bar.fill();\\nfunction uni…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.fill();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -972,7 +979,7 @@ exports[`invalid(27): 'const foo = bar.fill();\\nfunction uni…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(27): 'const foo = bar.fill();\\nfunction uni…' > Output 1`] = `
+exports[`invalid(26): 'const foo = bar.fill();\\nfunction uni…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.fill());
   2 | function unicorn() {
@@ -981,7 +988,7 @@ exports[`invalid(27): 'const foo = bar.fill();\\nfunction uni…' > Output 1`] =
 "
 `;
 
-exports[`invalid(28): 'const foo = bar.filter();\\nfunction u…' > Code 1`] = `
+exports[`invalid(27): 'const foo = bar.filter();\\nfunction u…' > Code 1`] = `
 "
   1 | const foo = bar.filter();
   2 | function unicorn() {
@@ -990,7 +997,7 @@ exports[`invalid(28): 'const foo = bar.filter();\\nfunction u…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(28): 'const foo = bar.filter();\\nfunction u…' > Error 1/1 1`] = `
+exports[`invalid(27): 'const foo = bar.filter();\\nfunction u…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.filter();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1000,7 +1007,7 @@ exports[`invalid(28): 'const foo = bar.filter();\\nfunction u…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(28): 'const foo = bar.filter();\\nfunction u…' > Output 1`] = `
+exports[`invalid(27): 'const foo = bar.filter();\\nfunction u…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.filter());
   2 | function unicorn() {
@@ -1009,7 +1016,7 @@ exports[`invalid(28): 'const foo = bar.filter();\\nfunction u…' > Output 1`] =
 "
 `;
 
-exports[`invalid(29): 'const foo = bar.flat();\\nfunction uni…' > Code 1`] = `
+exports[`invalid(28): 'const foo = bar.flat();\\nfunction uni…' > Code 1`] = `
 "
   1 | const foo = bar.flat();
   2 | function unicorn() {
@@ -1018,7 +1025,7 @@ exports[`invalid(29): 'const foo = bar.flat();\\nfunction uni…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(29): 'const foo = bar.flat();\\nfunction uni…' > Error 1/1 1`] = `
+exports[`invalid(28): 'const foo = bar.flat();\\nfunction uni…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.flat();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1028,7 +1035,7 @@ exports[`invalid(29): 'const foo = bar.flat();\\nfunction uni…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(29): 'const foo = bar.flat();\\nfunction uni…' > Output 1`] = `
+exports[`invalid(28): 'const foo = bar.flat();\\nfunction uni…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.flat());
   2 | function unicorn() {
@@ -1037,7 +1044,7 @@ exports[`invalid(29): 'const foo = bar.flat();\\nfunction uni…' > Output 1`] =
 "
 `;
 
-exports[`invalid(30): 'const foo = bar.flatMap();\\nfunction …' > Code 1`] = `
+exports[`invalid(29): 'const foo = bar.flatMap();\\nfunction …' > Code 1`] = `
 "
   1 | const foo = bar.flatMap();
   2 | function unicorn() {
@@ -1046,7 +1053,7 @@ exports[`invalid(30): 'const foo = bar.flatMap();\\nfunction …' > Code 1`] = `
 "
 `;
 
-exports[`invalid(30): 'const foo = bar.flatMap();\\nfunction …' > Error 1/1 1`] = `
+exports[`invalid(29): 'const foo = bar.flatMap();\\nfunction …' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.flatMap();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1056,7 +1063,7 @@ exports[`invalid(30): 'const foo = bar.flatMap();\\nfunction …' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(30): 'const foo = bar.flatMap();\\nfunction …' > Output 1`] = `
+exports[`invalid(29): 'const foo = bar.flatMap();\\nfunction …' > Output 1`] = `
 "
   1 | const foo = new Set(bar.flatMap());
   2 | function unicorn() {
@@ -1065,7 +1072,7 @@ exports[`invalid(30): 'const foo = bar.flatMap();\\nfunction …' > Output 1`] =
 "
 `;
 
-exports[`invalid(31): 'const foo = bar.map();\\nfunction unic…' > Code 1`] = `
+exports[`invalid(30): 'const foo = bar.map();\\nfunction unic…' > Code 1`] = `
 "
   1 | const foo = bar.map();
   2 | function unicorn() {
@@ -1074,7 +1081,7 @@ exports[`invalid(31): 'const foo = bar.map();\\nfunction unic…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(31): 'const foo = bar.map();\\nfunction unic…' > Error 1/1 1`] = `
+exports[`invalid(30): 'const foo = bar.map();\\nfunction unic…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.map();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1084,7 +1091,7 @@ exports[`invalid(31): 'const foo = bar.map();\\nfunction unic…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(31): 'const foo = bar.map();\\nfunction unic…' > Output 1`] = `
+exports[`invalid(30): 'const foo = bar.map();\\nfunction unic…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.map());
   2 | function unicorn() {
@@ -1093,7 +1100,7 @@ exports[`invalid(31): 'const foo = bar.map();\\nfunction unic…' > Output 1`] =
 "
 `;
 
-exports[`invalid(32): 'const foo = bar.reverse();\\nfunction …' > Code 1`] = `
+exports[`invalid(31): 'const foo = bar.reverse();\\nfunction …' > Code 1`] = `
 "
   1 | const foo = bar.reverse();
   2 | function unicorn() {
@@ -1102,7 +1109,7 @@ exports[`invalid(32): 'const foo = bar.reverse();\\nfunction …' > Code 1`] = `
 "
 `;
 
-exports[`invalid(32): 'const foo = bar.reverse();\\nfunction …' > Error 1/1 1`] = `
+exports[`invalid(31): 'const foo = bar.reverse();\\nfunction …' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.reverse();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1112,7 +1119,7 @@ exports[`invalid(32): 'const foo = bar.reverse();\\nfunction …' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(32): 'const foo = bar.reverse();\\nfunction …' > Output 1`] = `
+exports[`invalid(31): 'const foo = bar.reverse();\\nfunction …' > Output 1`] = `
 "
   1 | const foo = new Set(bar.reverse());
   2 | function unicorn() {
@@ -1121,35 +1128,7 @@ exports[`invalid(32): 'const foo = bar.reverse();\\nfunction …' > Output 1`] =
 "
 `;
 
-exports[`invalid(33): 'const foo = bar.slice();\\nfunction un…' > Code 1`] = `
-"
-  1 | const foo = bar.slice();
-  2 | function unicorn() {
-  3 | 	return foo.includes(1);
-  4 | }
-"
-`;
-
-exports[`invalid(33): 'const foo = bar.slice();\\nfunction un…' > Error 1/1 1`] = `
-"
-> 1 | const foo = bar.slice();
-    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
-  2 | function unicorn() {
-  3 | 	return foo.includes(1);
-  4 | }
-"
-`;
-
-exports[`invalid(33): 'const foo = bar.slice();\\nfunction un…' > Output 1`] = `
-"
-  1 | const foo = new Set(bar.slice());
-  2 | function unicorn() {
-  3 | 	return foo.has(1);
-  4 | }
-"
-`;
-
-exports[`invalid(34): 'const foo = bar.sort();\\nfunction uni…' > Code 1`] = `
+exports[`invalid(32): 'const foo = bar.sort();\\nfunction uni…' > Code 1`] = `
 "
   1 | const foo = bar.sort();
   2 | function unicorn() {
@@ -1158,7 +1137,7 @@ exports[`invalid(34): 'const foo = bar.sort();\\nfunction uni…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(34): 'const foo = bar.sort();\\nfunction uni…' > Error 1/1 1`] = `
+exports[`invalid(32): 'const foo = bar.sort();\\nfunction uni…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.sort();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1168,7 +1147,7 @@ exports[`invalid(34): 'const foo = bar.sort();\\nfunction uni…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(34): 'const foo = bar.sort();\\nfunction uni…' > Output 1`] = `
+exports[`invalid(32): 'const foo = bar.sort();\\nfunction uni…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.sort());
   2 | function unicorn() {
@@ -1177,7 +1156,7 @@ exports[`invalid(34): 'const foo = bar.sort();\\nfunction uni…' > Output 1`] =
 "
 `;
 
-exports[`invalid(35): 'const foo = bar.splice();\\nfunction u…' > Code 1`] = `
+exports[`invalid(33): 'const foo = bar.splice();\\nfunction u…' > Code 1`] = `
 "
   1 | const foo = bar.splice();
   2 | function unicorn() {
@@ -1186,7 +1165,7 @@ exports[`invalid(35): 'const foo = bar.splice();\\nfunction u…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(35): 'const foo = bar.splice();\\nfunction u…' > Error 1/1 1`] = `
+exports[`invalid(33): 'const foo = bar.splice();\\nfunction u…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.splice();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1196,7 +1175,7 @@ exports[`invalid(35): 'const foo = bar.splice();\\nfunction u…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(35): 'const foo = bar.splice();\\nfunction u…' > Output 1`] = `
+exports[`invalid(33): 'const foo = bar.splice();\\nfunction u…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.splice());
   2 | function unicorn() {
@@ -1205,7 +1184,7 @@ exports[`invalid(35): 'const foo = bar.splice();\\nfunction u…' > Output 1`] =
 "
 `;
 
-exports[`invalid(36): 'const foo = bar.toReversed();\\nfuncti…' > Code 1`] = `
+exports[`invalid(34): 'const foo = bar.toReversed();\\nfuncti…' > Code 1`] = `
 "
   1 | const foo = bar.toReversed();
   2 | function unicorn() {
@@ -1214,7 +1193,7 @@ exports[`invalid(36): 'const foo = bar.toReversed();\\nfuncti…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(36): 'const foo = bar.toReversed();\\nfuncti…' > Error 1/1 1`] = `
+exports[`invalid(34): 'const foo = bar.toReversed();\\nfuncti…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.toReversed();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1224,7 +1203,7 @@ exports[`invalid(36): 'const foo = bar.toReversed();\\nfuncti…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(36): 'const foo = bar.toReversed();\\nfuncti…' > Output 1`] = `
+exports[`invalid(34): 'const foo = bar.toReversed();\\nfuncti…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.toReversed());
   2 | function unicorn() {
@@ -1233,7 +1212,7 @@ exports[`invalid(36): 'const foo = bar.toReversed();\\nfuncti…' > Output 1`] =
 "
 `;
 
-exports[`invalid(37): 'const foo = bar.toSorted();\\nfunction…' > Code 1`] = `
+exports[`invalid(35): 'const foo = bar.toSorted();\\nfunction…' > Code 1`] = `
 "
   1 | const foo = bar.toSorted();
   2 | function unicorn() {
@@ -1242,7 +1221,7 @@ exports[`invalid(37): 'const foo = bar.toSorted();\\nfunction…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(37): 'const foo = bar.toSorted();\\nfunction…' > Error 1/1 1`] = `
+exports[`invalid(35): 'const foo = bar.toSorted();\\nfunction…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.toSorted();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1252,7 +1231,7 @@ exports[`invalid(37): 'const foo = bar.toSorted();\\nfunction…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(37): 'const foo = bar.toSorted();\\nfunction…' > Output 1`] = `
+exports[`invalid(35): 'const foo = bar.toSorted();\\nfunction…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.toSorted());
   2 | function unicorn() {
@@ -1261,7 +1240,7 @@ exports[`invalid(37): 'const foo = bar.toSorted();\\nfunction…' > Output 1`] =
 "
 `;
 
-exports[`invalid(38): 'const foo = bar.toSpliced();\\nfunctio…' > Code 1`] = `
+exports[`invalid(36): 'const foo = bar.toSpliced();\\nfunctio…' > Code 1`] = `
 "
   1 | const foo = bar.toSpliced();
   2 | function unicorn() {
@@ -1270,7 +1249,7 @@ exports[`invalid(38): 'const foo = bar.toSpliced();\\nfunctio…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(38): 'const foo = bar.toSpliced();\\nfunctio…' > Error 1/1 1`] = `
+exports[`invalid(36): 'const foo = bar.toSpliced();\\nfunctio…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.toSpliced();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1280,7 +1259,7 @@ exports[`invalid(38): 'const foo = bar.toSpliced();\\nfunctio…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(38): 'const foo = bar.toSpliced();\\nfunctio…' > Output 1`] = `
+exports[`invalid(36): 'const foo = bar.toSpliced();\\nfunctio…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.toSpliced());
   2 | function unicorn() {
@@ -1289,7 +1268,7 @@ exports[`invalid(38): 'const foo = bar.toSpliced();\\nfunctio…' > Output 1`] =
 "
 `;
 
-exports[`invalid(39): 'const foo = bar.with();\\nfunction uni…' > Code 1`] = `
+exports[`invalid(37): 'const foo = bar.with();\\nfunction uni…' > Code 1`] = `
 "
   1 | const foo = bar.with();
   2 | function unicorn() {
@@ -1298,7 +1277,7 @@ exports[`invalid(39): 'const foo = bar.with();\\nfunction uni…' > Code 1`] = `
 "
 `;
 
-exports[`invalid(39): 'const foo = bar.with();\\nfunction uni…' > Error 1/1 1`] = `
+exports[`invalid(37): 'const foo = bar.with();\\nfunction uni…' > Error 1/1 1`] = `
 "
 > 1 | const foo = bar.with();
     |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
@@ -1308,7 +1287,7 @@ exports[`invalid(39): 'const foo = bar.with();\\nfunction uni…' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(39): 'const foo = bar.with();\\nfunction uni…' > Output 1`] = `
+exports[`invalid(37): 'const foo = bar.with();\\nfunction uni…' > Output 1`] = `
 "
   1 | const foo = new Set(bar.with());
   2 | function unicorn() {
@@ -1317,7 +1296,157 @@ exports[`invalid(39): 'const foo = bar.with();\\nfunction uni…' > Output 1`] =
 "
 `;
 
-exports[`invalid(40): 'const foo = _([1,2,3]);\\nconst bar = …' > Code 1`] = `
+exports[`invalid(38): 'const foo = bar.toArray();\\nfunction …' > Code 1`] = `
+"
+  1 | const foo = bar.toArray();
+  2 | function unicorn() {
+  3 | 	return foo.includes(1);
+  4 | }
+"
+`;
+
+exports[`invalid(38): 'const foo = bar.toArray();\\nfunction …' > Error 1/1 1`] = `
+"
+> 1 | const foo = bar.toArray();
+    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
+  2 | function unicorn() {
+  3 | 	return foo.includes(1);
+  4 | }
+"
+`;
+
+exports[`invalid(38): 'const foo = bar.toArray();\\nfunction …' > Output 1`] = `
+"
+  1 | const foo = new Set(bar.toArray());
+  2 | function unicorn() {
+  3 | 	return foo.has(1);
+  4 | }
+"
+`;
+
+exports[`invalid(39): 'const foo = bar.split();\\nfunction un…' > Code 1`] = `
+"
+  1 | const foo = bar.split();
+  2 | function unicorn() {
+  3 | 	return foo.includes(1);
+  4 | }
+"
+`;
+
+exports[`invalid(39): 'const foo = bar.split();\\nfunction un…' > Error 1/1 1`] = `
+"
+> 1 | const foo = bar.split();
+    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
+  2 | function unicorn() {
+  3 | 	return foo.includes(1);
+  4 | }
+"
+`;
+
+exports[`invalid(39): 'const foo = bar.split();\\nfunction un…' > Output 1`] = `
+"
+  1 | const foo = new Set(bar.split());
+  2 | function unicorn() {
+  3 | 	return foo.has(1);
+  4 | }
+"
+`;
+
+exports[`invalid(40): 'const foo = [1, 2, 3].slice();\\nfoo.i…' > Code 1`] = `
+"
+  1 | const foo = [1, 2, 3].slice();
+  2 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(40): 'const foo = [1, 2, 3].slice();\\nfoo.i…' > Error 1/1 1`] = `
+"
+> 1 | const foo = [1, 2, 3].slice();
+    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
+  2 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(40): 'const foo = [1, 2, 3].slice();\\nfoo.i…' > Output 1`] = `
+"
+  1 | const foo = new Set([1, 2, 3].slice());
+  2 | foo.has(1) || foo.has(2);
+"
+`;
+
+exports[`invalid(41): 'const foo = [1, 2, 3].concat(4);\\nfoo…' > Code 1`] = `
+"
+  1 | const foo = [1, 2, 3].concat(4);
+  2 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(41): 'const foo = [1, 2, 3].concat(4);\\nfoo…' > Error 1/1 1`] = `
+"
+> 1 | const foo = [1, 2, 3].concat(4);
+    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
+  2 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(41): 'const foo = [1, 2, 3].concat(4);\\nfoo…' > Output 1`] = `
+"
+  1 | const foo = new Set([1, 2, 3].concat(4));
+  2 | foo.has(1) || foo.has(2);
+"
+`;
+
+exports[`invalid(42): 'const items = [1, 2, 3];\\nconst foo =…' > Code 1`] = `
+"
+  1 | const items = [1, 2, 3];
+  2 | const foo = items.slice();
+  3 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(42): 'const items = [1, 2, 3];\\nconst foo =…' > Error 1/1 1`] = `
+"
+  1 | const items = [1, 2, 3];
+> 2 | const foo = items.slice();
+    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
+  3 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(42): 'const items = [1, 2, 3];\\nconst foo =…' > Output 1`] = `
+"
+  1 | const items = [1, 2, 3];
+  2 | const foo = new Set(items.slice());
+  3 | foo.has(1) || foo.has(2);
+"
+`;
+
+exports[`invalid(43): 'const items = [1, 2, 3];\\nconst foo =…' > Code 1`] = `
+"
+  1 | const items = [1, 2, 3];
+  2 | const foo = items.concat(4);
+  3 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(43): 'const items = [1, 2, 3];\\nconst foo =…' > Error 1/1 1`] = `
+"
+  1 | const items = [1, 2, 3];
+> 2 | const foo = items.concat(4);
+    |       ^^^ \`foo\` should be a \`Set\`, and use \`foo.has()\` to check existence or non-existence.
+  3 | foo.includes(1) || foo.includes(2);
+"
+`;
+
+exports[`invalid(43): 'const items = [1, 2, 3];\\nconst foo =…' > Output 1`] = `
+"
+  1 | const items = [1, 2, 3];
+  2 | const foo = new Set(items.concat(4));
+  3 | foo.has(1) || foo.has(2);
+"
+`;
+
+exports[`invalid(44): 'const foo = _([1,2,3]);\\nconst bar = …' > Code 1`] = `
 "
   1 | const foo = _([1,2,3]);
   2 | const bar = foo.map(value => value);
@@ -1327,7 +1456,7 @@ exports[`invalid(40): 'const foo = _([1,2,3]);\\nconst bar = …' > Code 1`] = `
 "
 `;
 
-exports[`invalid(40): 'const foo = _([1,2,3]);\\nconst bar = …' > Error 1/1 1`] = `
+exports[`invalid(44): 'const foo = _([1,2,3]);\\nconst bar = …' > Error 1/1 1`] = `
 "
   1 | const foo = _([1,2,3]);
 > 2 | const bar = foo.map(value => value);
@@ -1338,7 +1467,7 @@ exports[`invalid(40): 'const foo = _([1,2,3]);\\nconst bar = …' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(40): 'const foo = _([1,2,3]);\\nconst bar = …' > Output 1`] = `
+exports[`invalid(44): 'const foo = _([1,2,3]);\\nconst bar = …' > Output 1`] = `
 "
   1 | const foo = _([1,2,3]);
   2 | const bar = new Set(foo.map(value => value));

@@ -1262,7 +1262,7 @@ exports[`invalid(58): 'function varCheck() {\\n\\t{\\n\\t\\tvar W…' > Code 1`]
    2 | 	{
    3 | 		var WeakMap = function() {};
    4 | 	}
-   5 | 	// This should not reported
+   5 | 	// This should not be reported
    6 | 	return WeakMap()
    7 | }
    8 | function constCheck() {
@@ -1286,7 +1286,7 @@ exports[`invalid(58): 'function varCheck() {\\n\\t{\\n\\t\\tvar W…' > Error 1/
    2 | 	{
    3 | 		var WeakMap = function() {};
    4 | 	}
-   5 | 	// This should not reported
+   5 | 	// This should not be reported
    6 | 	return WeakMap()
    7 | }
    8 | function constCheck() {
@@ -1311,7 +1311,7 @@ exports[`invalid(58): 'function varCheck() {\\n\\t{\\n\\t\\tvar W…' > Error 2/
    2 | 	{
    3 | 		var WeakMap = function() {};
    4 | 	}
-   5 | 	// This should not reported
+   5 | 	// This should not be reported
    6 | 	return WeakMap()
    7 | }
    8 | function constCheck() {
@@ -1336,7 +1336,7 @@ exports[`invalid(58): 'function varCheck() {\\n\\t{\\n\\t\\tvar W…' > Output 1
    2 | 	{
    3 | 		var WeakMap = function() {};
    4 | 	}
-   5 | 	// This should not reported
+   5 | 	// This should not be reported
    6 | 	return WeakMap()
    7 | }
    8 | function constCheck() {

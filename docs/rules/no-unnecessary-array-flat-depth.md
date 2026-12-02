@@ -1,6 +1,8 @@
-# Disallow using `1` as the `depth` argument of `Array#flat()`
+# no-unnecessary-array-flat-depth
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow using `1` as the `depth` argument of `Array#flat()`.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 

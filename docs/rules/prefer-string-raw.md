@@ -1,6 +1,8 @@
-# Prefer using the `String.raw` tag to avoid escaping `\`
+# prefer-string-raw
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Prefer using the `String.raw` tag to avoid escaping `\`.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,22 +11,28 @@
 
 [`String.raw`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/raw) can be used to avoid escaping `\`.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const file = "C:\\windows\\style\\path\\to\\file.js";
-```
 
-```js
-const regexp = new RegExp('foo\\.bar');
-```
-
-## Pass
-
-```js
+// ✅
 const file = String.raw`C:\windows\style\path\to\file.js`;
 ```
 
 ```js
+// ❌
+const regexp = new RegExp('foo\\.bar');
+
+// ✅
 const regexp = new RegExp(String.raw`foo\.bar`);
+```
+
+```js
+// ❌
+const file = `C:\\windows\\temp\\myapp-${process.pid}.log`;
+
+// ✅
+const file = String.raw`C:\windows\temp\myapp-${process.pid}.log`;
 ```

@@ -1,4 +1,4 @@
-import {isParenthesized} from '@eslint-community/eslint-utils';
+import {isParenthesized} from './utils/index.js';
 
 const MESSAGE_ID_TOO_DEEP = 'too-deep';
 const MESSAGE_ID_SHOULD_PARENTHESIZED = 'should-parenthesized';
@@ -9,8 +9,8 @@ const messages = {
 };
 
 /** @param {import('eslint').Rule.RuleContext} context */
-const create = (context) => ({
-	ConditionalExpression(node) {
+const create = (context) => {
+	context.on('ConditionalExpression', (node) => {
 		if (
 			[node.test, node.consequent, node.alternate].some(
 				(node) => node.type === 'ConditionalExpression',
@@ -25,7 +25,7 @@ const create = (context) => ({
 			(node) => node.type !== 'ConditionalExpression',
 		);
 
-		if (nestLevel === 1 && !isParenthesized(node, sourceCode)) {
+		if (nestLevel === 1 && !isParenthesized(node, context)) {
 			return {
 				node,
 				messageId: MESSAGE_ID_SHOULD_PARENTHESIZED,
@@ -43,8 +43,8 @@ const create = (context) => ({
 				messageId: MESSAGE_ID_TOO_DEEP,
 			};
 		}
-	},
-});
+	});
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {

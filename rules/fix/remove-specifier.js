@@ -3,10 +3,22 @@ import {
 	isOpeningBraceToken,
 } from '@eslint-community/eslint-utils';
 
+/**
+@import {TSESTree as ESTree} from '@typescript-eslint/types';
+@import * as ESLint from 'eslint';
+*/
+
+/**
+@param {ESTree.ImportSpecifier | ESTree.ExportSpecifier | ESTree.ImportDefaultSpecifier | ESTree.ImportNamespaceSpecifier} specifier
+@param {ESLint.Rule.RuleFixer} fixer
+@param {ESLint.Rule.RuleContext} context - The ESLint rule context object.
+@param {boolean} [keepDeclaration = false]
+@returns {ESLint.Rule.ReportFixer}
+*/
 export default function* removeSpecifier(
 	specifier,
 	fixer,
-	sourceCode,
+	context,
 	keepDeclaration = false,
 ) {
 	const declaration = specifier.parent;
@@ -17,6 +29,7 @@ export default function* removeSpecifier(
 		return;
 	}
 
+	const {sourceCode} = context;
 	switch (specifier.type) {
 		case 'ImportSpecifier': {
 			const isTheOnlyNamedImport = specifiers.every(

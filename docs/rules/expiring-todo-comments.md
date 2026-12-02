@@ -1,6 +1,8 @@
-# Add expiration conditions to TODO comments
+# expiring-todo-comments
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Add expiration conditions to TODO comments.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 <!-- end auto-generated rule header -->
 <!-- Do not manually modify this header. Run: `npm run fix:eslint-docs` -->
@@ -183,9 +185,10 @@ Imagine you maintain a `main` branch at a version such as 10 and always keep wor
   `TODO [...]: message` or `TODO [...] message`.
 - If no proper argument is found, you'll be notified that the TODO is useless (See [`eslint/no-warning-comments`](#disallow-warning-comments-no-warning-comments)).
 
-## Fail
+## Examples
 
 ```js
+// ❌
 // TODO [2000-01-01]: I'll fix this next week.
 // TODO [2000-01-01, 2001-01-01]: Multiple dates won't work.
 
@@ -204,9 +207,8 @@ Imagine you maintain a `main` branch at a version such as 10 and always keep wor
 // TODO: Add unicorns.
 ```
 
-## Pass
-
 ```js
+// ✅
 // TODO [2200-12-25]: Too long... Can you feel it?
 // FIXME [2200-12-25]: Too long... Can you feel it?
 
@@ -233,6 +235,26 @@ Imagine you maintain a `main` branch at a version such as 10 and always keep wor
 ```
 
 ## Options
+
+### ignoreDates
+
+Type: `boolean`\
+Default: `false`
+
+Disables expired `Expiry Date` diagnostics.
+
+This option does not disable date argument validation. For example, TODO comments with multiple dates are still reported as invalid.
+
+This is useful when your CI system runs on pull request branches but cannot reliably expose pull request context to tooling, like some `push`-only GitHub Actions workflows.
+
+```js
+"unicorn/expiring-todo-comments": [
+	"error",
+	{
+		"ignoreDates": true
+	}
+]
+```
 
 ### ignoreDatesOnPullRequests
 

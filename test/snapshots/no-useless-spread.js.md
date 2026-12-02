@@ -114,22 +114,22 @@ exports[`invalid(1): 'const weakMap = new WeakMap([...itera…' > Output 1`] = `
 "
 `;
 
-exports[`invalid(2): '[...foo.filter(bar)]' > Code 1`] = `
+exports[`invalid(2): '[...foo.flat()]' > Code 1`] = `
 "
-  1 | [...foo.filter(bar)]
-"
-`;
-
-exports[`invalid(2): '[...foo.filter(bar)]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.filter(bar)]
-    | ^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...foo.flat()]
 "
 `;
 
-exports[`invalid(2): '[...foo.filter(bar)]' > Output 1`] = `
+exports[`invalid(2): '[...foo.flat()]' > Error 1/1 1`] = `
 "
-  1 | foo.filter(bar)
+> 1 | [...foo.flat()]
+    | ^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(2): '[...foo.flat()]' > Output 1`] = `
+"
+  1 | foo.flat()
 "
 `;
 
@@ -171,22 +171,16 @@ exports[`invalid(2): 'foo(...[a])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(3): '[...foo.flat()]' > Code 1`] = `
+exports[`invalid(3): '[...foo.slice(1)]' > Code 1`] = `
 "
-  1 | [...foo.flat()]
-"
-`;
-
-exports[`invalid(3): '[...foo.flat()]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.flat()]
-    | ^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...foo.slice(1)]
 "
 `;
 
-exports[`invalid(3): '[...foo.flat()]' > Output 1`] = `
+exports[`invalid(3): '[...foo.slice(1)]' > Error 1/1 1`] = `
 "
-  1 | foo.flat()
+> 1 | [...foo.slice(1)]
+    | ^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
 "
 `;
 
@@ -228,22 +222,22 @@ exports[`invalid(3): 'new Foo(...[a])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(4): '[...foo.flatMap(bar)]' > Code 1`] = `
+exports[`invalid(4): '[...foo.splice(1)]' > Code 1`] = `
 "
-  1 | [...foo.flatMap(bar)]
-"
-`;
-
-exports[`invalid(4): '[...foo.flatMap(bar)]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.flatMap(bar)]
-    | ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...foo.splice(1)]
 "
 `;
 
-exports[`invalid(4): '[...foo.flatMap(bar)]' > Output 1`] = `
+exports[`invalid(4): '[...foo.splice(1)]' > Error 1/1 1`] = `
 "
-  1 | foo.flatMap(bar)
+> 1 | [...foo.splice(1)]
+    | ^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(4): '[...foo.splice(1)]' > Output 1`] = `
+"
+  1 | foo.splice(1)
 "
 `;
 
@@ -285,22 +279,22 @@ exports[`invalid(4): 'const typed = new BigUint64Array([...…' > Output 1`] = `
 "
 `;
 
-exports[`invalid(5): '[...foo.map(bar)]' > Code 1`] = `
+exports[`invalid(5): '[...foo.toReversed()]' > Code 1`] = `
 "
-  1 | [...foo.map(bar)]
-"
-`;
-
-exports[`invalid(5): '[...foo.map(bar)]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.map(bar)]
-    | ^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...foo.toReversed()]
 "
 `;
 
-exports[`invalid(5): '[...foo.map(bar)]' > Output 1`] = `
+exports[`invalid(5): '[...foo.toReversed()]' > Error 1/1 1`] = `
 "
-  1 | foo.map(bar)
+> 1 | [...foo.toReversed()]
+    | ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(5): '[...foo.toReversed()]' > Output 1`] = `
+"
+  1 | foo.toReversed()
 "
 `;
 
@@ -342,16 +336,22 @@ exports[`invalid(5): 'const typed = new BigUint64Array([...…' > Output 1`] = `
 "
 `;
 
-exports[`invalid(6): '[...foo.slice(1)]' > Code 1`] = `
+exports[`invalid(6): '[...foo.toSorted()]' > Code 1`] = `
 "
-  1 | [...foo.slice(1)]
+  1 | [...foo.toSorted()]
 "
 `;
 
-exports[`invalid(6): '[...foo.slice(1)]' > Error 1/1 1`] = `
+exports[`invalid(6): '[...foo.toSorted()]' > Error 1/1 1`] = `
 "
-> 1 | [...foo.slice(1)]
-    | ^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+> 1 | [...foo.toSorted()]
+    | ^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(6): '[...foo.toSorted()]' > Output 1`] = `
+"
+  1 | foo.toSorted()
 "
 `;
 
@@ -393,22 +393,22 @@ exports[`invalid(6): 'foo(...[a,])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(7): '[...foo.splice(1)]' > Code 1`] = `
+exports[`invalid(7): '[...foo.toSpliced(0, 1)]' > Code 1`] = `
 "
-  1 | [...foo.splice(1)]
-"
-`;
-
-exports[`invalid(7): '[...foo.splice(1)]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.splice(1)]
-    | ^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...foo.toSpliced(0, 1)]
 "
 `;
 
-exports[`invalid(7): '[...foo.splice(1)]' > Output 1`] = `
+exports[`invalid(7): '[...foo.toSpliced(0, 1)]' > Error 1/1 1`] = `
 "
-  1 | foo.splice(1)
+> 1 | [...foo.toSpliced(0, 1)]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(7): '[...foo.toSpliced(0, 1)]' > Output 1`] = `
+"
+  1 | foo.toSpliced(0, 1)
 "
 `;
 
@@ -450,22 +450,22 @@ exports[`invalid(7): 'new Foo(...[a,])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(8): '[...foo.toReversed()]' > Code 1`] = `
+exports[`invalid(8): '[...foo.with(0, bar)]' > Code 1`] = `
 "
-  1 | [...foo.toReversed()]
+  1 | [...foo.with(0, bar)]
 "
 `;
 
-exports[`invalid(8): '[...foo.toReversed()]' > Error 1/1 1`] = `
+exports[`invalid(8): '[...foo.with(0, bar)]' > Error 1/1 1`] = `
 "
-> 1 | [...foo.toReversed()]
+> 1 | [...foo.with(0, bar)]
     | ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
 "
 `;
 
-exports[`invalid(8): '[...foo.toReversed()]' > Output 1`] = `
+exports[`invalid(8): '[...foo.with(0, bar)]' > Output 1`] = `
 "
-  1 | foo.toReversed()
+  1 | foo.with(0, bar)
 "
 `;
 
@@ -507,22 +507,22 @@ exports[`invalid(8): 'const promise = Promise.any([...itera…' > Output 1`] = `
 "
 `;
 
-exports[`invalid(9): '[...foo.toSorted()]' > Code 1`] = `
+exports[`invalid(9): '[...foo.split("|")]' > Code 1`] = `
 "
-  1 | [...foo.toSorted()]
+  1 | [...foo.split("|")]
 "
 `;
 
-exports[`invalid(9): '[...foo.toSorted()]' > Error 1/1 1`] = `
+exports[`invalid(9): '[...foo.split("|")]' > Error 1/1 1`] = `
 "
-> 1 | [...foo.toSorted()]
+> 1 | [...foo.split("|")]
     | ^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
 "
 `;
 
-exports[`invalid(9): '[...foo.toSorted()]' > Output 1`] = `
+exports[`invalid(9): '[...foo.split("|")]' > Output 1`] = `
 "
-  1 | foo.toSorted()
+  1 | foo.split("|")
 "
 `;
 
@@ -564,22 +564,22 @@ exports[`invalid(9): 'const promise = Promise.race([...iter…' > Output 1`] = `
 "
 `;
 
-exports[`invalid(10): '[...foo.toSpliced(0, 1)]' > Code 1`] = `
+exports[`invalid(10): '[...Object.keys(foo)]' > Code 1`] = `
 "
-  1 | [...foo.toSpliced(0, 1)]
-"
-`;
-
-exports[`invalid(10): '[...foo.toSpliced(0, 1)]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.toSpliced(0, 1)]
-    | ^^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...Object.keys(foo)]
 "
 `;
 
-exports[`invalid(10): '[...foo.toSpliced(0, 1)]' > Output 1`] = `
+exports[`invalid(10): '[...Object.keys(foo)]' > Error 1/1 1`] = `
 "
-  1 | foo.toSpliced(0, 1)
+> 1 | [...Object.keys(foo)]
+    | ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(10): '[...Object.keys(foo)]' > Output 1`] = `
+"
+  1 | Object.keys(foo)
 "
 `;
 
@@ -621,22 +621,22 @@ exports[`invalid(10): 'foo(...[a,],)' > Output 1`] = `
 "
 `;
 
-exports[`invalid(11): '[...foo.with(0, bar)]' > Code 1`] = `
+exports[`invalid(11): '[...Object.values(foo)]' > Code 1`] = `
 "
-  1 | [...foo.with(0, bar)]
-"
-`;
-
-exports[`invalid(11): '[...foo.with(0, bar)]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.with(0, bar)]
-    | ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...Object.values(foo)]
 "
 `;
 
-exports[`invalid(11): '[...foo.with(0, bar)]' > Output 1`] = `
+exports[`invalid(11): '[...Object.values(foo)]' > Error 1/1 1`] = `
 "
-  1 | foo.with(0, bar)
+> 1 | [...Object.values(foo)]
+    | ^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(11): '[...Object.values(foo)]' > Output 1`] = `
+"
+  1 | Object.values(foo)
 "
 `;
 
@@ -678,22 +678,22 @@ exports[`invalid(11): 'new Foo(...[a,],)' > Output 1`] = `
 "
 `;
 
-exports[`invalid(12): '[...foo.split("|")]' > Code 1`] = `
+exports[`invalid(12): '[...Array.from(foo)]' > Code 1`] = `
 "
-  1 | [...foo.split("|")]
-"
-`;
-
-exports[`invalid(12): '[...foo.split("|")]' > Error 1/1 1`] = `
-"
-> 1 | [...foo.split("|")]
-    | ^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...Array.from(foo)]
 "
 `;
 
-exports[`invalid(12): '[...foo.split("|")]' > Output 1`] = `
+exports[`invalid(12): '[...Array.from(foo)]' > Error 1/1 1`] = `
 "
-  1 | foo.split("|")
+> 1 | [...Array.from(foo)]
+    | ^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(12): '[...Array.from(foo)]' > Output 1`] = `
+"
+  1 | Array.from(foo)
 "
 `;
 
@@ -735,22 +735,22 @@ exports[`invalid(12): 'const object = Object.fromEntries([..…' > Output 1`] = 
 "
 `;
 
-exports[`invalid(13): '[...Object.keys(foo)]' > Code 1`] = `
+exports[`invalid(13): '[...Array.of()]' > Code 1`] = `
 "
-  1 | [...Object.keys(foo)]
-"
-`;
-
-exports[`invalid(13): '[...Object.keys(foo)]' > Error 1/1 1`] = `
-"
-> 1 | [...Object.keys(foo)]
-    | ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...Array.of()]
 "
 `;
 
-exports[`invalid(13): '[...Object.keys(foo)]' > Output 1`] = `
+exports[`invalid(13): '[...Array.of()]' > Error 1/1 1`] = `
 "
-  1 | Object.keys(foo)
+> 1 | [...Array.of()]
+    | ^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(13): '[...Array.of()]' > Output 1`] = `
+"
+  1 | Array.of()
 "
 `;
 
@@ -792,22 +792,16 @@ exports[`invalid(13): 'for (const foo of [...iterable]);' > Output 1`] = `
 "
 `;
 
-exports[`invalid(14): '[...Object.values(foo)]' > Code 1`] = `
+exports[`invalid(14): '[...new Array(3)]' > Code 1`] = `
 "
-  1 | [...Object.values(foo)]
-"
-`;
-
-exports[`invalid(14): '[...Object.values(foo)]' > Error 1/1 1`] = `
-"
-> 1 | [...Object.values(foo)]
-    | ^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...new Array(3)]
 "
 `;
 
-exports[`invalid(14): '[...Object.values(foo)]' > Output 1`] = `
+exports[`invalid(14): '[...new Array(3)]' > Error 1/1 1`] = `
 "
-  1 | Object.values(foo)
+> 1 | [...new Array(3)]
+    | ^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
 "
 `;
 
@@ -849,22 +843,22 @@ exports[`invalid(14): 'foo(...(( [a] )))' > Output 1`] = `
 "
 `;
 
-exports[`invalid(15): '[...Array.from(foo)]' > Code 1`] = `
+exports[`invalid(15): '[...await Promise.all(foo)]' > Code 1`] = `
 "
-  1 | [...Array.from(foo)]
-"
-`;
-
-exports[`invalid(15): '[...Array.from(foo)]' > Error 1/1 1`] = `
-"
-> 1 | [...Array.from(foo)]
-    | ^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...await Promise.all(foo)]
 "
 `;
 
-exports[`invalid(15): '[...Array.from(foo)]' > Output 1`] = `
+exports[`invalid(15): '[...await Promise.all(foo)]' > Error 1/1 1`] = `
 "
-  1 | Array.from(foo)
+> 1 | [...await Promise.all(foo)]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(15): '[...await Promise.all(foo)]' > Output 1`] = `
+"
+  1 | await Promise.all(foo)
 "
 `;
 
@@ -906,22 +900,22 @@ exports[`invalid(15): 'new Foo(...(( [a] )))' > Output 1`] = `
 "
 `;
 
-exports[`invalid(16): '[...Array.of()]' > Code 1`] = `
+exports[`invalid(16): '[...await Promise.allSettled(foo)]' > Code 1`] = `
 "
-  1 | [...Array.of()]
-"
-`;
-
-exports[`invalid(16): '[...Array.of()]' > Error 1/1 1`] = `
-"
-> 1 | [...Array.of()]
-    | ^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | [...await Promise.allSettled(foo)]
 "
 `;
 
-exports[`invalid(16): '[...Array.of()]' > Output 1`] = `
+exports[`invalid(16): '[...await Promise.allSettled(foo)]' > Error 1/1 1`] = `
 "
-  1 | Array.of()
+> 1 | [...await Promise.allSettled(foo)]
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+"
+`;
+
+exports[`invalid(16): '[...await Promise.allSettled(foo)]' > Output 1`] = `
+"
+  1 | await Promise.allSettled(foo)
 "
 `;
 
@@ -963,19 +957,6 @@ exports[`invalid(16): 'for (const foo of [...iterable]);' > Output 1`] = `
 "
 `;
 
-exports[`invalid(17): '[...new Array(3)]' > Code 1`] = `
-"
-  1 | [...new Array(3)]
-"
-`;
-
-exports[`invalid(17): '[...new Array(3)]' > Error 1/1 1`] = `
-"
-> 1 | [...new Array(3)]
-    | ^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
-"
-`;
-
 exports[`invalid(17): 'const map = new Map([...iterable,],)' > Code 1`] = `
 "
   1 | const map = new Map([...iterable,],)
@@ -1014,22 +995,28 @@ exports[`invalid(17): 'const object = {...{}}' > Output 1`] = `
 "
 `;
 
-exports[`invalid(18): '[...await Promise.all(foo)]' > Code 1`] = `
+exports[`invalid(17): 'function foo(bar) {\\n\\treturn[...Obje…' > Code 1`] = `
 "
-  1 | [...await Promise.all(foo)]
-"
-`;
-
-exports[`invalid(18): '[...await Promise.all(foo)]' > Error 1/1 1`] = `
-"
-> 1 | [...await Promise.all(foo)]
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | function foo(bar) {
+  2 | 	return[...Object.keys(bar)];
+  3 | }
 "
 `;
 
-exports[`invalid(18): '[...await Promise.all(foo)]' > Output 1`] = `
+exports[`invalid(17): 'function foo(bar) {\\n\\treturn[...Obje…' > Error 1/1 1`] = `
 "
-  1 | await Promise.all(foo)
+  1 | function foo(bar) {
+> 2 | 	return[...Object.keys(bar)];
+    | 	      ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  3 | }
+"
+`;
+
+exports[`invalid(17): 'function foo(bar) {\\n\\treturn[...Obje…' > Output 1`] = `
+"
+  1 | function foo(bar) {
+  2 | 	return Object.keys(bar);
+  3 | }
 "
 `;
 
@@ -1071,22 +1058,36 @@ exports[`invalid(18): 'foo(...[])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(19): '[...await Promise.allSettled(foo)]' > Code 1`] = `
+exports[`invalid(18): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Code 1`] = `
 "
-  1 | [...await Promise.allSettled(foo)]
-"
-`;
-
-exports[`invalid(19): '[...await Promise.allSettled(foo)]' > Error 1/1 1`] = `
-"
-> 1 | [...await Promise.allSettled(foo)]
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
+  1 | function foo(bar) {
+  2 | 	return[
+  3 | 		...Object.keys(bar)
+  4 | 	];
+  5 | }
 "
 `;
 
-exports[`invalid(19): '[...await Promise.allSettled(foo)]' > Output 1`] = `
+exports[`invalid(18): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Error 1/1 1`] = `
 "
-  1 | await Promise.allSettled(foo)
+  1 | function foo(bar) {
+> 2 | 	return[
+    | 	      ^
+> 3 | 		...Object.keys(bar)
+    | ^^^^^^^^^^^^^^^^^^^^^
+> 4 | 	];
+    | ^^^ Unnecessarily cloning an array.
+  5 | }
+"
+`;
+
+exports[`invalid(18): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Output 1`] = `
+"
+  1 | function foo(bar) {
+  2 | 	return (
+  3 | 		Object.keys(bar)
+  4 | 	);
+  5 | }
 "
 `;
 
@@ -1106,6 +1107,47 @@ exports[`invalid(19): 'for (const foo of [...(( iterable ))]…' > Error 1/1 1`]
 exports[`invalid(19): 'for (const foo of [...(( iterable ))]…' > Output 1`] = `
 "
   1 | for (const foo of (( iterable )));
+"
+`;
+
+exports[`invalid(19): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Code 1`] = `
+"
+  1 | function foo(bar) {
+  2 | 	return[
+  3 | 		...(
+  4 | 			Object.keys(bar)
+  5 | 		)
+  6 | 	];
+  7 | }
+"
+`;
+
+exports[`invalid(19): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Error 1/1 1`] = `
+"
+  1 | function foo(bar) {
+> 2 | 	return[
+    | 	      ^
+> 3 | 		...(
+    | ^^^^^^
+> 4 | 			Object.keys(bar)
+    | ^^^^^^
+> 5 | 		)
+    | ^^^^^^
+> 6 | 	];
+    | ^^^ Unnecessarily cloning an array.
+  7 | }
+"
+`;
+
+exports[`invalid(19): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Output 1`] = `
+"
+  1 | function foo(bar) {
+  2 | 	return (
+  3 | 		(
+  4 | 			Object.keys(bar)
+  5 | 		)
+  6 | 	);
+  7 | }
 "
 `;
 
@@ -1166,28 +1208,36 @@ exports[`invalid(20): 'const map = new Map((( [...(( iterabl…' > Output 1`] = 
 "
 `;
 
-exports[`invalid(20): 'function foo(bar) {\\n\\treturn[...Obje…' > Code 1`] = `
+exports[`invalid(20): 'function foo(bar) {\\n\\treturn([\\n\\t\\t…' > Code 1`] = `
 "
   1 | function foo(bar) {
-  2 | 	return[...Object.keys(bar)];
-  3 | }
+  2 | 	return([
+  3 | 		...Object.keys(bar)
+  4 | 	]);
+  5 | }
 "
 `;
 
-exports[`invalid(20): 'function foo(bar) {\\n\\treturn[...Obje…' > Error 1/1 1`] = `
+exports[`invalid(20): 'function foo(bar) {\\n\\treturn([\\n\\t\\t…' > Error 1/1 1`] = `
 "
   1 | function foo(bar) {
-> 2 | 	return[...Object.keys(bar)];
-    | 	      ^^^^^^^^^^^^^^^^^^^^^ Unnecessarily cloning an array.
-  3 | }
+> 2 | 	return([
+    | 	       ^
+> 3 | 		...Object.keys(bar)
+    | ^^^^^^^^^^^^^^^^^^^^^
+> 4 | 	]);
+    | ^^^ Unnecessarily cloning an array.
+  5 | }
 "
 `;
 
-exports[`invalid(20): 'function foo(bar) {\\n\\treturn[...Obje…' > Output 1`] = `
+exports[`invalid(20): 'function foo(bar) {\\n\\treturn([\\n\\t\\t…' > Output 1`] = `
 "
   1 | function foo(bar) {
-  2 | 	return Object.keys(bar);
-  3 | }
+  2 | 	return (
+  3 | 		Object.keys(bar)
+  4 | 	);
+  5 | }
 "
 `;
 
@@ -1229,39 +1279,6 @@ exports[`invalid(21): 'for (const foo of (( [...(( iterable …' > Output 1`] = 
 "
 `;
 
-exports[`invalid(21): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Code 1`] = `
-"
-  1 | function foo(bar) {
-  2 | 	return[
-  3 | 		...Object.keys(bar)
-  4 | 	];
-  5 | }
-"
-`;
-
-exports[`invalid(21): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Error 1/1 1`] = `
-"
-  1 | function foo(bar) {
-> 2 | 	return[
-    | 	      ^
-> 3 | 		...Object.keys(bar)
-    | ^^^^^^^^^^^^^^^^^^^^^
-> 4 | 	];
-    | ^^^ Unnecessarily cloning an array.
-  5 | }
-"
-`;
-
-exports[`invalid(21): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Output 1`] = `
-"
-  1 | function foo(bar) {
-  2 | 	return (
-  3 | 		Object.keys(bar)
-  4 | 	);
-  5 | }
-"
-`;
-
 exports[`invalid(22): 'for (const foo of[...iterable]);' > Code 1`] = `
 "
   1 | for (const foo of[...iterable]);
@@ -1278,47 +1295,6 @@ exports[`invalid(22): 'for (const foo of[...iterable]);' > Error 1/1 1`] = `
 exports[`invalid(22): 'for (const foo of[...iterable]);' > Output 1`] = `
 "
   1 | for (const foo of iterable);
-"
-`;
-
-exports[`invalid(22): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Code 1`] = `
-"
-  1 | function foo(bar) {
-  2 | 	return[
-  3 | 		...(
-  4 | 			Object.keys(bar)
-  5 | 		)
-  6 | 	];
-  7 | }
-"
-`;
-
-exports[`invalid(22): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Error 1/1 1`] = `
-"
-  1 | function foo(bar) {
-> 2 | 	return[
-    | 	      ^
-> 3 | 		...(
-    | ^^^^^^
-> 4 | 			Object.keys(bar)
-    | ^^^^^^
-> 5 | 		)
-    | ^^^^^^
-> 6 | 	];
-    | ^^^ Unnecessarily cloning an array.
-  7 | }
-"
-`;
-
-exports[`invalid(22): 'function foo(bar) {\\n\\treturn[\\n\\t\\t.…' > Output 1`] = `
-"
-  1 | function foo(bar) {
-  2 | 	return (
-  3 | 		(
-  4 | 			Object.keys(bar)
-  5 | 		)
-  6 | 	);
-  7 | }
 "
 `;
 
@@ -1382,39 +1358,6 @@ exports[`invalid(23): 'function * fn() {\\n\\tyield * [...iter…' > Output 1`] 
   1 | function * fn() {
   2 | 	yield * iterable;
   3 | }
-"
-`;
-
-exports[`invalid(23): 'function foo(bar) {\\n\\treturn([\\n\\t\\t…' > Code 1`] = `
-"
-  1 | function foo(bar) {
-  2 | 	return([
-  3 | 		...Object.keys(bar)
-  4 | 	]);
-  5 | }
-"
-`;
-
-exports[`invalid(23): 'function foo(bar) {\\n\\treturn([\\n\\t\\t…' > Error 1/1 1`] = `
-"
-  1 | function foo(bar) {
-> 2 | 	return([
-    | 	       ^
-> 3 | 		...Object.keys(bar)
-    | ^^^^^^^^^^^^^^^^^^^^^
-> 4 | 	]);
-    | ^^^ Unnecessarily cloning an array.
-  5 | }
-"
-`;
-
-exports[`invalid(23): 'function foo(bar) {\\n\\treturn([\\n\\t\\t…' > Output 1`] = `
-"
-  1 | function foo(bar) {
-  2 | 	return (
-  3 | 		Object.keys(bar)
-  4 | 	);
-  5 | }
 "
 `;
 
@@ -1892,52 +1835,147 @@ exports[`invalid(44): 'new Foo(a, ...[a, b], b,)' > Output 1`] = `
 "
 `;
 
-exports[`invalid(45): '({a:1, ...{a: 2}})' > Code 1`] = `
+exports[`invalid(45): 'const array = [a, ...[], b]' > Code 1`] = `
+"
+  1 | const array = [a, ...[], b]
+"
+`;
+
+exports[`invalid(45): 'const array = [a, ...[], b]' > Error 1/1 1`] = `
+"
+> 1 | const array = [a, ...[], b]
+    |                   ^^^ Spread an array literal in array literal is unnecessary.
+"
+`;
+
+exports[`invalid(45): 'const array = [a, ...[], b]' > Output 1`] = `
+"
+  1 | const array = [a,  b]
+"
+`;
+
+exports[`invalid(46): 'const array = [a, ...(( [] )),]' > Code 1`] = `
+"
+  1 | const array = [a, ...(( [] )),]
+"
+`;
+
+exports[`invalid(46): 'const array = [a, ...(( [] )),]' > Error 1/1 1`] = `
+"
+> 1 | const array = [a, ...(( [] )),]
+    |                   ^^^ Spread an array literal in array literal is unnecessary.
+"
+`;
+
+exports[`invalid(46): 'const array = [a, ...(( [] )),]' > Output 1`] = `
+"
+  1 | const array = [a,   ]
+"
+`;
+
+exports[`invalid(47): 'const array = [a, ...(( [] ))]' > Code 1`] = `
+"
+  1 | const array = [a, ...(( [] ))]
+"
+`;
+
+exports[`invalid(47): 'const array = [a, ...(( [] ))]' > Error 1/1 1`] = `
+"
+> 1 | const array = [a, ...(( [] ))]
+    |                   ^^^ Spread an array literal in array literal is unnecessary.
+"
+`;
+
+exports[`invalid(47): 'const array = [a, ...(( [] ))]' > Output 1`] = `
+"
+  1 | const array = [a,   ]
+"
+`;
+
+exports[`invalid(48): 'const array = [a, ...[b], c]' > Code 1`] = `
+"
+  1 | const array = [a, ...[b], c]
+"
+`;
+
+exports[`invalid(48): 'const array = [a, ...[b], c]' > Error 1/1 1`] = `
+"
+> 1 | const array = [a, ...[b], c]
+    |                   ^^^ Spread an array literal in array literal is unnecessary.
+"
+`;
+
+exports[`invalid(48): 'const array = [a, ...[b], c]' > Output 1`] = `
+"
+  1 | const array = [a, b, c]
+"
+`;
+
+exports[`invalid(49): 'const object = {a, ...(({})), b,}' > Code 1`] = `
+"
+  1 | const object = {a, ...(({})), b,}
+"
+`;
+
+exports[`invalid(49): 'const object = {a, ...(({})), b,}' > Error 1/1 1`] = `
+"
+> 1 | const object = {a, ...(({})), b,}
+    |                    ^^^ Spread an object literal in object literal is unnecessary.
+"
+`;
+
+exports[`invalid(49): 'const object = {a, ...(({})), b,}' > Output 1`] = `
+"
+  1 | const object = {a,  b,}
+"
+`;
+
+exports[`invalid(50): '({a:1, ...{a: 2}})' > Code 1`] = `
 "
   1 | ({a:1, ...{a: 2}})
 "
 `;
 
-exports[`invalid(45): '({a:1, ...{a: 2}})' > Error 1/1 1`] = `
+exports[`invalid(50): '({a:1, ...{a: 2}})' > Error 1/1 1`] = `
 "
 > 1 | ({a:1, ...{a: 2}})
     |        ^^^ Spread an object literal in object literal is unnecessary.
 "
 `;
 
-exports[`invalid(45): '({a:1, ...{a: 2}})' > Output 1`] = `
+exports[`invalid(50): '({a:1, ...{a: 2}})' > Output 1`] = `
 "
   1 | ({a:1, a: 2})
 "
 `;
 
-exports[`invalid(46): '({...{a:1}, ...{a: 2}})' > Code 1`] = `
+exports[`invalid(51): '({...{a:1}, ...{a: 2}})' > Code 1`] = `
 "
   1 | ({...{a:1}, ...{a: 2}})
 "
 `;
 
-exports[`invalid(46): '({...{a:1}, ...{a: 2}})' > Error 1/2 1`] = `
+exports[`invalid(51): '({...{a:1}, ...{a: 2}})' > Error 1/2 1`] = `
 "
 > 1 | ({...{a:1}, ...{a: 2}})
     |   ^^^ Spread an object literal in object literal is unnecessary.
 "
 `;
 
-exports[`invalid(46): '({...{a:1}, ...{a: 2}})' > Error 2/2 1`] = `
+exports[`invalid(51): '({...{a:1}, ...{a: 2}})' > Error 2/2 1`] = `
 "
 > 1 | ({...{a:1}, ...{a: 2}})
     |             ^^^ Spread an object literal in object literal is unnecessary.
 "
 `;
 
-exports[`invalid(46): '({...{a:1}, ...{a: 2}})' > Output 1`] = `
+exports[`invalid(51): '({...{a:1}, ...{a: 2}})' > Output 1`] = `
 "
   1 | ({a:1, a: 2})
 "
 `;
 
-exports[`invalid(47): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Code 1`] = `
+exports[`invalid(52): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Code 1`] = `
 "
   1 | ({
   2 | 	get a() {},
@@ -1949,7 +1987,7 @@ exports[`invalid(47): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Code 1`
 "
 `;
 
-exports[`invalid(47): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Error 1/1 1`] = `
+exports[`invalid(52): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Error 1/1 1`] = `
 "
   1 | ({
   2 | 	get a() {},
@@ -1962,7 +2000,7 @@ exports[`invalid(47): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Error 1
 "
 `;
 
-exports[`invalid(47): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Output 1`] = `
+exports[`invalid(52): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Output 1`] = `
 "
   1 | ({
   2 | 	get a() {},
@@ -1974,26 +2012,26 @@ exports[`invalid(47): '({\\n\\tget a() {},\\n\\tset a(v) {},\\n\\t…' > Output 
 "
 `;
 
-exports[`invalid(48): '({[a]:1, ...{[a]: 2}})' > Code 1`] = `
+exports[`invalid(53): '({[a]:1, ...{[a]: 2}})' > Code 1`] = `
 "
   1 | ({[a]:1, ...{[a]: 2}})
 "
 `;
 
-exports[`invalid(48): '({[a]:1, ...{[a]: 2}})' > Error 1/1 1`] = `
+exports[`invalid(53): '({[a]:1, ...{[a]: 2}})' > Error 1/1 1`] = `
 "
 > 1 | ({[a]:1, ...{[a]: 2}})
     |          ^^^ Spread an object literal in object literal is unnecessary.
 "
 `;
 
-exports[`invalid(48): '({[a]:1, ...{[a]: 2}})' > Output 1`] = `
+exports[`invalid(53): '({[a]:1, ...{[a]: 2}})' > Output 1`] = `
 "
   1 | ({[a]:1, [a]: 2})
 "
 `;
 
-exports[`invalid(49): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Code 1`] = `
+exports[`invalid(54): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Code 1`] = `
 "
    1 | const object = {
    2 | 	a: 1,
@@ -2008,7 +2046,7 @@ exports[`invalid(49): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Code 1`
 "
 `;
 
-exports[`invalid(49): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Error 1/1 1`] = `
+exports[`invalid(54): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Error 1/1 1`] = `
 "
    1 | const object = {
    2 | 	a: 1,
@@ -2024,7 +2062,7 @@ exports[`invalid(49): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Error 1
 "
 `;
 
-exports[`invalid(49): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Output 1`] = `
+exports[`invalid(54): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Output 1`] = `
 "
    1 | const object = {
    2 | 	a: 1,
@@ -2039,7 +2077,7 @@ exports[`invalid(49): 'const object = {\\n\\ta: 1,\\n\\n\\t...{\\n…' > Output 
 "
 `;
 
-exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Code 1`] = `
+exports[`invalid(55): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Code 1`] = `
 "
    1 | new Foo(
    2 | 	foo(
@@ -2066,7 +2104,7 @@ exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Code 
 "
 `;
 
-exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 1/5 1`] = `
+exports[`invalid(55): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 1/5 1`] = `
 "
    1 | new Foo(
    2 | 	foo(
@@ -2094,7 +2132,7 @@ exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error
 "
 `;
 
-exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 2/5 1`] = `
+exports[`invalid(55): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 2/5 1`] = `
 "
    1 | new Foo(
    2 | 	foo(
@@ -2122,7 +2160,7 @@ exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error
 "
 `;
 
-exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 3/5 1`] = `
+exports[`invalid(55): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 3/5 1`] = `
 "
    1 | new Foo(
    2 | 	foo(
@@ -2150,7 +2188,7 @@ exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error
 "
 `;
 
-exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 4/5 1`] = `
+exports[`invalid(55): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 4/5 1`] = `
 "
    1 | new Foo(
    2 | 	foo(
@@ -2178,7 +2216,7 @@ exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error
 "
 `;
 
-exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 5/5 1`] = `
+exports[`invalid(55): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error 5/5 1`] = `
 "
    1 | new Foo(
    2 | 	foo(
@@ -2206,7 +2244,7 @@ exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Error
 "
 `;
 
-exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Output 1`] = `
+exports[`invalid(55): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Output 1`] = `
 "
    1 | new Foo(
    2 | 	foo(
@@ -2233,14 +2271,14 @@ exports[`invalid(50): 'new Foo(\\n\\tfoo(\\n\\t\\ta,\\n\\t\\t...[a, …' > Outpu
 "
 `;
 
-exports[`invalid(51): 'const baz = [2];\\ncall(foo, ...[bar, …' > Code 1`] = `
+exports[`invalid(56): 'const baz = [2];\\ncall(foo, ...[bar, …' > Code 1`] = `
 "
   1 | const baz = [2];
   2 | call(foo, ...[bar, ...baz]);
 "
 `;
 
-exports[`invalid(51): 'const baz = [2];\\ncall(foo, ...[bar, …' > Error 1/1 1`] = `
+exports[`invalid(56): 'const baz = [2];\\ncall(foo, ...[bar, …' > Error 1/1 1`] = `
 "
   1 | const baz = [2];
 > 2 | call(foo, ...[bar, ...baz]);
@@ -2248,46 +2286,46 @@ exports[`invalid(51): 'const baz = [2];\\ncall(foo, ...[bar, …' > Error 1/1 1`
 "
 `;
 
-exports[`invalid(51): 'const baz = [2];\\ncall(foo, ...[bar, …' > Output 1`] = `
+exports[`invalid(56): 'const baz = [2];\\ncall(foo, ...[bar, …' > Output 1`] = `
 "
   1 | const baz = [2];
   2 | call(foo, bar, ...baz);
 "
 `;
 
-exports[`invalid(52): 'Promise.all(...[...iterable])' > Code 1`] = `
+exports[`invalid(57): 'Promise.all(...[...iterable])' > Code 1`] = `
 "
   1 | Promise.all(...[...iterable])
 "
 `;
 
-exports[`invalid(52): 'Promise.all(...[...iterable])' > Error 1/1 1`] = `
+exports[`invalid(57): 'Promise.all(...[...iterable])' > Error 1/1 1`] = `
 "
 > 1 | Promise.all(...[...iterable])
     |             ^^^ Spread an array literal in arguments is unnecessary.
 "
 `;
 
-exports[`invalid(52): 'Promise.all(...[...iterable])' > Output 1`] = `
+exports[`invalid(57): 'Promise.all(...[...iterable])' > Output 1`] = `
 "
   1 | Promise.all(...iterable)
 "
 `;
 
-exports[`invalid(53): 'new Map(...[...iterable])' > Code 1`] = `
+exports[`invalid(58): 'new Map(...[...iterable])' > Code 1`] = `
 "
   1 | new Map(...[...iterable])
 "
 `;
 
-exports[`invalid(53): 'new Map(...[...iterable])' > Error 1/1 1`] = `
+exports[`invalid(58): 'new Map(...[...iterable])' > Error 1/1 1`] = `
 "
 > 1 | new Map(...[...iterable])
     |         ^^^ Spread an array literal in arguments is unnecessary.
 "
 `;
 
-exports[`invalid(53): 'new Map(...[...iterable])' > Output 1`] = `
+exports[`invalid(58): 'new Map(...[...iterable])' > Output 1`] = `
 "
   1 | new Map(...iterable)
 "

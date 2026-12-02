@@ -1,6 +1,8 @@
-# Disallow useless fallback when spreading in object literals
+# no-useless-fallback-in-spread
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow useless fallback when spreading in object literals.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,26 +11,25 @@
 
 Spreading [falsy values](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) in object literals won't add any unexpected properties, so it's unnecessary to add an empty object as fallback.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const object = {...(foo || {})};
-```
 
-```js
+// ❌
 const object = {...(foo ?? {})};
-```
 
-## Pass
-
-```js
+// ✅
 const object = {...foo};
 ```
 
 ```js
+// ✅
 const object = {...(foo && {})};
 ```
 
 ```js
+// ✅
 const array = [...(foo || [])];
 ```

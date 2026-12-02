@@ -10,8 +10,13 @@ const messages = {
 	[MESSAGE_ID_SUGGESTION]: 'Switch `{{name}}` to `Set`.',
 };
 
-const arrayMethodsReturnsArray = [
-	'concat',
+/*
+Some of these methods can be `Iterator`.
+
+Since `Iterator` don't have an `includes()` method, we are safe to assume they are array. Except `concat` and `slice` which can be a string: https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2216
+*/
+const methodsReturnsArray = [
+	// `Array`
 	'copyWithin',
 	'fill',
 	'filter',
@@ -19,14 +24,55 @@ const arrayMethodsReturnsArray = [
 	'flatMap',
 	'map',
 	'reverse',
-	'slice',
 	'sort',
 	'splice',
 	'toReversed',
 	'toSorted',
 	'toSpliced',
 	'with',
+
+	// `String`
+	'split',
+
+	// `Iterator`
+	'toArray',
 ];
+
+const methodsReturnsArrayAndString = ['slice', 'concat'];
+
+const isStringLiteral = (node) =>
+	(node.type === 'Literal' && typeof node.value === 'string') ||
+	(node.type === 'TemplateLiteral' && node.expressions.length === 0);
+
+const isIdentifierInitializedWithArray = (
+	node,
+	scope,
+	visitedVariables = new Set(),
+) => {
+	if (node.type !== 'Identifier') {
+		return false;
+	}
+
+	const variable = findVariable(scope, node);
+	if (
+		!variable ||
+		visitedVariables.has(variable) ||
+		variable.defs.length !== 1
+	) {
+		return false;
+	}
+
+	visitedVariables.add(variable);
+
+	const [definition] = variable.defs;
+
+	return (
+		definition.type === 'Variable' &&
+		definition.kind === 'const' &&
+		Boolean(definition.node.init) &&
+		isArrayMethodCall(definition.node.init, scope, visitedVariables)
+	);
+};
 
 const isIncludesCall = (node) => {
 	const {
@@ -74,9 +120,43 @@ const isMultipleCall = (identifier, node) => {
 	return false;
 };
 
+const isArrayMethodCall = (node, scope, visitedVariables = new Set()) =>
+	// `[]`
+	node.type === 'ArrayExpression' ||
+	// `Array()` and `new Array()`
+	isCallOrNewExpression(node, {
+		name: 'Array',
+		optional: false,
+	}) ||
+	// `Array.from()` and `Array.of()`
+	isMethodCall(node, {
+		object: 'Array',
+		methods: ['from', 'of'],
+		optionalCall: false,
+		optionalMember: false,
+	}) ||
+	// Methods that return an array
+	isMethodCall(node, {
+		methods: methodsReturnsArray,
+		optionalCall: false,
+		optionalMember: false,
+	}) ||
+	(isMethodCall(node, {
+		methods: methodsReturnsArrayAndString,
+		optionalCall: false,
+		optionalMember: false,
+	}) &&
+		!isStringLiteral(node.callee.object) &&
+		(node.callee.object.type !== 'Identifier' ||
+			isIdentifierInitializedWithArray(
+				node.callee.object,
+				scope,
+				visitedVariables,
+			)));
+
 /** @param {import('eslint').Rule.RuleContext} context */
-const create = (context) => ({
-	Identifier(node) {
+const create = (context) => {
+	context.on('Identifier', (node) => {
 		const {parent} = node;
 
 		if (
@@ -91,26 +171,7 @@ const create = (context) => ({
 					parent.parent.parent.type === 'ExportNamedDeclaration' &&
 					parent.parent.parent.declaration === parent.parent
 				) &&
-				// `[]`
-				(parent.init.type === 'ArrayExpression' ||
-					// `Array()` and `new Array()`
-					isCallOrNewExpression(parent.init, {
-						name: 'Array',
-						optional: false,
-					}) ||
-					// `Array.from()` and `Array.of()`
-					isMethodCall(parent.init, {
-						object: 'Array',
-						methods: ['from', 'of'],
-						optionalCall: false,
-						optionalMember: false,
-					}) ||
-					// Array methods that return an array
-					isMethodCall(parent.init, {
-						methods: arrayMethodsReturnsArray,
-						optionalCall: false,
-						optionalMember: false,
-					}))
+				isArrayMethodCall(parent.init, context.sourceCode.getScope(parent.init))
 			)
 		) {
 			return;
@@ -172,8 +233,8 @@ const create = (context) => ({
 		}
 
 		return problem;
-	},
-});
+	});
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {
@@ -183,7 +244,7 @@ const config = {
 		docs: {
 			description:
 				'Prefer `Set#has()` over `Array#includes()` when checking for existence or non-existence.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

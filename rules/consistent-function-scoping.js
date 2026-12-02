@@ -2,7 +2,11 @@ import {
 	getFunctionHeadLocation,
 	getFunctionNameWithKind,
 } from '@eslint-community/eslint-utils';
-import {getReferences, isNodeMatches} from './utils/index.js';
+import {
+	getReferences,
+	isNodeContainsLexicalThis,
+	isNodeMatches,
+} from './utils/index.js';
 import {functionTypes} from './ast/index.js';
 
 const MESSAGE_ID = 'consistent-function-scoping';
@@ -70,7 +74,7 @@ function checkReferences(scope, parent, scopeManager) {
 				return false;
 			}
 
-			// Look at the scope above the function definition to see if lives
+			// Look at the scope above the function definition to see if it lives
 			// next to the reference being checked
 			return isSameScope(parent, identifierParentScope.upper);
 		});
@@ -104,11 +108,11 @@ const isReactHook = (scope) =>
 	scope.block?.parent?.callee &&
 	isNodeMatches(scope.block.parent.callee, reactHooks);
 
-const isArrowFunctionWithThis = (scope) =>
-	scope.type === 'function' &&
-	scope.block?.type === 'ArrowFunctionExpression' &&
-	(scope.thisFound ||
-		scope.childScopes.some((scope) => isArrowFunctionWithThis(scope)));
+const isArrowFunctionNodeWithThis = (node, visitorKeys) =>
+	node.type === 'ArrowFunctionExpression' &&
+	// We avoid `scope.thisFound` because parser scope metadata differs; AST lexical checks are consistent.
+	// Include both params and body, because parameter defaults can reference lexical `this`.
+	isNodeContainsLexicalThis(node, visitorKeys);
 
 const iifeFunctionTypes = new Set([
 	'FunctionExpression',
@@ -119,10 +123,50 @@ const isIife = (node) =>
 	node.parent.type === 'CallExpression' &&
 	node.parent.callee === node;
 
-function checkNode(node, scopeManager) {
+// Helper to walk up the chain to find the first non-arrow ancestor
+function getNonArrowAncestor(node) {
+	let ancestor = node;
+	while (ancestor && ancestor.type === 'ArrowFunctionExpression') {
+		ancestor = ancestor.parent;
+	}
+
+	return ancestor;
+}
+
+// Helper to skip over a chain of ArrowFunctionExpression nodes
+function skipArrowFunctionChain(node) {
+	let current = node;
+	while (current.type === 'ArrowFunctionExpression') {
+		current = current.parent;
+	}
+
+	return current;
+}
+
+function handleNestedArrowFunctions(parentNode, node) {
+	// Skip over arrow function expressions when they are parents and we came from a ReturnStatement
+	// This handles nested arrow functions: return next => action => { ... }
+	// But only when we're in a return statement context
+	if (
+		parentNode.type === 'ArrowFunctionExpression' &&
+		node.type === 'ArrowFunctionExpression'
+	) {
+		const ancestor = getNonArrowAncestor(parentNode);
+		if (ancestor && ancestor.type === 'ReturnStatement') {
+			parentNode = skipArrowFunctionChain(parentNode);
+			if (parentNode.type === 'ReturnStatement') {
+				parentNode = parentNode.parent;
+			}
+		}
+	}
+
+	return parentNode;
+}
+
+function checkNode(node, scopeManager, sourceCode) {
 	const scope = scopeManager.acquire(node);
 
-	if (!scope || isArrowFunctionWithThis(scope)) {
+	if (!scope || isArrowFunctionNodeWithThis(node, sourceCode.visitorKeys)) {
 		return true;
 	}
 
@@ -139,7 +183,18 @@ function checkNode(node, scopeManager) {
 		parentNode = parentNode.parent;
 	}
 
-	if (parentNode.type === 'BlockStatement') {
+	// Only skip ReturnStatement for arrow functions
+	// Regular function expressions have different semantics and shouldn't be moved
+	if (
+		parentNode?.type === 'ReturnStatement' &&
+		node.type === 'ArrowFunctionExpression'
+	) {
+		parentNode = parentNode.parent;
+	}
+
+	parentNode = handleNestedArrowFunctions(parentNode, node);
+
+	if (parentNode?.type === 'BlockStatement') {
 		parentNode = parentNode.parent;
 	}
 
@@ -158,10 +213,7 @@ function checkNode(node, scopeManager) {
 
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
-	const {checkArrowFunctions} = {
-		checkArrowFunctions: true,
-		...context.options[0],
-	};
+	const {checkArrowFunctions} = context.options[0];
 	const {sourceCode} = context;
 	const {scopeManager} = sourceCode;
 
@@ -189,7 +241,7 @@ const create = (context) => {
 			return;
 		}
 
-		if (checkNode(node, scopeManager)) {
+		if (checkNode(node, scopeManager, sourceCode)) {
 			return;
 		}
 
@@ -211,6 +263,7 @@ const schema = [
 		properties: {
 			checkArrowFunctions: {
 				type: 'boolean',
+				description: 'Whether to check arrow functions.',
 			},
 		},
 	},

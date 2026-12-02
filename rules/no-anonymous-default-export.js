@@ -5,10 +5,13 @@ import {
 	isOpeningParenToken,
 } from '@eslint-community/eslint-utils';
 import helperValidatorIdentifier from '@babel/helper-validator-identifier';
-import getClassHeadLocation from './utils/get-class-head-location.js';
 import {camelCase, upperFirst} from 'scule';
-import {getParenthesizedRange} from './utils/parentheses.js';
-import {getScopes, getAvailableVariableName} from './utils/index.js';
+import {
+	getScopes,
+	getAvailableVariableName,
+	getParenthesizedRange,
+	getClassHeadLocation,
+} from './utils/index.js';
 import {isMemberExpression} from './ast/index.js';
 
 const {isIdentifierName} = helperValidatorIdentifier;
@@ -51,7 +54,8 @@ function getSuggestionName(node, filename, sourceCode) {
 	return name;
 }
 
-function addName(fixer, node, name, sourceCode) {
+function addName(fixer, node, name, context) {
+	const {sourceCode} = context;
 	switch (node.type) {
 		case 'ClassDeclaration':
 		case 'ClassExpression': {
@@ -86,7 +90,7 @@ function addName(fixer, node, name, sourceCode) {
 				);
 			const [arrowFunctionStart, arrowFunctionEnd] = getParenthesizedRange(
 				node,
-				sourceCode,
+				context,
 			);
 
 			let textBefore = sourceCode.text.slice(
@@ -132,7 +136,7 @@ function getProblem(node, context) {
 	let loc;
 	let description;
 	if (node.type === 'ClassDeclaration' || node.type === 'ClassExpression') {
-		loc = getClassHeadLocation(node, sourceCode);
+		loc = getClassHeadLocation(node, context);
 		description = 'class';
 	} else {
 		loc = getFunctionHeadLocation(node, sourceCode);
@@ -160,7 +164,7 @@ function getProblem(node, context) {
 			data: {
 				name: suggestionName,
 			},
-			fix: (fixer) => addName(fixer, node, suggestionName, sourceCode),
+			fix: (fixer) => addName(fixer, node, suggestionName, context),
 		},
 	];
 
@@ -190,7 +194,8 @@ const create = (context) => {
 					properties: 'exports',
 					computed: false,
 					optional: false,
-				}) || (node.left.type === 'Identifier', node.left.name === 'exports')
+				}) ||
+				(node.left.type === 'Identifier' && node.left.name === 'exports')
 			)
 		) {
 			return;
@@ -208,7 +213,7 @@ const config = {
 		docs: {
 			description:
 				'Disallow anonymous functions and classes as the default export.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		hasSuggestions: true,
 		messages,

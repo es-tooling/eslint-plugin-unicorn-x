@@ -160,6 +160,8 @@ const create = (context) => {
 const schema = [
 	{
 		enum: ['never', 'always'],
+		description:
+			'Whether to never or always use a leading `./` for relative URLs.',
 	},
 ];
 
@@ -170,7 +172,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Enforce consistent relative URL style.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

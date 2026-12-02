@@ -1,4 +1,5 @@
 import {pascalCase} from 'scule';
+import {getParenthesizedText, isNodeMatchesNameOrPath} from './utils/index.js';
 
 const MESSAGE_ID_INVALID_EXPORT = 'invalidExport';
 const messages = {
@@ -10,54 +11,132 @@ const nameRegexp = /^(?:[A-Z][\da-z]*)*Error$/;
 const getClassName = (name) =>
 	pascalCase(name).replace(/(?:error|)$/i, 'Error');
 
-const getConstructorMethod = (className) => `
-	constructor() {
-		super();
-		this.name = '${className}';
-	}
+const getNameProperty = (className) => `
+	name = '${className}';
 `;
 
+const getSuperClassName = (superClass) => {
+	if (superClass?.type === 'Identifier') {
+		return superClass.name;
+	}
+
+	if (
+		superClass?.type === 'MemberExpression' &&
+		!superClass.computed &&
+		superClass.property.type === 'Identifier'
+	) {
+		return superClass.property.name;
+	}
+};
+
 const hasValidSuperClass = (node) => {
-	if (!node.superClass) {
-		return false;
-	}
-
-	let {name, type, property} = node.superClass;
-
-	if (type === 'MemberExpression') {
-		({name} = property);
-	}
-
-	return nameRegexp.test(name);
+	const superClassName = getSuperClassName(node.superClass);
+	return Boolean(superClassName) && nameRegexp.test(superClassName);
 };
 
 const isSuperExpression = (node) =>
 	node.type === 'ExpressionStatement' &&
 	node.expression.type === 'CallExpression' &&
-	node.expression.callee.type === 'Super';
+	isNodeMatchesNameOrPath(node.expression.callee, 'super');
 
-const isAssignmentExpression = (node, name) => {
-	if (
-		node.type !== 'ExpressionStatement' ||
-		node.expression.type !== 'AssignmentExpression'
-	) {
-		return false;
-	}
+const isAssignmentExpression = (node, name) =>
+	node.type === 'ExpressionStatement' &&
+	node.expression.type === 'AssignmentExpression' &&
+	isNodeMatchesNameOrPath(node.expression.left, `this.${name}`);
 
-	const lhs = node.expression.left;
-
-	if (!lhs.object || lhs.object.type !== 'ThisExpression') {
-		return false;
-	}
-
-	return lhs.property.name === name;
-};
+const createInvalidNameError = (node, name) => ({
+	node,
+	message: `The \`name\` property should be set to \`${name}\`.`,
+});
 
 const isPropertyDefinition = (node, name) =>
 	node.type === 'PropertyDefinition' &&
+	!node.static &&
 	!node.computed &&
 	node.key.type === 'Identifier' &&
 	node.key.name === name;
+
+const isValidNameProperty = (nameProperty, className) =>
+	nameProperty?.value && nameProperty.value.value === className;
+
+function* checkConstructorBody(context, constructor, name, nameProperty) {
+	const {sourceCode} = context;
+	const constructorBodyNode = constructor.value.body;
+
+	// Verify the constructor has a body (TypeScript)
+	if (!constructorBodyNode) {
+		return;
+	}
+
+	const constructorBody = constructorBodyNode.body;
+
+	const superExpression = constructorBody.find((bodyNode) =>
+		isSuperExpression(bodyNode),
+	);
+	const messageExpressionIndex = constructorBody.findIndex((bodyNode) =>
+		isAssignmentExpression(bodyNode, 'message'),
+	);
+
+	if (!superExpression) {
+		yield {
+			node: constructorBodyNode,
+			message: 'Missing call to `super()` in constructor.',
+		};
+	} else if (messageExpressionIndex !== -1) {
+		const expression = constructorBody[messageExpressionIndex];
+
+		yield {
+			node: superExpression,
+			message:
+				'Pass the error message to `super()` instead of setting `this.message`.',
+			*fix(fixer) {
+				if (superExpression.expression.arguments.length === 0) {
+					const rhs = expression.expression.right;
+					const [start] = sourceCode.getRange(superExpression);
+					// This part crashes on ESLint 10, but it's still not correct.
+					// There can be spaces, comments after `super`
+					yield fixer.insertTextAfterRange(
+						[start, start + 6],
+						getParenthesizedText(rhs, context),
+					);
+				}
+
+				const start =
+					messageExpressionIndex === 0
+						? sourceCode.getRange(constructorBodyNode)[0]
+						: sourceCode.getRange(
+								constructorBody[messageExpressionIndex - 1],
+							)[1];
+				const [, end] = sourceCode.getRange(expression);
+				yield fixer.removeRange([start, end]);
+			},
+		};
+	}
+
+	const nameExpression = constructorBody.find((bodyNode) =>
+		isAssignmentExpression(bodyNode, 'name'),
+	);
+	if (!nameExpression) {
+		if (!isValidNameProperty(nameProperty, name)) {
+			yield createInvalidNameError(
+				nameProperty?.value ?? constructorBodyNode,
+				name,
+			);
+		}
+
+		return;
+	}
+
+	if (
+		nameExpression.expression.right.type !== 'Literal' ||
+		nameExpression.expression.right.value !== name
+	) {
+		yield createInvalidNameError(
+			nameExpression.expression.right ?? constructorBodyNode,
+			name,
+		);
+	}
+}
 
 function* customErrorDefinition(context, node) {
 	if (!hasValidSuperClass(node)) {
@@ -78,94 +157,41 @@ function* customErrorDefinition(context, node) {
 		};
 	}
 
-	const {sourceCode} = context;
 	const {body} = node.body;
-	const range = sourceCode.getRange(node.body);
+	const {sourceCode} = context;
 	const constructor = body.find((x) => x.kind === 'constructor');
+	const nameProperty = body.find((classNode) =>
+		isPropertyDefinition(classNode, 'name'),
+	);
 
 	if (!constructor) {
+		if (isValidNameProperty(nameProperty, name)) {
+			return;
+		}
+
+		const range = sourceCode.getRange(node.body);
 		yield {
-			node,
-			message: 'Add a constructor to your error.',
-			fix: (fixer) =>
-				fixer.insertTextAfterRange(
-					[range[0], range[0] + 1],
-					getConstructorMethod(name),
-				),
-		};
-		return;
-	}
-
-	const constructorBodyNode = constructor.value.body;
-
-	// Verify the constructor has a body (TypeScript)
-	if (!constructorBodyNode) {
-		return;
-	}
-
-	const constructorBody = constructorBodyNode.body;
-
-	const superExpression = constructorBody.find((body) =>
-		isSuperExpression(body),
-	);
-	const messageExpressionIndex = constructorBody.findIndex((x) =>
-		isAssignmentExpression(x, 'message'),
-	);
-
-	if (!superExpression) {
-		yield {
-			node: constructorBodyNode,
-			message: 'Missing call to `super()` in constructor.',
-		};
-	} else if (messageExpressionIndex !== -1) {
-		const expression = constructorBody[messageExpressionIndex];
-
-		yield {
-			node: superExpression,
-			message:
-				'Pass the error message to `super()` instead of setting `this.message`.',
-			*fix(fixer) {
-				if (superExpression.expression.arguments.length === 0) {
-					const rhs = expression.expression.right;
-					const [start] = sourceCode.getRange(superExpression);
-					yield fixer.insertTextAfterRange(
-						[start, start + 6],
-						rhs.raw || rhs.name,
-					);
+			...createInvalidNameError(nameProperty?.value ?? node, name),
+			fix(fixer) {
+				if (nameProperty?.value) {
+					return fixer.replaceText(nameProperty.value, `'${name}'`);
 				}
 
-				const start =
-					messageExpressionIndex === 0
-						? sourceCode.getRange(constructorBodyNode)[0]
-						: sourceCode.getRange(
-								constructorBody[messageExpressionIndex - 1],
-							)[1];
-				const [, end] = sourceCode.getRange(expression);
-				yield fixer.removeRange([start, end]);
+				if (nameProperty) {
+					return fixer.replaceText(nameProperty, getNameProperty(name).trim());
+				}
+
+				return fixer.insertTextAfterRange(
+					[range[0], range[0] + 1],
+					getNameProperty(name),
+				);
 			},
 		};
+
+		return;
 	}
 
-	const nameExpression = constructorBody.find((x) =>
-		isAssignmentExpression(x, 'name'),
-	);
-	if (!nameExpression) {
-		const nameProperty = body.find((node) =>
-			isPropertyDefinition(node, 'name'),
-		);
-
-		if (!nameProperty?.value || nameProperty.value.value !== name) {
-			yield {
-				node: nameProperty?.value ?? constructorBodyNode,
-				message: `The \`name\` property should be set to \`${name}\`.`,
-			};
-		}
-	} else if (nameExpression.expression.right.value !== name) {
-		yield {
-			node: nameExpression?.expression.right ?? constructorBodyNode,
-			message: `The \`name\` property should be set to \`${name}\`.`,
-		};
-	}
+	yield* checkConstructorBody(context, constructor, name, nameProperty);
 }
 
 const customErrorExport = (context, node) => {

@@ -1,6 +1,8 @@
-# Disallow empty files
+# no-empty-file
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow empty files.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 <!-- end auto-generated rule header -->
 <!-- Do not manually modify this header. Run: `npm run fix:eslint-docs` -->
@@ -16,7 +18,9 @@ Disallow any files only containing the following:
 - Empty block statements
 - Hashbang
 
-## Fail
+## Examples
+
+These files fail:
 
 ```js
 
@@ -47,7 +51,7 @@ Disallow any files only containing the following:
 #!/usr/bin/env node
 ```
 
-## Pass
+These files pass:
 
 ```js
 const x = 0;

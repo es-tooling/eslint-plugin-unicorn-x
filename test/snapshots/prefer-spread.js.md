@@ -724,6 +724,19 @@ exports[`invalid(7): '[1,].concat([2, 3],)' > Output 1`] = `
 "
 `;
 
+exports[`invalid(7): 'array.toSpliced(/* comment */)' > Code 1`] = `
+"
+  1 | array.toSpliced(/* comment */)
+"
+`;
+
+exports[`invalid(7): 'array.toSpliced(/* comment */)' > Error 1/1 1`] = `
+"
+> 1 | array.toSpliced(/* comment */)
+    |       ^^^^^^^^^ Prefer the spread operator over \`Array#toSpliced()\`.
+"
+`;
+
 exports[`invalid(7): 'bar()\\nfoo.slice()' > Code 1`] = `
 "
   1 | bar()
@@ -845,6 +858,23 @@ exports[`invalid(8): 'const foo = 1\\nArray.from(arrayLike).…' > Output 1`] = 
 "
 `;
 
+exports[`invalid(9): '"string".split(/* comment */ "")' > Code 1`] = `
+"
+  1 | "string".split(/* comment */ "")
+"
+`;
+
+exports[`invalid(9): '"string".split(/* comment */ "")' > Error 1/1 1`] = `
+"
+> 1 | "string".split(/* comment */ "")
+    |          ^^^^^ Prefer the spread operator over \`String#split('')\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Use \`...\` operator.
+  1 | [..."string"]
+"
+`;
+
 exports[`invalid(9): '(( (( (( [1,] )).concat ))( (([2, 3])…' > Code 1`] = `
 "
   1 | (( (( (( [1,] )).concat ))( (([2, 3])) , bar ) ))
@@ -861,6 +891,25 @@ exports[`invalid(9): '(( (( (( [1,] )).concat ))( (([2, 3])…' > Error 1/1 1`] 
 exports[`invalid(9): '(( (( (( [1,] )).concat ))( (([2, 3])…' > Output 1`] = `
 "
   1 | (( (( (( [1, 2, 3,] )).concat ))( bar ) ))
+"
+`;
+
+exports[`invalid(9): 'array.slice(0)' > Code 1`] = `
+"
+  1 | array.slice(0)
+"
+`;
+
+exports[`invalid(9): 'array.slice(0)' > Error 1/1 1`] = `
+"
+> 1 | array.slice(0)
+    |       ^^^^^ Prefer the spread operator over \`Array#slice()\`.
+"
+`;
+
+exports[`invalid(9): 'array.slice(0)' > Output 1`] = `
+"
+  1 | [...array]
 "
 `;
 
@@ -886,39 +935,20 @@ exports[`invalid(9): 'const foo = /./\\nArray.from(arrayLike…' > Output 1`] = 
 "
 `;
 
-exports[`invalid(9): 'new Uint8Array([10, 20, 30, 40, 50]).…' > Code 1`] = `
+exports[`invalid(10): 'array.slice(0b0)' > Code 1`] = `
 "
-  1 | new Uint8Array([10, 20, 30, 40, 50]).slice()
-"
-`;
-
-exports[`invalid(9): 'new Uint8Array([10, 20, 30, 40, 50]).…' > Error 1/1 1`] = `
-"
-> 1 | new Uint8Array([10, 20, 30, 40, 50]).slice()
-    |                                      ^^^^^ Prefer the spread operator over \`Array#slice()\`.
+  1 | array.slice(0b0)
 "
 `;
 
-exports[`invalid(9): 'new Uint8Array([10, 20, 30, 40, 50]).…' > Output 1`] = `
+exports[`invalid(10): 'array.slice(0b0)' > Error 1/1 1`] = `
 "
-  1 | [...new Uint8Array([10, 20, 30, 40, 50])]
-"
-`;
-
-exports[`invalid(10): 'array.slice(0)' > Code 1`] = `
-"
-  1 | array.slice(0)
-"
-`;
-
-exports[`invalid(10): 'array.slice(0)' > Error 1/1 1`] = `
-"
-> 1 | array.slice(0)
+> 1 | array.slice(0b0)
     |       ^^^^^ Prefer the spread operator over \`Array#slice()\`.
 "
 `;
 
-exports[`invalid(10): 'array.slice(0)' > Output 1`] = `
+exports[`invalid(10): 'array.slice(0b0)' > Output 1`] = `
 "
   1 | [...array]
 "
@@ -965,20 +995,37 @@ exports[`invalid(10): 'foo.concat(2)' > Output 1`] = `
 "
 `;
 
-exports[`invalid(11): 'array.slice(0b0)' > Code 1`] = `
+exports[`invalid(10): 'unknown.split(/* comment */ "")' > Code 1`] = `
 "
-  1 | array.slice(0b0)
+  1 | unknown.split(/* comment */ "")
 "
 `;
 
-exports[`invalid(11): 'array.slice(0b0)' > Error 1/1 1`] = `
+exports[`invalid(10): 'unknown.split(/* comment */ "")' > Error 1/1 1`] = `
 "
-> 1 | array.slice(0b0)
+> 1 | unknown.split(/* comment */ "")
+    |         ^^^^^ Prefer the spread operator over \`String#split('')\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Use \`...\` operator.
+  1 | [...unknown]
+"
+`;
+
+exports[`invalid(11): 'array.slice(0.00)' > Code 1`] = `
+"
+  1 | array.slice(0.00)
+"
+`;
+
+exports[`invalid(11): 'array.slice(0.00)' > Error 1/1 1`] = `
+"
+> 1 | array.slice(0.00)
     |       ^^^^^ Prefer the spread operator over \`Array#slice()\`.
 "
 `;
 
-exports[`invalid(11): 'array.slice(0b0)' > Output 1`] = `
+exports[`invalid(11): 'array.slice(0.00)' > Output 1`] = `
 "
   1 | [...array]
 "
@@ -1025,20 +1072,20 @@ exports[`invalid(11): 'foo.concat([2, 3])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(12): 'array.slice(0.00)' > Code 1`] = `
+exports[`invalid(12): 'array.slice(0.00, )' > Code 1`] = `
 "
-  1 | array.slice(0.00)
+  1 | array.slice(0.00, )
 "
 `;
 
-exports[`invalid(12): 'array.slice(0.00)' > Error 1/1 1`] = `
+exports[`invalid(12): 'array.slice(0.00, )' > Error 1/1 1`] = `
 "
-> 1 | array.slice(0.00)
+> 1 | array.slice(0.00, )
     |       ^^^^^ Prefer the spread operator over \`Array#slice()\`.
 "
 `;
 
-exports[`invalid(12): 'array.slice(0.00)' > Output 1`] = `
+exports[`invalid(12): 'array.slice(0.00, )' > Output 1`] = `
 "
   1 | [...array]
 "
@@ -1085,22 +1132,22 @@ exports[`invalid(12): 'foo.concat(2,)' > Output 1`] = `
 "
 `;
 
-exports[`invalid(13): 'array.slice(0.00, )' > Code 1`] = `
+exports[`invalid(13): '(/* comment */ array).slice()' > Code 1`] = `
 "
-  1 | array.slice(0.00, )
-"
-`;
-
-exports[`invalid(13): 'array.slice(0.00, )' > Error 1/1 1`] = `
-"
-> 1 | array.slice(0.00, )
-    |       ^^^^^ Prefer the spread operator over \`Array#slice()\`.
+  1 | (/* comment */ array).slice()
 "
 `;
 
-exports[`invalid(13): 'array.slice(0.00, )' > Output 1`] = `
+exports[`invalid(13): '(/* comment */ array).slice()' > Error 1/1 1`] = `
 "
-  1 | [...array]
+> 1 | (/* comment */ array).slice()
+    |                       ^^^^^ Prefer the spread operator over \`Array#slice()\`.
+"
+`;
+
+exports[`invalid(13): '(/* comment */ array).slice()' > Output 1`] = `
+"
+  1 | [...(/* comment */ array)]
 "
 `;
 
@@ -1164,6 +1211,19 @@ exports[`invalid(14): '(( (( ((foo)).concat ))( (([2, 3])) ,…' > Error 1/1 1`]
 exports[`invalid(14): '(( (( ((foo)).concat ))( (([2, 3])) ,…' > Output 1`] = `
 "
   1 | (( (( [...((foo)), 2, 3] )) ))
+"
+`;
+
+exports[`invalid(14): 'array.slice(/* comment */)' > Code 1`] = `
+"
+  1 | array.slice(/* comment */)
+"
+`;
+
+exports[`invalid(14): 'array.slice(/* comment */)' > Error 1/1 1`] = `
+"
+> 1 | array.slice(/* comment */)
+    |       ^^^^^ Prefer the spread operator over \`Array#slice()\`.
 "
 `;
 
@@ -1902,7 +1962,7 @@ Suggestion 3/4: Test first argument with \`Array.isArray(…)\`.
   1 | [...foo, ...(Array.isArray(bar) ? bar : [bar]), 2, 3].concat(baz)
 
 --------------------------------------------------------------------------------
-Suggestion 4/4: Spread all unknown arguments\`.
+Suggestion 4/4: Spread all unknown arguments.
   1 | [...foo, ...bar, 2, 3, ...baz]
 "
 `;
@@ -1947,22 +2007,16 @@ Suggestion 2/2: First argument is not an \`array\`.
 "
 `;
 
-exports[`invalid(33): '/* 1 */ Array /* 2 */ .from /* 3 */ (…' > Code 1`] = `
+exports[`invalid(33): 'Array.from((/* keep */ [1]))' > Code 1`] = `
 "
-  1 | /* 1 */ Array /* 2 */ .from /* 3 */ ( /* 4 */ a /* 5 */,)
-"
-`;
-
-exports[`invalid(33): '/* 1 */ Array /* 2 */ .from /* 3 */ (…' > Error 1/1 1`] = `
-"
-> 1 | /* 1 */ Array /* 2 */ .from /* 3 */ ( /* 4 */ a /* 5 */,)
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer the spread operator over \`Array.from(…)\`.
+  1 | Array.from((/* keep */ [1]))
 "
 `;
 
-exports[`invalid(33): '/* 1 */ Array /* 2 */ .from /* 3 */ (…' > Output 1`] = `
+exports[`invalid(33): 'Array.from((/* keep */ [1]))' > Error 1/1 1`] = `
 "
-  1 | /* 1 */ [...a]
+> 1 | Array.from((/* keep */ [1]))
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer the spread operator over \`Array.from(…)\`.
 "
 `;
 
@@ -1991,6 +2045,25 @@ Suggestion 3/3: Test first argument with \`Array.isArray(…)\`.
 "
 `;
 
+exports[`invalid(34): 'Array.from((/* comment */ foo))' > Code 1`] = `
+"
+  1 | Array.from((/* comment */ foo))
+"
+`;
+
+exports[`invalid(34): 'Array.from((/* comment */ foo))' > Error 1/1 1`] = `
+"
+> 1 | Array.from((/* comment */ foo))
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer the spread operator over \`Array.from(…)\`.
+"
+`;
+
+exports[`invalid(34): 'Array.from((/* comment */ foo))' > Output 1`] = `
+"
+  1 | [...(/* comment */ foo)]
+"
+`;
+
 exports[`invalid(34): 'async function a() {return [].concat(…' > Code 1`] = `
 "
   1 | async function a() {return [].concat(((await bar)))}
@@ -2012,6 +2085,19 @@ Suggestion 2/2: First argument is not an \`array\`.
 "
 `;
 
+exports[`invalid(35): '/* 1 */ Array /* 2 */ .from /* 3 */ (…' > Code 1`] = `
+"
+  1 | /* 1 */ Array /* 2 */ .from /* 3 */ ( /* 4 */ a /* 5 */,)
+"
+`;
+
+exports[`invalid(35): '/* 1 */ Array /* 2 */ .from /* 3 */ (…' > Error 1/1 1`] = `
+"
+> 1 | /* 1 */ Array /* 2 */ .from /* 3 */ ( /* 4 */ a /* 5 */,)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer the spread operator over \`Array.from(…)\`.
+"
+`;
+
 exports[`invalid(35): 'foo.concat((0, 1))' > Code 1`] = `
 "
   1 | foo.concat((0, 1))
@@ -2028,6 +2114,19 @@ exports[`invalid(35): 'foo.concat((0, 1))' > Error 1/1 1`] = `
 exports[`invalid(35): 'foo.concat((0, 1))' > Output 1`] = `
 "
   1 | [...foo, (0, 1)]
+"
+`;
+
+exports[`invalid(36): 'Array.from(/* comment */ foo)' > Code 1`] = `
+"
+  1 | Array.from(/* comment */ foo)
+"
+`;
+
+exports[`invalid(36): 'Array.from(/* comment */ foo)' > Error 1/1 1`] = `
+"
+> 1 | Array.from(/* comment */ foo)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer the spread operator over \`Array.from(…)\`.
 "
 `;
 
@@ -2348,7 +2447,7 @@ Suggestion 3/4: Test first argument with \`Array.isArray(…)\`.
   1 | [...foo, ...(Array.isArray(bar) ? bar : [bar]), 2, 3, 4].concat(baz, 5, [6, 7])
 
 --------------------------------------------------------------------------------
-Suggestion 4/4: Spread all unknown arguments\`.
+Suggestion 4/4: Spread all unknown arguments.
   1 | [...foo, ...bar, 2, 3, 4, ...baz, 5, 6, 7]
 "
 `;
@@ -2701,5 +2800,225 @@ exports[`invalid(68): 'foo.join(foo, bar).concat("...")' > Error 1/1 1`] = `
 exports[`invalid(68): 'foo.join(foo, bar).concat("...")' > Output 1`] = `
 "
   1 | [...foo.join(foo, bar), "..."]
+"
+`;
+
+exports[`invalid(69): 'foo.concat((/* keep */ [1]))' > Code 1`] = `
+"
+  1 | foo.concat((/* keep */ [1]))
+"
+`;
+
+exports[`invalid(69): 'foo.concat((/* keep */ [1]))' > Error 1/1 1`] = `
+"
+> 1 | foo.concat((/* keep */ [1]))
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(69): 'foo.concat((/* keep */ [1]))' > Output 1`] = `
+"
+  1 | [...foo, ...(/* keep */ [1])]
+"
+`;
+
+exports[`invalid(70): '[1].concat([/* keep */ 2])' > Code 1`] = `
+"
+  1 | [1].concat([/* keep */ 2])
+"
+`;
+
+exports[`invalid(70): '[1].concat([/* keep */ 2])' > Error 1/1 1`] = `
+"
+> 1 | [1].concat([/* keep */ 2])
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(70): '[1].concat([/* keep */ 2])' > Output 1`] = `
+"
+  1 | [1, /* keep */ 2]
+"
+`;
+
+exports[`invalid(71): '[1].concat([2, /* keep */], [3])' > Code 1`] = `
+"
+  1 | [1].concat([2, /* keep */], [3])
+"
+`;
+
+exports[`invalid(71): '[1].concat([2, /* keep */], [3])' > Error 1/1 1`] = `
+"
+> 1 | [1].concat([2, /* keep */], [3])
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(72): 'foo.concat((/* keep */ []))' > Code 1`] = `
+"
+  1 | foo.concat((/* keep */ []))
+"
+`;
+
+exports[`invalid(72): 'foo.concat((/* keep */ []))' > Error 1/1 1`] = `
+"
+> 1 | foo.concat((/* keep */ []))
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(73): 'foo.concat([/* keep */])' > Code 1`] = `
+"
+  1 | foo.concat([/* keep */])
+"
+`;
+
+exports[`invalid(73): 'foo.concat([/* keep */])' > Error 1/1 1`] = `
+"
+> 1 | foo.concat([/* keep */])
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(74): 'foo.concat([1], /* keep */ bar)' > Code 1`] = `
+"
+  1 | foo.concat([1], /* keep */ bar)
+"
+`;
+
+exports[`invalid(74): 'foo.concat([1], /* keep */ bar)' > Error 1/1 1`] = `
+"
+> 1 | foo.concat([1], /* keep */ bar)
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(74): 'foo.concat([1], /* keep */ bar)' > Output 1`] = `
+"
+  1 | [...foo, 1].concat(/* keep */ bar)
+"
+`;
+
+exports[`invalid(75): 'foo.concat(/* keep */ [1], bar)' > Code 1`] = `
+"
+  1 | foo.concat(/* keep */ [1], bar)
+"
+`;
+
+exports[`invalid(75): 'foo.concat(/* keep */ [1], bar)' > Error 1/1 1`] = `
+"
+> 1 | foo.concat(/* keep */ [1], bar)
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(76): 'foo.concat(\\n\\t// keep\\n\\t[1],\\n\\tbar…' > Code 1`] = `
+"
+  1 | foo.concat(
+  2 | 	// keep
+  3 | 	[1],
+  4 | 	bar,
+  5 | )
+"
+`;
+
+exports[`invalid(76): 'foo.concat(\\n\\t// keep\\n\\t[1],\\n\\tbar…' > Error 1/1 1`] = `
+"
+> 1 | foo.concat(
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+  2 | 	// keep
+  3 | 	[1],
+  4 | 	bar,
+  5 | )
+"
+`;
+
+exports[`invalid(77): 'foo.concat(\\n\\t// keep\\n\\t[1],\\n)' > Code 1`] = `
+"
+  1 | foo.concat(
+  2 | 	// keep
+  3 | 	[1],
+  4 | )
+"
+`;
+
+exports[`invalid(77): 'foo.concat(\\n\\t// keep\\n\\t[1],\\n)' > Error 1/1 1`] = `
+"
+> 1 | foo.concat(
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+  2 | 	// keep
+  3 | 	[1],
+  4 | )
+"
+`;
+
+exports[`invalid(78): 'foo/* keep */.concat([1], bar)' > Code 1`] = `
+"
+  1 | foo/* keep */.concat([1], bar)
+"
+`;
+
+exports[`invalid(78): 'foo/* keep */.concat([1], bar)' > Error 1/1 1`] = `
+"
+> 1 | foo/* keep */.concat([1], bar)
+    |               ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(79): 'foo.concat(/* keep */ [1])' > Code 1`] = `
+"
+  1 | foo.concat(/* keep */ [1])
+"
+`;
+
+exports[`invalid(79): 'foo.concat(/* keep */ [1])' > Error 1/1 1`] = `
+"
+> 1 | foo.concat(/* keep */ [1])
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(80): 'foo/* keep */.concat([1])' > Code 1`] = `
+"
+  1 | foo/* keep */.concat([1])
+"
+`;
+
+exports[`invalid(80): 'foo/* keep */.concat([1])' > Error 1/1 1`] = `
+"
+> 1 | foo/* keep */.concat([1])
+    |               ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(81): '[1].concat(/* comment */ 2)' > Code 1`] = `
+"
+  1 | [1].concat(/* comment */ 2)
+"
+`;
+
+exports[`invalid(81): '[1].concat(/* comment */ 2)' > Error 1/1 1`] = `
+"
+> 1 | [1].concat(/* comment */ 2)
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+"
+`;
+
+exports[`invalid(82): '[1].concat(\\n\\t// eslint-disable-next…' > Code 1`] = `
+"
+  1 | [1].concat(
+  2 | 	// eslint-disable-next-line no-restricted-syntax
+  3 | 	[2, 3],
+  4 | )
+"
+`;
+
+exports[`invalid(82): '[1].concat(\\n\\t// eslint-disable-next…' > Error 1/1 1`] = `
+"
+> 1 | [1].concat(
+    |     ^^^^^^ Prefer the spread operator over \`Array#concat(…)\`.
+  2 | 	// eslint-disable-next-line no-restricted-syntax
+  3 | 	[2, 3],
+  4 | )
 "
 `;

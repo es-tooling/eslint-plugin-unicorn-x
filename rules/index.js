@@ -7,6 +7,7 @@ import consistentDestructuring from './consistent-destructuring.js';
 import consistentEmptyArraySpread from './consistent-empty-array-spread.js';
 import consistentExistenceIndexCheck from './consistent-existence-index-check.js';
 import consistentFunctionScoping from './consistent-function-scoping.js';
+import consistentTemplateLiteralEscape from './consistent-template-literal-escape.js';
 import customErrorDefinition from './custom-error-definition.js';
 import emptyBraceSpaces from './empty-brace-spaces.js';
 import errorMessage from './error-message.js';
@@ -15,6 +16,7 @@ import expiringTodoComments from './expiring-todo-comments.js';
 import explicitLengthCheck from './explicit-length-check.js';
 import filenameCase from './filename-case.js';
 import importStyle from './import-style.js';
+import isolatedFunctions from './isolated-functions.js';
 import newForBuiltins from './new-for-builtins.js';
 import noAbusiveEslintDisable from './no-abusive-eslint-disable.js';
 import noAccessorRecursion from './no-accessor-recursion.js';
@@ -32,6 +34,7 @@ import noDocumentCookie from './no-document-cookie.js';
 import noEmptyFile from './no-empty-file.js';
 import noForLoop from './no-for-loop.js';
 import noHexEscape from './no-hex-escape.js';
+import noImmediateMutation from './no-immediate-mutation.js';
 import noInstanceofBuiltins from './no-instanceof-builtins.js';
 import noInvalidFetchOptions from './no-invalid-fetch-options.js';
 import noInvalidRemoveEventListener from './no-invalid-remove-event-listener.js';
@@ -60,8 +63,10 @@ import noUnnecessarySliceEnd from './no-unnecessary-slice-end.js';
 import noUnreadableArrayDestructuring from './no-unreadable-array-destructuring.js';
 import noUnreadableIife from './no-unreadable-iife.js';
 import noUnusedProperties from './no-unused-properties.js';
+import noUselessCollectionArgument from './no-useless-collection-argument.js';
 import noUselessErrorCaptureStackTrace from './no-useless-error-capture-stack-trace.js';
 import noUselessFallbackInSpread from './no-useless-fallback-in-spread.js';
+import noUselessIteratorToArray from './no-useless-iterator-to-array.js';
 import noUselessLengthCheck from './no-useless-length-check.js';
 import noUselessPromiseResolveReject from './no-useless-promise-resolve-reject.js';
 import noUselessSpread from './no-useless-spread.js';
@@ -77,8 +82,10 @@ import preferArrayFlat from './prefer-array-flat.js';
 import preferArrayIndexOf from './prefer-array-index-of.js';
 import preferArraySome from './prefer-array-some.js';
 import preferAt from './prefer-at.js';
+import preferBigintLiterals from './prefer-bigint-literals.js';
 import preferBlobReadingMethods from './prefer-blob-reading-methods.js';
 import preferClassFields from './prefer-class-fields.js';
+import preferClasslistToggle from './prefer-classlist-toggle.js';
 import preferCodePoint from './prefer-code-point.js';
 import preferDateNow from './prefer-date-now.js';
 import preferDefaultParameters from './prefer-default-parameters.js';
@@ -109,8 +116,10 @@ import preferPrototypeMethods from './prefer-prototype-methods.js';
 import preferQuerySelector from './prefer-query-selector.js';
 import preferReflectApply from './prefer-reflect-apply.js';
 import preferRegexpTest from './prefer-regexp-test.js';
+import preferResponseStaticJson from './prefer-response-static-json.js';
 import preferSetHas from './prefer-set-has.js';
 import preferSetSize from './prefer-set-size.js';
+import preferSimpleConditionFirst from './prefer-simple-condition-first.js';
 import preferSingleCall from './prefer-single-call.js';
 import preferSpread from './prefer-spread.js';
 import preferStringRaw from './prefer-string-raw.js';
@@ -126,11 +135,13 @@ import preferTypeError from './prefer-type-error.js';
 import preventAbbreviations from './prevent-abbreviations.js';
 import relativeUrlStyle from './relative-url-style.js';
 import requireArrayJoinSeparator from './require-array-join-separator.js';
+import requireModuleAttributes from './require-module-attributes.js';
 import requireModuleSpecifiers from './require-module-specifiers.js';
 import requireNumberToFixedDigitsArgument from './require-number-to-fixed-digits-argument.js';
 import requirePostMessageTargetOrigin from './require-post-message-target-origin.js';
 import stringContent from './string-content.js';
 import switchCaseBraces from './switch-case-braces.js';
+import switchCaseBreakPosition from './switch-case-break-position.js';
 import templateIndent from './template-indent.js';
 import textEncodingIdentifierCase from './text-encoding-identifier-case.js';
 import throwNewError from './throw-new-error.js';
@@ -159,6 +170,10 @@ const rules = {
 		consistentFunctionScoping,
 		'consistent-function-scoping',
 	),
+	'consistent-template-literal-escape': createRule(
+		consistentTemplateLiteralEscape,
+		'consistent-template-literal-escape',
+	),
 	'custom-error-definition': createRule(
 		customErrorDefinition,
 		'custom-error-definition',
@@ -176,6 +191,7 @@ const rules = {
 	),
 	'filename-case': createRule(filenameCase, 'filename-case'),
 	'import-style': createRule(importStyle, 'import-style'),
+	'isolated-functions': createRule(isolatedFunctions, 'isolated-functions'),
 	'new-for-builtins': createRule(newForBuiltins, 'new-for-builtins'),
 	'no-abusive-eslint-disable': createRule(
 		noAbusiveEslintDisable,
@@ -214,6 +230,10 @@ const rules = {
 	'no-empty-file': createRule(noEmptyFile, 'no-empty-file'),
 	'no-for-loop': createRule(noForLoop, 'no-for-loop'),
 	'no-hex-escape': createRule(noHexEscape, 'no-hex-escape'),
+	'no-immediate-mutation': createRule(
+		noImmediateMutation,
+		'no-immediate-mutation',
+	),
 	'no-instanceof-builtins': createRule(
 		noInstanceofBuiltins,
 		'no-instanceof-builtins',
@@ -290,6 +310,10 @@ const rules = {
 		noUnusedProperties,
 		'no-unused-properties',
 	),
+	'no-useless-collection-argument': createRule(
+		noUselessCollectionArgument,
+		'no-useless-collection-argument',
+	),
 	'no-useless-error-capture-stack-trace': createRule(
 		noUselessErrorCaptureStackTrace,
 		'no-useless-error-capture-stack-trace',
@@ -297,6 +321,10 @@ const rules = {
 	'no-useless-fallback-in-spread': createRule(
 		noUselessFallbackInSpread,
 		'no-useless-fallback-in-spread',
+	),
+	'no-useless-iterator-to-array': createRule(
+		noUselessIteratorToArray,
+		'no-useless-iterator-to-array',
 	),
 	'no-useless-length-check': createRule(
 		noUselessLengthCheck,
@@ -337,11 +365,19 @@ const rules = {
 	),
 	'prefer-array-some': createRule(preferArraySome, 'prefer-array-some', true),
 	'prefer-at': createRule(preferAt, 'prefer-at'),
+	'prefer-bigint-literals': createRule(
+		preferBigintLiterals,
+		'prefer-bigint-literals',
+	),
 	'prefer-blob-reading-methods': createRule(
 		preferBlobReadingMethods,
 		'prefer-blob-reading-methods',
 	),
 	'prefer-class-fields': createRule(preferClassFields, 'prefer-class-fields'),
+	'prefer-classlist-toggle': createRule(
+		preferClasslistToggle,
+		'prefer-classlist-toggle',
+	),
 	'prefer-code-point': createRule(preferCodePoint, 'prefer-code-point'),
 	'prefer-date-now': createRule(preferDateNow, 'prefer-date-now'),
 	'prefer-default-parameters': createRule(
@@ -437,8 +473,16 @@ const rules = {
 		'prefer-regexp-test',
 		true,
 	),
+	'prefer-response-static-json': createRule(
+		preferResponseStaticJson,
+		'prefer-response-static-json',
+	),
 	'prefer-set-has': createRule(preferSetHas, 'prefer-set-has'),
 	'prefer-set-size': createRule(preferSetSize, 'prefer-set-size'),
+	'prefer-simple-condition-first': createRule(
+		preferSimpleConditionFirst,
+		'prefer-simple-condition-first',
+	),
 	'prefer-single-call': createRule(preferSingleCall, 'prefer-single-call'),
 	'prefer-spread': createRule(preferSpread, 'prefer-spread', true),
 	'prefer-string-raw': createRule(preferStringRaw, 'prefer-string-raw'),
@@ -477,6 +521,10 @@ const rules = {
 		requireArrayJoinSeparator,
 		'require-array-join-separator',
 	),
+	'require-module-attributes': createRule(
+		requireModuleAttributes,
+		'require-module-attributes',
+	),
 	'require-module-specifiers': createRule(
 		requireModuleSpecifiers,
 		'require-module-specifiers',
@@ -492,6 +540,10 @@ const rules = {
 	),
 	'string-content': createRule(stringContent, 'string-content'),
 	'switch-case-braces': createRule(switchCaseBraces, 'switch-case-braces'),
+	'switch-case-break-position': createRule(
+		switchCaseBreakPosition,
+		'switch-case-break-position',
+	),
 	'template-indent': createRule(templateIndent, 'template-indent'),
 	'text-encoding-identifier-case': createRule(
 		textEncodingIdentifierCase,

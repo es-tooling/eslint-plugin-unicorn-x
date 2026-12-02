@@ -1,23 +1,37 @@
-# Disallow assigning `this` to a variable
+# no-this-assignment
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow assigning `this` to a variable.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 <!-- end auto-generated rule header -->
 <!-- Do not manually modify this header. Run: `npm run fix:eslint-docs` -->
 
 `this` should be used directly. If you want a reference to `this` from a higher scope, consider using [arrow function expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) or [`Function#bind()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_objects/Function/bind).
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const foo = this;
 
 setTimeout(function () {
 	foo.bar();
 }, 1000);
+
+// ✅
+setTimeout(() => {
+	this.bar();
+}, 1000);
+
+// ✅
+setTimeout(function () {
+	this.bar();
+}.bind(this), 1000);
 ```
 
 ```js
+// ❌
 const foo = this;
 
 class Bar {
@@ -27,23 +41,8 @@ class Bar {
 }
 
 new Bar().method();
-```
 
-## Pass
-
-```js
-setTimeout(() => {
-	this.bar();
-}, 1000);
-```
-
-```js
-setTimeout(function () {
-	this.bar();
-}.bind(this), 1000);
-```
-
-```js
+// ✅
 class Bar {
 	constructor(fooInstance) {
 		this.fooInstance = fooInstance;

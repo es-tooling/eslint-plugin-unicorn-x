@@ -1,6 +1,8 @@
-# Enforce specific import styles per module
+# import-style
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Enforce specific import styles per module.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 <!-- end auto-generated rule header -->
 <!-- Do not manually modify this header. Run: `npm run fix:eslint-docs` -->
@@ -14,21 +16,24 @@ This rule defines 4 import styles:
 - `namespace` - `import * as path from 'path'` or `const path = require('path')`
 - `named` - `import {inspect} from 'util'` or `const {inspect} = require('util')`
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const util = require('node:util');
 
-import util from 'node:util';
-
-import * as util from 'node:util';
+// ✅
+const {promisify} = require('node:util');
 ```
 
-## Pass
-
 ```js
-const {promisify} = require('node:util');
+// ❌
+import util from 'node:util';
 
+// ❌
+import * as util from 'node:util';
+
+// ✅
 import {promisify} from 'node:util';
 ```
 

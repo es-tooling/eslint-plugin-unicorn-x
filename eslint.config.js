@@ -26,11 +26,12 @@ const config = [
 		],
 	},
 	{
+		files: ['**/*.js'],
 		rules: {
 			'unicorn-x/escape-case': 'off',
 			'unicorn-x/expiring-todo-comments': 'off',
 			'unicorn-x/no-hex-escape': 'off',
-			'unicorn-x/no-null': 'error',
+			'unicorn-x/no-null': 'off',
 			'unicorn-x/prefer-array-flat': ['error', {
 				functions: [
 					'flat',
@@ -58,10 +59,16 @@ const config = [
 					pattern: '.+',
 				},
 			],
+			'eslint-plugin/require-meta-docs-recommended': [
+				'error',
+				{
+					allowNonBoolean: true,
+				},
+			],
 			'eslint-plugin/require-meta-docs-url': 'off',
 			'eslint-plugin/require-meta-has-suggestions': 'off',
 			'eslint-plugin/require-meta-schema': 'off',
-			'eslint-plugin/require-meta-schema-description': 'off',
+			'eslint-plugin/require-meta-schema-description': 'error',
 		},
 	},
 	{

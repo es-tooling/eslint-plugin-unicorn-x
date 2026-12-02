@@ -51,6 +51,11 @@ test.snapshot({
 			import assert from 'node:assert/strict';
 			console.log(assert)
 		`,
+		// We are not checking this
+		outdent`
+			import {'strict' as assert} from 'assert';
+			assert(foo)
+		`,
 		...[
 			'import type assert from "node:assert/strict";',
 			'import {type strict as assert} from "node:assert/strict";',
@@ -119,7 +124,7 @@ test.snapshot({
 			i(foo);
 			j(foo);
 		`,
-		// Optional call, not really matters
+		// Optional call, doesn't really matter
 		outdent`
 			import assert from 'node:assert';
 			assert?.(foo)

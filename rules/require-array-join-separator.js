@@ -48,7 +48,7 @@ const create = (context) => ({
 			},
 			messageId: MESSAGE_ID,
 			/** @param {import('eslint').Rule.RuleFixer} fixer */
-			fix: (fixer) => appendArgument(fixer, node, "','", sourceCode),
+			fix: (fixer) => appendArgument(fixer, node, "','", context),
 		};
 	},
 });
@@ -60,7 +60,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Enforce using the separator argument with `Array#join()`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		messages,

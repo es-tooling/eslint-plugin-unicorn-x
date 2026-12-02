@@ -244,4 +244,5 @@ class SnapshotRuleTester {
 	}
 }
 
+export {visualizeEslintMessage};
 export default SnapshotRuleTester;

@@ -1,6 +1,8 @@
-# Prefer using `structuredClone` to create a deep clone
+# prefer-structured-clone
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Prefer using `structuredClone` to create a deep clone.
+
+💼🚫 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config). This rule is _disabled_ in the ☑️ `unopinionated` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
 
 💡 This rule is manually fixable by [editor suggestions](https://eslint.org/docs/latest/use/core-concepts#rule-suggestions).
 
@@ -9,19 +11,16 @@
 
 [`structuredClone`](https://developer.mozilla.org/en-US/docs/Web/API/structuredClone) is the modern way to create a deep clone of a value.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const clone = JSON.parse(JSON.stringify(foo));
-```
 
-```js
+// ❌
 const clone = _.cloneDeep(foo);
-```
 
-## Pass
-
-```js
+// ✅
 const clone = structuredClone(foo);
 ```
 
@@ -54,6 +53,7 @@ Example:
 ```
 
 ```js
-// eslint unicorn/prefer-structured-clone: ["error", {"functions": ["utils.clone"]}]
-const clone = utils.clone(foo); // Fails
+/* eslint unicorn/prefer-structured-clone: ["error", {"functions": ["utils.clone"]}] */
+// ❌
+const clone = utils.clone(foo);
 ```

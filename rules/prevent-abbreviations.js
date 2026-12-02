@@ -240,7 +240,9 @@ const isExportedIdentifier = (identifier) => {
 	if (
 		(identifier.parent.type === 'FunctionDeclaration' ||
 			identifier.parent.type === 'ClassDeclaration' ||
-			identifier.parent.type === 'TSTypeAliasDeclaration') &&
+			identifier.parent.type === 'TSTypeAliasDeclaration' ||
+			identifier.parent.type === 'TSInterfaceDeclaration' ||
+			identifier.parent.type === 'TSEnumDeclaration') &&
 		identifier.parent.id === identifier
 	) {
 		return identifier.parent.parent.type === 'ExportNamedDeclaration';
@@ -422,7 +424,7 @@ const create = (context) => {
 
 		if (
 			options.checkShorthandImports === 'internal' &&
-			isShorthandImportLocal(definition.name) &&
+			isShorthandImportLocal(definition.name, context) &&
 			!isInternalImport(definition)
 		) {
 			return;
@@ -430,7 +432,7 @@ const create = (context) => {
 
 		if (
 			!options.checkShorthandImports &&
-			isShorthandImportLocal(definition.name)
+			isShorthandImportLocal(definition.name, context)
 		) {
 			return;
 		}
@@ -478,7 +480,8 @@ const create = (context) => {
 				generatedNames.add(replacement);
 			}
 
-			problem.fix = (fixer) => renameVariable(variable, replacement, fixer);
+			problem.fix = (fixer) =>
+				renameVariable(variable, replacement, context, fixer);
 		}
 
 		context.report(problem);

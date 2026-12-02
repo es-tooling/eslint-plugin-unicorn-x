@@ -161,6 +161,18 @@ test('Every deprecated rules listed in docs/deleted-and-deprecated-rules.md', as
 			Array.isArray(rule.meta.deprecated.replacedBy),
 			`${name} meta.deprecated.replacedBy should be array`,
 		);
+		for (const replacement of rule.meta.deprecated.replacedBy) {
+			assert.strictEqual(
+				typeof replacement.rule.name,
+				'string',
+				`${name} meta.deprecated.replacedBy[].rule.name should be string`,
+			);
+			assert.strictEqual(
+				typeof replacement.rule.url,
+				'string',
+				`${name} meta.deprecated.replacedBy[].rule.url should be string`,
+			);
+		}
 		assert.isTrue(content.includes(`\n### ${name}\n`));
 		assert.isFalse(content.includes(`\n### ~${name}~\n`));
 	}
@@ -257,10 +269,9 @@ test('rule.meta.docs.recommended should be synchronized with presets', () => {
 		}
 
 		const {recommended} = rule.meta.docs;
-		assert.strictEqual(
-			typeof recommended,
-			'boolean',
-			`meta.docs.recommended in '${name}' rule should be a boolean.`,
+		assert.isTrue(
+			typeof recommended === 'boolean' || recommended === 'unopinionated',
+			`meta.docs.recommended in '${name}' rule should be a boolean or 'unopinionated'.`,
 		);
 
 		const severity =

@@ -291,6 +291,11 @@ test({
 		testCaseWithOptions('spec/Iss47.100Spec.js', undefined, [
 			{case: 'pascalCase', multipleFileExtensions: false},
 		]),
+		{
+			code: '/* eslint-disable rule-to-test/filename-case */\nconst value = 1;',
+			filename: 'src/foo/foo_bar.js',
+			options: [{case: 'kebabCase'}],
+		},
 		// Multiple filename parts - multiple file extensions
 		testCaseWithOptions('src/foo/fooBar.Test.js', undefined, [
 			{case: 'camelCase'},
@@ -330,6 +335,16 @@ test({
 		]),
 	],
 	invalid: [
+		{
+			code: '// eslint-disable rule-to-test/filename-case\nconst value = 1;',
+			filename: 'src/foo/foo_bar.js',
+			options: [{case: 'kebabCase'}],
+			errors: [
+				{
+					message: 'Filename is not in kebab case. Rename it to `foo-bar.js`.',
+				},
+			],
+		},
 		testCase(
 			'src/foo/foo_bar.js',
 			undefined,

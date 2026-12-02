@@ -11,9 +11,16 @@ const messages = {
 };
 const newExpressionOptions = {name: 'RegExp', minimumArguments: 1};
 
+// `regexp-tree` can optimize `/|/` into `//`, which is not valid JavaScript syntax.
+// Normalize to an explicit empty alternative so the autofix always stays parseable.
+const normalizeOptimizedRegexLiteral = (optimizedRegexLiteral) =>
+	optimizedRegexLiteral.startsWith('//')
+		? `/(?:)/${optimizedRegexLiteral.slice(2)}`
+		: optimizedRegexLiteral;
+
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
-	const {sortCharacterClasses} = context.options[0] || {};
+	const {sortCharacterClasses} = context.options[0];
 
 	const ignoreList = [];
 	const optimizeOptions = {
@@ -43,6 +50,7 @@ const create = (context) => {
 				optimized = regexpTree
 					.optimize(original, undefined, optimizeOptions)
 					.toString();
+				optimized = normalizeOptimizedRegexLiteral(optimized);
 			} catch (error) {
 				context.report({
 					node,
@@ -126,6 +134,7 @@ const schema = [
 		properties: {
 			sortCharacterClasses: {
 				type: 'boolean',
+				description: 'Whether to sort character classes.',
 			},
 		},
 	},

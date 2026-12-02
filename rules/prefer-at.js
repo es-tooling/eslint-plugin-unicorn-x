@@ -136,17 +136,13 @@ const lodashLastFunctions = ['_.last', 'lodash.last', 'underscore.last'];
 
 /** @param {import('eslint').Rule.RuleContext} context */
 function create(context) {
-	const {getLastElementFunctions, checkAllIndexAccess} = {
-		getLastElementFunctions: [],
-		checkAllIndexAccess: false,
-		...context.options[0],
-	};
+	const {getLastElementFunctions, checkAllIndexAccess} = context.options[0];
 	const getLastFunctions = [...getLastElementFunctions, ...lodashLastFunctions];
 	const {sourceCode} = context;
 
 	// Index access
 	context.on('MemberExpression', (node) => {
-		if (node.optional || !node.computed || isLeftHandSide(node)) {
+		if (!node.computed || isLeftHandSide(node)) {
 			return;
 		}
 
@@ -183,7 +179,7 @@ function create(context) {
 
 		problem.fix = function* (fixer) {
 			if (lengthNode) {
-				yield removeLengthNode(lengthNode, fixer, sourceCode);
+				yield removeLengthNode(lengthNode, fixer, context);
 			}
 
 			// Only remove space for `foo[foo.length - 1]`
@@ -213,11 +209,16 @@ function create(context) {
 				}
 			}
 
+			// `array?.[index]` already has the `?.`, so only `array[index]` needs a `.`
+			const isOptional = node.optional;
 			const openingBracketToken = sourceCode.getTokenBefore(
 				indexNode,
 				isOpeningBracketToken,
 			);
-			yield fixer.replaceText(openingBracketToken, '.at(');
+			yield fixer.replaceText(
+				openingBracketToken,
+				`${isOptional ? '' : '.'}at(`,
+			);
 
 			const closingBracketToken = sourceCode.getTokenAfter(
 				indexNode,
@@ -236,7 +237,6 @@ function create(context) {
 				method: 'charAt',
 				argumentsLength: 1,
 				optionalCall: false,
-				optionalMember: false,
 			})
 		) {
 			return;
@@ -263,7 +263,7 @@ function create(context) {
 					messageId: SUGGESTION_ID,
 					*fix(fixer) {
 						if (lengthNode) {
-							yield removeLengthNode(lengthNode, fixer, sourceCode);
+							yield removeLengthNode(lengthNode, fixer, context);
 						}
 
 						yield fixer.replaceText(node.callee.property, 'at');
@@ -281,7 +281,6 @@ function create(context) {
 				minimumArguments: 1,
 				maximumArguments: 2,
 				optionalCall: false,
-				optionalMember: false,
 			})
 		) {
 			return;
@@ -303,7 +302,7 @@ function create(context) {
 			if (sliceCall.arguments.length !== 1) {
 				const [, start] = getParenthesizedRange(
 					sliceCall.arguments[0],
-					sourceCode,
+					context,
 				);
 				const [end] = sourceCode.getRange(sourceCode.getLastToken(sliceCall));
 				yield fixer.removeRange([start, end]);
@@ -311,13 +310,9 @@ function create(context) {
 
 			// Remove `[0]`, `.shift()`, or `.pop()`
 			if (firstElementGetMethod === 'zero-index') {
-				yield removeMemberExpressionProperty(
-					fixer,
-					sliceCall.parent,
-					sourceCode,
-				);
+				yield removeMemberExpressionProperty(fixer, sliceCall.parent, context);
 			} else {
-				yield* removeMethodCall(fixer, sliceCall.parent.parent, sourceCode);
+				yield* removeMethodCall(fixer, sliceCall.parent.parent, context);
 			}
 		}
 
@@ -360,11 +355,11 @@ function create(context) {
 		}
 
 		problem.fix = function (fixer) {
-			let fixed = getParenthesizedText(array, sourceCode);
+			let fixed = getParenthesizedText(array, context);
 
 			if (
-				!isParenthesized(array, sourceCode) &&
-				shouldAddParenthesesToMemberExpressionObject(array, sourceCode)
+				!isParenthesized(array, context) &&
+				shouldAddParenthesesToMemberExpressionObject(array, context)
 			) {
 				fixed = `(${fixed})`;
 			}
@@ -372,7 +367,7 @@ function create(context) {
 			fixed = `${fixed}.at(-1)`;
 
 			const tokenBefore = sourceCode.getTokenBefore(node);
-			if (needsSemicolon(tokenBefore, sourceCode, fixed)) {
+			if (needsSemicolon(tokenBefore, context, fixed)) {
 				fixed = `;${fixed}`;
 			}
 
@@ -391,9 +386,11 @@ const schema = [
 			getLastElementFunctions: {
 				type: 'array',
 				uniqueItems: true,
+				description: 'Additional functions that return the last element.',
 			},
 			checkAllIndexAccess: {
 				type: 'boolean',
+				description: 'Whether to also check positive integer index access.',
 			},
 		},
 	},

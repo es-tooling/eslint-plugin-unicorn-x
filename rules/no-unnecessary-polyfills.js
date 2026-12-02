@@ -47,7 +47,7 @@ const polyfills = Object.keys(compatData).map((feature) => {
 });
 const modulePrefixSuffix = /(^mdn-polyfills\/|polyfill-)|(-polyfill$)/gi;
 const modulePrefixPattern = /^(?<version>[a-z]+)\d*[./-]/i;
-const delimiters = ['-', '/', '.prototype.', '.'];
+const delimiters = ['-', '/', '.prototype.', '.', ''];
 const matchesPolyfillName = (
 	moduleName,
 	polyfill,
@@ -66,6 +66,10 @@ const matchesPolyfillName = (
 
 	if (moduleVersion === ecmaVersion) {
 		withoutVersion = moduleName.slice(modulePrefix.length);
+
+		if (withoutVersion.startsWith('prototype.')) {
+			withoutVersion = withoutVersion.slice('prototype.'.length);
+		}
 	}
 
 	if (
@@ -104,7 +108,7 @@ const findPolyfill = (moduleName) => {
 		modulePrefixSuffix,
 		'',
 	);
-	const modulePrefix = moduleName.match(modulePrefixPattern);
+	const modulePrefix = normalisedModuleName.match(modulePrefixPattern);
 
 	for (const [name, polyfill] of additionalPolyfills) {
 		if (moduleNameLower === name) {
@@ -173,8 +177,16 @@ function checkNode(node, context, unavailableFeatures) {
 
 	const coreJsModuleFeatures =
 		coreJsEntries[importedModule.replace('core-js-pure', 'core-js')];
+	// When core-js graduates a feature from `esnext` to `es`, the entries list both (e.g. `['es.regexp.escape', 'esnext.regexp.escape']`),
+	// but `coreJsCompat` only includes the `es` version in its unavailable list, making the `esnext` version appear "available".
+	// To avoid false positives, treat `esnext.*` features as unavailable when their `es.*` counterpart is already in the list.
 	const checkFeatures = (features) =>
-		!features.every((feature) => unavailableFeatures.includes(feature));
+		!features.every(
+			(feature) =>
+				unavailableFeatures.includes(feature) ||
+				(feature.startsWith('esnext.') &&
+					features.includes(feature.replace('esnext.', 'es.'))),
+		);
 
 	if (coreJsModuleFeatures) {
 		if (coreJsModuleFeatures.length > 1) {
@@ -253,14 +265,18 @@ const schema = [
 				oneOf: [
 					{
 						type: 'string',
+						description: 'A browserslist query string.',
 					},
 					{
 						type: 'array',
+						description: 'An array of browserslist query strings.',
 					},
 					{
 						type: 'object',
+						description: 'A browserslist targets object.',
 					},
 				],
+				description: 'The target environments.',
 			},
 		},
 	},

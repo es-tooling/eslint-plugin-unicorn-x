@@ -1125,115 +1125,153 @@ exports[`invalid(49): 'foo[window.foo]' > Output 1`] = `
 "
 `;
 
-exports[`invalid(50): 'typeof window !== "undefined"' > Code 1`] = `
+exports[`invalid(50): '\\'foo\\' in window' > Code 1`] = `
+"
+  1 | 'foo' in window
+"
+`;
+
+exports[`invalid(50): '\\'foo\\' in window' > Error 1/1 1`] = `
+"
+> 1 | 'foo' in window
+    |          ^^^^^^ Prefer \`globalThis\` over \`window\`.
+"
+`;
+
+exports[`invalid(50): '\\'foo\\' in window' > Output 1`] = `
+"
+  1 | 'foo' in globalThis
+"
+`;
+
+exports[`invalid(51): '\\'foo\\' in global' > Code 1`] = `
+"
+  1 | 'foo' in global
+"
+`;
+
+exports[`invalid(51): '\\'foo\\' in global' > Error 1/1 1`] = `
+"
+> 1 | 'foo' in global
+    |          ^^^^^^ Prefer \`globalThis\` over \`global\`.
+"
+`;
+
+exports[`invalid(51): '\\'foo\\' in global' > Output 1`] = `
+"
+  1 | 'foo' in globalThis
+"
+`;
+
+exports[`invalid(52): 'typeof window !== "undefined"' > Code 1`] = `
 "
   1 | typeof window !== "undefined"
 "
 `;
 
-exports[`invalid(50): 'typeof window !== "undefined"' > Error 1/1 1`] = `
+exports[`invalid(52): 'typeof window !== "undefined"' > Error 1/1 1`] = `
 "
 > 1 | typeof window !== "undefined"
     |        ^^^^^^ Prefer \`globalThis.window\` over \`window\`.
 "
 `;
 
-exports[`invalid(50): 'typeof window !== "undefined"' > Output 1`] = `
+exports[`invalid(52): 'typeof window !== "undefined"' > Output 1`] = `
 "
   1 | typeof globalThis.window !== "undefined"
 "
 `;
 
-exports[`invalid(51): 'typeof self !== "undefined"' > Code 1`] = `
+exports[`invalid(53): 'typeof self !== "undefined"' > Code 1`] = `
 "
   1 | typeof self !== "undefined"
 "
 `;
 
-exports[`invalid(51): 'typeof self !== "undefined"' > Error 1/1 1`] = `
+exports[`invalid(53): 'typeof self !== "undefined"' > Error 1/1 1`] = `
 "
 > 1 | typeof self !== "undefined"
     |        ^^^^ Prefer \`globalThis.self\` over \`self\`.
 "
 `;
 
-exports[`invalid(51): 'typeof self !== "undefined"' > Output 1`] = `
+exports[`invalid(53): 'typeof self !== "undefined"' > Output 1`] = `
 "
   1 | typeof globalThis.self !== "undefined"
 "
 `;
 
-exports[`invalid(52): 'typeof global !== "undefined"' > Code 1`] = `
+exports[`invalid(54): 'typeof global !== "undefined"' > Code 1`] = `
 "
   1 | typeof global !== "undefined"
 "
 `;
 
-exports[`invalid(52): 'typeof global !== "undefined"' > Error 1/1 1`] = `
+exports[`invalid(54): 'typeof global !== "undefined"' > Error 1/1 1`] = `
 "
 > 1 | typeof global !== "undefined"
     |        ^^^^^^ Prefer \`globalThis.global\` over \`global\`.
 "
 `;
 
-exports[`invalid(52): 'typeof global !== "undefined"' > Output 1`] = `
+exports[`invalid(54): 'typeof global !== "undefined"' > Output 1`] = `
 "
   1 | typeof globalThis.global !== "undefined"
 "
 `;
 
-exports[`invalid(53): 'typeof window.something === "function"' > Code 1`] = `
+exports[`invalid(55): 'typeof window.something === "function"' > Code 1`] = `
 "
   1 | typeof window.something === "function"
 "
 `;
 
-exports[`invalid(53): 'typeof window.something === "function"' > Error 1/1 1`] = `
+exports[`invalid(55): 'typeof window.something === "function"' > Error 1/1 1`] = `
 "
 > 1 | typeof window.something === "function"
     |        ^^^^^^ Prefer \`globalThis\` over \`window\`.
 "
 `;
 
-exports[`invalid(53): 'typeof window.something === "function"' > Output 1`] = `
+exports[`invalid(55): 'typeof window.something === "function"' > Output 1`] = `
 "
   1 | typeof globalThis.something === "function"
 "
 `;
 
-exports[`invalid(54): 'typeof self.something === "function"' > Code 1`] = `
+exports[`invalid(56): 'typeof self.something === "function"' > Code 1`] = `
 "
   1 | typeof self.something === "function"
 "
 `;
 
-exports[`invalid(54): 'typeof self.something === "function"' > Error 1/1 1`] = `
+exports[`invalid(56): 'typeof self.something === "function"' > Error 1/1 1`] = `
 "
 > 1 | typeof self.something === "function"
     |        ^^^^ Prefer \`globalThis\` over \`self\`.
 "
 `;
 
-exports[`invalid(54): 'typeof self.something === "function"' > Output 1`] = `
+exports[`invalid(56): 'typeof self.something === "function"' > Output 1`] = `
 "
   1 | typeof globalThis.something === "function"
 "
 `;
 
-exports[`invalid(55): 'typeof global.something === "function"' > Code 1`] = `
+exports[`invalid(57): 'typeof global.something === "function"' > Code 1`] = `
 "
   1 | typeof global.something === "function"
 "
 `;
 
-exports[`invalid(55): 'typeof global.something === "function"' > Error 1/1 1`] = `
+exports[`invalid(57): 'typeof global.something === "function"' > Error 1/1 1`] = `
 "
 > 1 | typeof global.something === "function"
     |        ^^^^^^ Prefer \`globalThis\` over \`global\`.
 "
 `;
 
-exports[`invalid(55): 'typeof global.something === "function"' > Output 1`] = `
+exports[`invalid(57): 'typeof global.something === "function"' > Output 1`] = `
 "
   1 | typeof globalThis.something === "function"
 "

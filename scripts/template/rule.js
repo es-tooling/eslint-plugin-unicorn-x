@@ -39,15 +39,15 @@ const create = context => {
 				},
 ${
 	data.fixableType
-		? `
+		? String.raw`
 				/** @param {import('eslint').Rule.RuleFixer} fixer */
-				fix: fixer => fixer.replaceText(node, '\\'🦄\\''),
+				fix: fixer => fixer.replaceText(node, '\'🦄\''),
 `
 		: ''
 }
 ${
 	data.hasSuggestions
-		? `
+		? String.raw`
 				/** @param {import('eslint').Rule.RuleFixer} fixer */
 				suggest: [
 					{
@@ -57,7 +57,7 @@ ${
 							replacement: '🦄',
 						},
 						/** @param {import('eslint').Rule.RuleFixer} fixer */
-						fix: fixer => fixer.replaceText(node, '\\'🦄\\''),
+						fix: fixer => fixer.replaceText(node, '\'🦄\''),
 					}
 				],`
 		: ''

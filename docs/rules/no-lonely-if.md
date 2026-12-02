@@ -1,6 +1,8 @@
-# Disallow `if` statements as the only statement in `if` blocks without `else`
+# no-lonely-if
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow `if` statements as the only statement in `if` blocks without `else`.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,17 +11,24 @@
 
 This rule adds onto the built-in [`no-lonely-if`](https://eslint.org/docs/rules/no-lonely-if) rule, which only disallows `if` statements in `else`, not in `if`. It is recommended to use `unicorn/no-lonely-if` together with the core ESLint `no-lonely-if` rule.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 if (foo) {
 	if (bar) {
 		// …
 	}
 }
+
+// ✅
+if (foo && bar) {
+	// …
+}
 ```
 
 ```js
+// ❌
 if (foo) {
 	// …
 } else if (bar) {
@@ -27,17 +36,8 @@ if (foo) {
 		// …
 	}
 }
-```
 
-## Pass
-
-```js
-if (foo && bar) {
-	// …
-}
-```
-
-```js
+// ✅
 if (foo) {
 	// …
 } else if (bar && baz) {
@@ -46,6 +46,7 @@ if (foo) {
 ```
 
 ```js
+// ✅
 if (foo) {
 	// …
 } else if (bar) {
@@ -58,6 +59,7 @@ if (foo) {
 ```
 
 ```js
+// ✅
 // Built-in rule `no-lonely-if` case https://eslint.org/docs/rules/no-lonely-if
 if (foo) {
 	// …

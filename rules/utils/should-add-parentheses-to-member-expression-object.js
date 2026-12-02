@@ -1,16 +1,20 @@
 import isNewExpressionWithParentheses from './is-new-expression-with-parentheses.js';
 import {isDecimalIntegerNode} from './numeric.js';
+/**
+@import {TSESTree as ESTree} from '@typescript-eslint/types';
+@import * as ESLint from 'eslint';
+*/
 
 /**
-Check if parentheses should to be added to a `node` when it's used as an `object` of `MemberExpression`.
+Check if parentheses should be added to a `node` when it's used as an `object` of `MemberExpression`.
 
-@param {Node} node - The AST node to check.
-@param {SourceCode} sourceCode - The source code object.
+@param {ESTree.Node} node - The AST node to check.
+@param {ESLint.Rule.RuleContext} context - The ESLint rule context object.
 @returns {boolean}
 */
 export default function shouldAddParenthesesToMemberExpressionObject(
 	node,
-	sourceCode,
+	context,
 ) {
 	switch (node.type) {
 		// This is not a full list. Some other nodes like `FunctionDeclaration` don't need parentheses,
@@ -27,7 +31,7 @@ export default function shouldAddParenthesesToMemberExpressionObject(
 		}
 
 		case 'NewExpression': {
-			return !isNewExpressionWithParentheses(node, sourceCode);
+			return !isNewExpressionWithParentheses(node, context);
 		}
 
 		case 'Literal': {

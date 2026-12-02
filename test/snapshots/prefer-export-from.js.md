@@ -1025,7 +1025,7 @@ exports[`invalid(12): 'import { foo } from \\'foo\\';\\nexport …' > Error 1/1 
 
 exports[`invalid(12): 'import { foo } from \\'foo\\';\\nexport …' > Output 1`] = `
 "
-  1 |
+  1 | import { foo } from 'foo';
   2 |
   3 | export {type foo} from 'foo';
 "
@@ -1696,6 +1696,52 @@ exports[`invalid(25): 'import * as foo from \\'foo\\';\\nexport…' > Output 1`]
 "
 `;
 
+exports[`invalid(25): 'import type * as X from \\'foo\\';\\nexp…' > Code 1`] = `
+"
+  1 | import type * as X from 'foo';
+  2 | export { X };
+"
+`;
+
+exports[`invalid(25): 'import type * as X from \\'foo\\';\\nexp…' > Error 1/1 1`] = `
+"
+  1 | import type * as X from 'foo';
+> 2 | export { X };
+    |          ^ Use \`export…from\` to re-export \`X\`.
+"
+`;
+
+exports[`invalid(25): 'import type * as X from \\'foo\\';\\nexp…' > Output 1`] = `
+"
+  1 |
+  2 |
+  3 | export type * as X from 'foo';
+"
+`;
+
+exports[`invalid(26): 'import * as X from \\'foo\\';\\nexport t…' > Code 1`] = `
+"
+  1 | import * as X from 'foo';
+  2 | export type { X };
+"
+`;
+
+exports[`invalid(26): 'import * as X from \\'foo\\';\\nexport t…' > Error 1/1 1`] = `
+"
+  1 | import * as X from 'foo';
+> 2 | export type { X };
+    |               ^ Use \`export…from\` to re-export \`X\`.
+"
+`;
+
+exports[`invalid(26): 'import * as X from \\'foo\\';\\nexport t…' > Output 1`] = `
+"
+  1 | import * as X from 'foo';
+  2 |
+  3 | export type * as X from 'foo';
+"
+`;
+
 exports[`invalid(26): 'import * as foo from \\'foo\\';\\nexport…' > Code 1`] = `
 "
   1 | import * as foo from 'foo';
@@ -1745,6 +1791,52 @@ exports[`invalid(27): 'import foo from \\'foo\\';\\nexport {foo…' > Output 1`]
   2 |
   3 | export * as bar from 'foo';
   4 | export {default as foo} from 'foo';
+"
+`;
+
+exports[`invalid(27): 'import type * as X from \\'foo\\';\\nexp…' > Code 1`] = `
+"
+  1 | import type * as X from 'foo';
+  2 | export type { X };
+"
+`;
+
+exports[`invalid(27): 'import type * as X from \\'foo\\';\\nexp…' > Error 1/1 1`] = `
+"
+  1 | import type * as X from 'foo';
+> 2 | export type { X };
+    |               ^ Use \`export…from\` to re-export \`X\`.
+"
+`;
+
+exports[`invalid(27): 'import type * as X from \\'foo\\';\\nexp…' > Output 1`] = `
+"
+  1 |
+  2 |
+  3 | export type * as X from 'foo';
+"
+`;
+
+exports[`invalid(28): 'import * as X from \\'foo\\';\\nexport {…' > Code 1`] = `
+"
+  1 | import * as X from 'foo';
+  2 | export { X };
+"
+`;
+
+exports[`invalid(28): 'import * as X from \\'foo\\';\\nexport {…' > Error 1/1 1`] = `
+"
+  1 | import * as X from 'foo';
+> 2 | export { X };
+    |          ^ Use \`export…from\` to re-export \`X\`.
+"
+`;
+
+exports[`invalid(28): 'import * as X from \\'foo\\';\\nexport {…' > Output 1`] = `
+"
+  1 |
+  2 |
+  3 | export * as X from 'foo';
 "
 `;
 

@@ -32,12 +32,6 @@ exports[`invalid(1): 'foo.onclick = 1' > Error 1/1 1`] = `
 "
 `;
 
-exports[`invalid(1): 'foo.onclick = 1' > Output 1`] = `
-"
-  1 | foo.addEventListener('click', 1)
-"
-`;
-
 exports[`invalid(2): 'foo.bar.onclick = onClick' > Code 1`] = `
 "
   1 | foo.bar.onclick = onClick
@@ -536,12 +530,6 @@ exports[`invalid(26): 'window.onload = window.onunload = fun…' > Error 2/2 1`]
 "
 `;
 
-exports[`invalid(26): 'window.onload = window.onunload = fun…' > Output 1`] = `
-"
-  1 | window.addEventListener('load', window.onunload = function() {});
-"
-`;
-
 exports[`invalid(27): 'window.onunload ??= function() {};' > Code 1`] = `
 "
   1 | window.onunload ??= function() {};
@@ -578,5 +566,96 @@ exports[`invalid(29): 'window.onunload += function() {};' > Error 1/1 1`] = `
 "
 > 1 | window.onunload += function() {};
     |        ^^^^^^^^ Prefer \`addEventListener\` over \`onunload\`.
+"
+`;
+
+exports[`invalid(30): 'foo.onclick = true' > Code 1`] = `
+"
+  1 | foo.onclick = true
+"
+`;
+
+exports[`invalid(30): 'foo.onclick = true' > Error 1/1 1`] = `
+"
+> 1 | foo.onclick = true
+    |     ^^^^^^^ Prefer \`addEventListener\` over \`onclick\`.
+"
+`;
+
+exports[`invalid(31): 'foo.onclick = \\'bar\\'' > Code 1`] = `
+"
+  1 | foo.onclick = 'bar'
+"
+`;
+
+exports[`invalid(31): 'foo.onclick = \\'bar\\'' > Error 1/1 1`] = `
+"
+> 1 | foo.onclick = 'bar'
+    |     ^^^^^^^ Prefer \`addEventListener\` over \`onclick\`.
+"
+`;
+
+exports[`invalid(32): 'foo.onclick = \`bar\`' > Code 1`] = `
+"
+  1 | foo.onclick = \`bar\`
+"
+`;
+
+exports[`invalid(32): 'foo.onclick = \`bar\`' > Error 1/1 1`] = `
+"
+> 1 | foo.onclick = \`bar\`
+    |     ^^^^^^^ Prefer \`addEventListener\` over \`onclick\`.
+"
+`;
+
+exports[`invalid(33): 'foo.onclick = {}' > Code 1`] = `
+"
+  1 | foo.onclick = {}
+"
+`;
+
+exports[`invalid(33): 'foo.onclick = {}' > Error 1/1 1`] = `
+"
+> 1 | foo.onclick = {}
+    |     ^^^^^^^ Prefer \`addEventListener\` over \`onclick\`.
+"
+`;
+
+exports[`invalid(34): 'foo.onclick = []' > Code 1`] = `
+"
+  1 | foo.onclick = []
+"
+`;
+
+exports[`invalid(34): 'foo.onclick = []' > Error 1/1 1`] = `
+"
+> 1 | foo.onclick = []
+    |     ^^^^^^^ Prefer \`addEventListener\` over \`onclick\`.
+"
+`;
+
+exports[`invalid(35): 'foo.onclick = void 0' > Code 1`] = `
+"
+  1 | foo.onclick = void 0
+"
+`;
+
+exports[`invalid(35): 'foo.onclick = void 0' > Error 1/1 1`] = `
+"
+> 1 | foo.onclick = void 0
+    |     ^^^^^^^ Prefer \`addEventListener\` over \`onclick\`.
+"
+`;
+
+exports[`invalid(36): 'foo.onclick = new Handler()' > Code 1`] = `
+"
+  1 | foo.onclick = new Handler()
+"
+`;
+
+exports[`invalid(36): 'foo.onclick = new Handler()' > Error 1/1 1`] = `
+"
+> 1 | foo.onclick = new Handler()
+    |     ^^^^^^^ Prefer \`addEventListener\` over \`onclick\`.
 "
 `;

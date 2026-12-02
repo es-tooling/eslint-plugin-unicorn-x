@@ -1,28 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`invalid(0): '@decorator export default class {}' > Code 1`] = `
-"
-  1 | @decorator export default class {}
-"
-`;
-
-exports[`invalid(0): '@decorator export default class {}' > Error 1/1 1`] = `
-"
-> 1 | @decorator export default class {}
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The class should be named.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Name it as \`Foo\`.
-  1 | @decorator export default class Foo {}
-"
-`;
-
-exports[`invalid(0): '@decorator export default class {}' > Filename 1`] = `
-"
-/path/to/foo.js
-"
-`;
-
 exports[`invalid(0): 'export default function () {}' > Code 1`] = `
 "
   1 | export default function () {}
@@ -33,29 +10,6 @@ exports[`invalid(0): 'export default function () {}' > Error 1/1 1`] = `
 "
 > 1 | export default function () {}
     |                ^^^^^^^^^ The function should be named.
-"
-`;
-
-exports[`invalid(1): 'export default @decorator(class {}) c…' > Code 1`] = `
-"
-  1 | export default @decorator(class {}) class extends class {} {}
-"
-`;
-
-exports[`invalid(1): 'export default @decorator(class {}) c…' > Error 1/1 1`] = `
-"
-> 1 | export default @decorator(class {}) class extends class {} {}
-    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The class should be named.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Name it as \`Foo\`.
-  1 | export default @decorator(class {}) class Foo extends class {} {}
-"
-`;
-
-exports[`invalid(1): 'export default @decorator(class {}) c…' > Filename 1`] = `
-"
-/path/to/foo.js
 "
 `;
 
@@ -82,52 +36,6 @@ exports[`invalid(2): 'export default () => {}' > Error 1/1 1`] = `
 "
 > 1 | export default () => {}
     |                   ^^ The arrow function should be named.
-"
-`;
-
-exports[`invalid(2): 'module.exports = @decorator(class {})…' > Code 1`] = `
-"
-  1 | module.exports = @decorator(class {}) class extends class {} {}
-"
-`;
-
-exports[`invalid(2): 'module.exports = @decorator(class {})…' > Error 1/1 1`] = `
-"
-> 1 | module.exports = @decorator(class {}) class extends class {} {}
-    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The class should be named.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Name it as \`Foo\`.
-  1 | module.exports = @decorator(class {}) class Foo extends class {} {}
-"
-`;
-
-exports[`invalid(2): 'module.exports = @decorator(class {})…' > Filename 1`] = `
-"
-/path/to/foo.js
-"
-`;
-
-exports[`invalid(3): '@decorator @decorator(class {}) expor…' > Code 1`] = `
-"
-  1 | @decorator @decorator(class {}) export default class {}
-"
-`;
-
-exports[`invalid(3): '@decorator @decorator(class {}) expor…' > Error 1/1 1`] = `
-"
-> 1 | @decorator @decorator(class {}) export default class {}
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The class should be named.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Name it as \`Foo\`.
-  1 | @decorator @decorator(class {}) export default class Foo {}
-"
-`;
-
-exports[`invalid(3): '@decorator @decorator(class {}) expor…' > Filename 1`] = `
-"
-/path/to/foo.js
 "
 `;
 

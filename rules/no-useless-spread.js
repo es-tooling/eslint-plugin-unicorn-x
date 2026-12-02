@@ -10,6 +10,8 @@ import {
 	isNewExpression,
 	isMethodCall,
 	isCallOrNewExpression,
+	isEmptyArrayExpression,
+	isEmptyObjectExpression,
 } from './ast/index.js';
 
 const SPREAD_IN_LIST = 'spread-in-list';
@@ -65,7 +67,8 @@ function getCommaTokens(arrayExpression, sourceCode) {
 	});
 }
 
-function* unwrapSingleArraySpread(fixer, arrayExpression, sourceCode) {
+function* unwrapSingleArraySpread(fixer, arrayExpression, context) {
+	const {sourceCode} = context;
 	const [openingBracketToken, spreadToken, thirdToken] =
 		sourceCode.getFirstTokens(arrayExpression, 3);
 
@@ -105,14 +108,14 @@ function* unwrapSingleArraySpread(fixer, arrayExpression, sourceCode) {
 	if (
 		(parent.type === 'ReturnStatement' || parent.type === 'ThrowStatement') &&
 		parent.argument === arrayExpression &&
-		!isOnSameLine(openingBracketToken, thirdToken) &&
-		!isParenthesized(arrayExpression, sourceCode)
+		!isOnSameLine(openingBracketToken, thirdToken, context) &&
+		!isParenthesized(arrayExpression, context)
 	) {
-		yield* addParenthesizesToReturnOrThrowExpression(fixer, parent, sourceCode);
+		yield* addParenthesizesToReturnOrThrowExpression(fixer, parent, context);
 		return;
 	}
 
-	yield* fixSpaceAroundKeyword(fixer, arrayExpression, sourceCode);
+	yield* fixSpaceAroundKeyword(fixer, arrayExpression, context);
 }
 
 const checkNestedSpread = (node, context) => {
@@ -137,7 +140,7 @@ const checkNestedSpread = (node, context) => {
 
 			// `[...(( [foo] ))]`
 			//      ^^       ^^
-			yield* removeParentheses(spreadObject, fixer, context.sourceCode);
+			yield* removeParentheses(spreadObject, fixer, context);
 
 			// `[...[foo]]`
 			//      ^
@@ -157,6 +160,15 @@ const checkNestedSpread = (node, context) => {
 			//          ^
 			if (isCommaToken(penultimateToken)) {
 				yield fixer.remove(penultimateToken);
+			}
+
+			// `[...[], 1]`
+			//        ^
+			if (isEmptyArrayExpression(node) || isEmptyObjectExpression(node)) {
+				const nextToken = context.sourceCode.getTokenAfter(spreadElement);
+				if (isCommaToken(nextToken)) {
+					yield fixer.remove(nextToken);
+				}
 			}
 
 			if (parentType !== 'CallExpression' && parentType !== 'NewExpression') {
@@ -246,7 +258,7 @@ const checkSingleArraySpread = (node, context) => {
 		node,
 		messageId,
 		data: {parentDescription},
-		fix: (fixer) => unwrapSingleArraySpread(fixer, node, context.sourceCode),
+		fix: (fixer) => unwrapSingleArraySpread(fixer, node, context),
 	});
 };
 
@@ -254,16 +266,14 @@ const checkArrayClone = (node, context) => {
 	const argument = node.elements[0].argument;
 	if (
 		!(
-			// Array methods returns a new array
+			// Array methods returns a new array, but exclude these also exists in `Iterator`
+			// `filter`, `flatMap`, and `map`
 			(
 				isMethodCall(argument, {
 					methods: [
 						'concat',
 						'copyWithin',
-						'filter',
 						'flat',
-						'flatMap',
-						'map',
 						'slice',
 						'splice',
 						'toReversed',
@@ -332,7 +342,7 @@ const checkArrayClone = (node, context) => {
 
 	context.report({
 		...problem,
-		fix: (fixer) => unwrapSingleArraySpread(fixer, node, context.sourceCode),
+		fix: (fixer) => unwrapSingleArraySpread(fixer, node, context),
 	});
 };
 

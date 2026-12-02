@@ -3,24 +3,22 @@ export function isLiteral(node, value) {
 		return false;
 	}
 
-	if (value === null) {
-		return node.raw === 'null';
-	}
-
 	return node.value === value;
 }
 
 export const isStringLiteral = (node) =>
 	node?.type === 'Literal' && typeof node.value === 'string';
 
-export const isNumberLiteral = (node) =>
+export const isNumericLiteral = (node) =>
 	node.type === 'Literal' && typeof node.value === 'number';
 
 export const isRegexLiteral = (node) =>
 	node.type === 'Literal' && node.regex !== undefined && node.regex !== null;
 
-// eslint-disable-next-line unicorn-x/no-null
-export const isNullLiteral = (node) => isLiteral(node, null);
+export const isNullLiteral = (node) =>
+	node?.type === 'Literal' && node.raw === 'null';
 
 export const isBigIntLiteral = (node) =>
 	node.type === 'Literal' && node.bigint !== undefined && node.bigint !== null;
+
+export const isEmptyStringLiteral = (node) => isLiteral(node, '');

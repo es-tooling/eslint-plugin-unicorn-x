@@ -211,6 +211,50 @@ Suggestion 1/1: Switch to \`structuredClone(…)\`.
 "
 `;
 
+exports[`invalid(5): 'class A {\\n\\tconstructor() {\\n\\t\\tthi…' > Code 1`] = `
+"
+  1 | class A {
+  2 | 	constructor() {
+  3 | 		this.a = new.target.cloneDeep(foo);
+  4 | 		this.b = import.meta.cloneDeep(foo);
+  5 | 	}
+  6 | }
+"
+`;
+
+exports[`invalid(5): 'class A {\\n\\tconstructor() {\\n\\t\\tthi…' > Error 1/1 1`] = `
+"
+  1 | class A {
+  2 | 	constructor() {
+> 3 | 		this.a = new.target.cloneDeep(foo);
+    | 		         ^^^^^^^^^^^^^^^^^^^^ Prefer \`structuredClone(…)\` over \`new.target.cloneDeep(…)\` to create a deep clone.
+  4 | 		this.b = import.meta.cloneDeep(foo);
+  5 | 	}
+  6 | }
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Switch to \`structuredClone(…)\`.
+  1 | class A {
+  2 | 	constructor() {
+  3 | 		this.a = structuredClone(foo);
+  4 | 		this.b = import.meta.cloneDeep(foo);
+  5 | 	}
+  6 | }
+"
+`;
+
+exports[`invalid(5): 'class A {\\n\\tconstructor() {\\n\\t\\tthi…' > Options 1`] = `
+"
+[
+  {
+    "functions": [
+      "new.target.cloneDeep"
+    ]
+  }
+]
+"
+`;
+
 exports[`invalid(6): 'JSON.parse(JSON.stringify( ((foo)) ))' > Code 1`] = `
 "
   1 | JSON.parse(JSON.stringify( ((foo)) ))
@@ -225,6 +269,47 @@ exports[`invalid(6): 'JSON.parse(JSON.stringify( ((foo)) ))' > Error 1/1 1`] = `
 --------------------------------------------------------------------------------
 Suggestion 1/1: Switch to \`structuredClone(…)\`.
   1 | structuredClone( ((foo)) )
+"
+`;
+
+exports[`invalid(6): 'class A {\\n\\tconstructor() {\\n\\t\\tthi…' > Code 1`] = `
+"
+  1 | class A {
+  2 | 	constructor() {
+  3 | 		this.a = super.cloneDeep(foo);
+  4 | 	}
+  5 | }
+"
+`;
+
+exports[`invalid(6): 'class A {\\n\\tconstructor() {\\n\\t\\tthi…' > Error 1/1 1`] = `
+"
+  1 | class A {
+  2 | 	constructor() {
+> 3 | 		this.a = super.cloneDeep(foo);
+    | 		         ^^^^^^^^^^^^^^^ Prefer \`structuredClone(…)\` over \`super.cloneDeep(…)\` to create a deep clone.
+  4 | 	}
+  5 | }
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Switch to \`structuredClone(…)\`.
+  1 | class A {
+  2 | 	constructor() {
+  3 | 		this.a = structuredClone(foo);
+  4 | 	}
+  5 | }
+"
+`;
+
+exports[`invalid(6): 'class A {\\n\\tconstructor() {\\n\\t\\tthi…' > Options 1`] = `
+"
+[
+  {
+    "functions": [
+      "super.cloneDeep"
+    ]
+  }
+]
 "
 `;
 

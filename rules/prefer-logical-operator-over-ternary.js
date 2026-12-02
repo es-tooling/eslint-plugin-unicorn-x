@@ -1,7 +1,10 @@
-import {isParenthesized, getParenthesizedText} from './utils/parentheses.js';
-import isSameReference from './utils/is-same-reference.js';
-import shouldAddParenthesesToLogicalExpressionChild from './utils/should-add-parentheses-to-logical-expression-child.js';
-import needsSemicolon from './utils/needs-semicolon.js';
+import {
+	isParenthesized,
+	getParenthesizedText,
+	isSameReference,
+	shouldAddParenthesesToLogicalExpressionChild,
+	needsSemicolon,
+} from './utils/index.js';
 
 const MESSAGE_ID_ERROR = 'prefer-logical-operator-over-ternary/error';
 const MESSAGE_ID_SUGGESTION = 'prefer-logical-operator-over-ternary/suggestion';
@@ -50,19 +53,13 @@ function isSameNode(left, right, sourceCode) {
 	return sourceCode.getText(left) === sourceCode.getText(right);
 }
 
-function fix({
-	fixer,
-	sourceCode,
-	conditionalExpression,
-	left,
-	right,
-	operator,
-}) {
+function fix({fixer, context, conditionalExpression, left, right, operator}) {
+	const {sourceCode} = context;
 	let text = [left, right]
 		.map((node, index) => {
-			const isNodeParenthesized = isParenthesized(node, sourceCode);
+			const isNodeParenthesized = isParenthesized(node, context);
 			let text = isNodeParenthesized
-				? getParenthesizedText(node, sourceCode)
+				? getParenthesizedText(node, context)
 				: sourceCode.getText(node);
 
 			if (
@@ -80,13 +77,13 @@ function fix({
 		.join(` ${operator} `);
 
 	// According to https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_Precedence#table
-	// There should be no cases need add parentheses when switching ternary to logical expression
+	// There should be no cases need to add parentheses when switching ternary to logical expression
 
 	// ASI
 	if (
 		needsSemicolon(
 			sourceCode.getTokenBefore(conditionalExpression),
-			sourceCode,
+			context,
 			text,
 		)
 	) {
@@ -96,7 +93,7 @@ function fix({
 	return fixer.replaceText(conditionalExpression, text);
 }
 
-function getProblem({sourceCode, conditionalExpression, left, right}) {
+function getProblem({context, conditionalExpression, left, right}) {
 	return {
 		node: conditionalExpression,
 		messageId: MESSAGE_ID_ERROR,
@@ -106,7 +103,7 @@ function getProblem({sourceCode, conditionalExpression, left, right}) {
 			fix: (fixer) =>
 				fix({
 					fixer,
-					sourceCode,
+					context,
 					conditionalExpression,
 					left,
 					right,
@@ -120,36 +117,34 @@ function getProblem({sourceCode, conditionalExpression, left, right}) {
 const create = (context) => {
 	const {sourceCode} = context;
 
-	return {
-		ConditionalExpression(conditionalExpression) {
-			const {test, consequent, alternate} = conditionalExpression;
+	context.on('ConditionalExpression', (conditionalExpression) => {
+		const {test, consequent, alternate} = conditionalExpression;
 
-			// `foo ? foo : bar`
-			if (isSameNode(test, consequent, sourceCode)) {
-				return getProblem({
-					sourceCode,
-					conditionalExpression,
-					left: test,
-					right: alternate,
-				});
-			}
+		// `foo ? foo : bar`
+		if (isSameNode(test, consequent, sourceCode)) {
+			return getProblem({
+				context,
+				conditionalExpression,
+				left: test,
+				right: alternate,
+			});
+		}
 
-			// `!bar ? foo : bar`
-			if (
-				test.type === 'UnaryExpression' &&
-				test.operator === '!' &&
-				test.prefix &&
-				isSameNode(test.argument, alternate, sourceCode)
-			) {
-				return getProblem({
-					sourceCode,
-					conditionalExpression,
-					left: test.argument,
-					right: consequent,
-				});
-			}
-		},
-	};
+		// `!bar ? foo : bar`
+		if (
+			test.type === 'UnaryExpression' &&
+			test.operator === '!' &&
+			test.prefix &&
+			isSameNode(test.argument, alternate, sourceCode)
+		) {
+			return getProblem({
+				context,
+				conditionalExpression,
+				left: test.argument,
+				right: consequent,
+			});
+		}
+	});
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
@@ -159,7 +154,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Prefer using a logical operator over a ternary.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 
 		hasSuggestions: true,

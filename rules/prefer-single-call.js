@@ -2,10 +2,10 @@ import {hasSideEffect, isSemicolonToken} from '@eslint-community/eslint-utils';
 import {
 	getCallExpressionTokens,
 	getCallExpressionArgumentsText,
+	getPreviousNode,
 } from './utils/index.js';
 import isSameReference from './utils/is-same-reference.js';
 import {isNodeMatches} from './utils/is-node-matches.js';
-import getPreviousNode from './utils/get-previous-node.js';
 import {
 	isMethodCall,
 	isMemberExpression,
@@ -19,15 +19,32 @@ const messages = {
 	[SUGGESTION]: 'Merge with previous one.',
 };
 
-const isExpressionStatement = (node) =>
-	node !== undefined &&
-	node.parent !== undefined &&
-	node.parent.type === 'ExpressionStatement' &&
-	node.parent.expression === node;
+// `foo();` and `foo?.();`, where the call is wrapped in a `ChainExpression`
+const isExpressionStatement = (node) => {
+	if (node === undefined) {
+		return false;
+	}
+
+	let {parent} = node;
+	if (
+		parent !== undefined &&
+		parent.type === 'ChainExpression' &&
+		parent.expression === node
+	) {
+		node = parent;
+		({parent} = parent);
+	}
+
+	return (
+		parent !== undefined &&
+		parent.type === 'ExpressionStatement' &&
+		parent.expression === node
+	);
+};
 const isClassList = (node) =>
 	isMemberExpression(node, {
 		properties: 'classList',
-		optional: false,
+		optional: undefined,
 		computed: false,
 	});
 
@@ -38,7 +55,6 @@ const cases = [
 			isMethodCall(callExpression, {
 				method: 'push',
 				optionalCall: false,
-				optionalMember: false,
 			}),
 		ignore: [
 			'stream.push',
@@ -72,7 +88,6 @@ const cases = [
 		test: (callExpression) =>
 			isCallExpression(callExpression, {
 				name: 'importScripts',
-				optional: false,
 			}),
 	},
 ].map((problematicalCase) => ({
@@ -83,10 +98,7 @@ const cases = [
 }));
 
 function create(context) {
-	const {ignore: ignoredCalleeInOptions} = {
-		ignore: [],
-		...context.options[0],
-	};
+	const {ignore: ignoredCalleeInOptions} = context.options[0];
 	const {sourceCode} = context;
 
 	return {
@@ -101,10 +113,32 @@ function create(context) {
 					continue;
 				}
 
-				const firstCall = getPreviousNode(
-					secondCall.parent,
-					sourceCode,
-				)?.expression;
+				let secondExpressionStatement = secondCall.parent;
+				if (
+					secondExpressionStatement.type === 'ChainExpression' &&
+					secondCall === secondExpressionStatement.expression
+				) {
+					secondExpressionStatement = secondExpressionStatement.parent;
+				}
+
+				if (secondExpressionStatement.type !== 'ExpressionStatement') {
+					continue;
+				}
+
+				const firstExpressionStatement = getPreviousNode(
+					secondExpressionStatement,
+					context,
+				);
+				if (firstExpressionStatement?.type !== 'ExpressionStatement') {
+					continue;
+				}
+
+				let firstCall = firstExpressionStatement.expression;
+
+				if (firstCall.type === 'ChainExpression') {
+					firstCall = firstCall.expression;
+				}
+
 				if (
 					!test(firstCall) ||
 					!isSameReference(firstCall.callee, secondCall.callee)
@@ -124,10 +158,10 @@ function create(context) {
 
 				const fix = function* (fixer) {
 					if (secondCallArguments.length > 0) {
-						const text = getCallExpressionArgumentsText(sourceCode, secondCall);
+						const text = getCallExpressionArgumentsText(context, secondCall);
 
 						const {trailingCommaToken, closingParenthesisToken} =
-							getCallExpressionTokens(sourceCode, firstCall);
+							getCallExpressionTokens(firstCall, context);
 
 						yield trailingCommaToken
 							? fixer.insertTextAfter(trailingCommaToken, ` ${text}`)
@@ -180,6 +214,7 @@ const schema = [
 			ignore: {
 				type: 'array',
 				uniqueItems: true,
+				description: 'Methods to ignore.',
 			},
 		},
 	},
@@ -198,7 +233,7 @@ const config = {
 		fixable: 'code',
 		hasSuggestions: true,
 		schema,
-		defaultOptions: [{}],
+		defaultOptions: [{ignore: []}],
 		messages,
 	},
 };

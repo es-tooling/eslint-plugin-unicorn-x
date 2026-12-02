@@ -1,6 +1,8 @@
-# Disallow unreadable array destructuring
+# no-unreadable-array-destructuring
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow unreadable array destructuring.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,44 +11,45 @@
 
 Destructuring is very useful, but it can also make some code harder to read. This rule prevents ignoring consecutive values when destructuring from an array.
 
-## Fail
+## Examples
 
 ```js
-const [,, foo] = parts;
-```
-
-```js
-const [,,, foo] = parts;
-```
-
-```js
-const [,,,, foo] = parts;
-```
-
-```js
-const [,,...rest] = parts;
-```
-
-## Pass
-
-```js
-const [, foo] = parts;
-```
-
-```js
+// ✅
 const [foo] = parts;
 ```
 
 ```js
+// ✅
+const [, foo] = parts;
+```
+
+```js
+// ❌
+const [,, foo] = parts;
+
+// ✅
+const foo = parts[2];
+```
+
+```js
+// ❌
+const [,,, foo] = parts;
+
+// ✅
 const foo = parts[3];
 ```
 
 ```js
+// ✅
 const [,...rest] = parts;
 ```
 
 ```js
-const foo = parts.slice(3);
+// ❌
+const [,,...rest] = parts;
+
+// ✅
+const rest = parts.slice(2);
 ```
 
 ## Note

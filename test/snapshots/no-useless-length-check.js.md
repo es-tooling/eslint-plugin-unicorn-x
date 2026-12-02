@@ -624,3 +624,79 @@ exports[`invalid(23): 'function isUselessLengthCheckNode({no…' > Output 1`] = 
   20 | }
 "
 `;
+
+exports[`invalid(24): '(array as any[]).length === 0 || (arr…' > Code 1`] = `
+"
+  1 | (array as any[]).length === 0 || (array as any[]).every(Boolean)
+"
+`;
+
+exports[`invalid(24): '(array as any[]).length === 0 || (arr…' > Error 1/1 1`] = `
+"
+> 1 | (array as any[]).length === 0 || (array as any[]).every(Boolean)
+    |                  ^^^^^^^^^^^^ The empty check is useless as \`Array#every()\` returns \`true\` for an empty array.
+"
+`;
+
+exports[`invalid(24): '(array as any[]).length === 0 || (arr…' > Output 1`] = `
+"
+  1 | (array as any[]).every(Boolean)
+"
+`;
+
+exports[`invalid(25): '(array as any[]).length > 0 && (array…' > Code 1`] = `
+"
+  1 | (array as any[]).length > 0 && (array as any[]).some(Boolean)
+"
+`;
+
+exports[`invalid(25): '(array as any[]).length > 0 && (array…' > Error 1/1 1`] = `
+"
+> 1 | (array as any[]).length > 0 && (array as any[]).some(Boolean)
+    |                  ^^^^^^^^^^ The non-empty check is useless as \`Array#some()\` returns \`false\` for an empty array.
+"
+`;
+
+exports[`invalid(25): '(array as any[]).length > 0 && (array…' > Output 1`] = `
+"
+  1 | (array as any[]).some(Boolean)
+"
+`;
+
+exports[`invalid(26): 'array!.length === 0 || array!.every(B…' > Code 1`] = `
+"
+  1 | array!.length === 0 || array!.every(Boolean)
+"
+`;
+
+exports[`invalid(26): 'array!.length === 0 || array!.every(B…' > Error 1/1 1`] = `
+"
+> 1 | array!.length === 0 || array!.every(Boolean)
+    |        ^^^^^^^^^^^^ The empty check is useless as \`Array#every()\` returns \`true\` for an empty array.
+"
+`;
+
+exports[`invalid(26): 'array!.length === 0 || array!.every(B…' > Output 1`] = `
+"
+  1 | array!.every(Boolean)
+"
+`;
+
+exports[`invalid(27): 'array!.length > 0 && array!.some(Bool…' > Code 1`] = `
+"
+  1 | array!.length > 0 && array!.some(Boolean)
+"
+`;
+
+exports[`invalid(27): 'array!.length > 0 && array!.some(Bool…' > Error 1/1 1`] = `
+"
+> 1 | array!.length > 0 && array!.some(Boolean)
+    |        ^^^^^^^^^^ The non-empty check is useless as \`Array#some()\` returns \`false\` for an empty array.
+"
+`;
+
+exports[`invalid(27): 'array!.length > 0 && array!.some(Bool…' > Output 1`] = `
+"
+  1 | array!.some(Boolean)
+"
+`;

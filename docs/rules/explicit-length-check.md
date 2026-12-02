@@ -1,6 +1,8 @@
-# Enforce explicitly comparing the `length` or `size` property of a value
+# explicit-length-check
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Enforce explicitly comparing the `length` or `size` property of a value.
+
+💼🚫 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config). This rule is _disabled_ in the ☑️ `unopinionated` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
 
 🔧💡 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix) and manually fixable by [editor suggestions](https://eslint.org/docs/latest/use/core-concepts#rule-suggestions).
 
@@ -15,56 +17,50 @@ This rule is fixable, unless it's [unsafe to fix](#unsafe-to-fix-case).
 
 Enforce comparison with `=== 0` when checking for zero length.
 
-### Fail
+### Examples
 
 ```js
+// ❌
 const isEmpty = !foo.length;
-```
 
-```js
+// ❌
 const isEmpty = foo.length == 0;
-```
 
-```js
+// ❌
 const isEmpty = foo.length < 1;
-```
 
-```js
+// ❌
 const isEmpty = 0 === foo.length;
-```
 
-```js
+// ❌
 const isEmpty = 0 == foo.length;
-```
 
-```js
+// ❌
 const isEmpty = 1 > foo.length;
-```
 
-```js
+// ❌
 // Negative style is disallowed too
 const isEmpty = !(foo.length > 0);
-```
 
-```js
-const isEmptySet = !foo.size;
-```
-
-```vue
-<template>
-	<div v-if="foo.length">Vue</div>
-</template>
-```
-
-### Pass
-
-```js
+// ✅
 const isEmpty = foo.length === 0;
 ```
 
+```js
+// ❌
+const isEmptySet = !foo.size;
+
+// ✅
+const isEmptySet = foo.size === 0;
+```
+
 ```vue
 <template>
-	<div v-if="foo.length > 0">Vue</div>
+	<!-- ❌ -->
+	<div v-if="!foo.length">Vue</div>
+
+	<!-- ✅ -->
+	<div v-if="foo.length === 0">Vue</div>
 </template>
 ```
 
@@ -72,73 +68,79 @@ const isEmpty = foo.length === 0;
 
 Enforce comparison with `> 0` when checking for non-zero length.
 
-### Fail
+### Examples
 
 ```js
+// ❌
 const isNotEmpty = foo.length !== 0;
-```
 
-```js
+// ❌
 const isNotEmpty = foo.length != 0;
-```
 
-```js
+// ❌
 const isNotEmpty = foo.length >= 1;
-```
 
-```js
+// ❌
 const isNotEmpty = 0 !== foo.length;
-```
 
-```js
+// ❌
 const isNotEmpty = 0 != foo.length;
-```
 
-```js
+// ❌
 const isNotEmpty = 0 < foo.length;
-```
 
-```js
+// ❌
 const isNotEmpty = 1 <= foo.length;
-```
 
-```js
+// ❌
 const isNotEmpty = Boolean(foo.length);
-```
 
-```js
+// ❌
 // Negative style is disallowed too
 const isNotEmpty = !(foo.length === 0);
-```
 
-```js
-if (foo.length || bar.length) {}
-```
-
-```js
-const unicorn = foo.length ? 1 : 2;
-```
-
-```js
-while (foo.length) {}
-```
-
-```js
-do {} while (foo.length);
-```
-
-```js
-for (; foo.length; ) {};
-```
-
-### Pass
-
-```js
+// ✅
 const isNotEmpty = foo.length > 0;
 ```
 
 ```js
+// ❌
+if (foo.length || bar.length) {}
+
+// ✅
 if (foo.length > 0 || bar.length > 0) {}
+```
+
+```js
+// ❌
+const unicorn = foo.length ? 1 : 2;
+
+// ✅
+const unicorn = foo.length > 0 ? 1 : 2;
+```
+
+```js
+// ❌
+while (foo.length) {}
+
+// ✅
+while (foo.length > 0) {}
+```
+
+```js
+// ❌
+do {} while (foo.length);
+
+// ✅
+do {} while (foo.length > 0);
+```
+
+```js
+// ❌
+for (; foo.length; ) {};
+
+// ✅
+for (; foo.length > 0; ) {};
 ```
 
 ### Options
@@ -163,9 +165,11 @@ The `non-zero` option can be configured with one of the following:
 - `not-equal`
   - Enforces non-zero to be checked with: `foo.length !== 0`
 
+This rule does not support Yoda-style comparisons like `0 < foo.length`. If you use [`eslint/yoda`](https://eslint.org/docs/latest/rules/yoda), configure it to allow non-Yoda style for relational comparisons.
+
 ## Unsafe to fix case
 
-`.length` check inside `LogicalExpression`s are not safe to fix.
+`.length` check inside some expressions are not safe to fix.
 
 Example:
 
@@ -181,6 +185,13 @@ In this case, the `bothNotEmpty` function returns a `number`, but it will most l
 const bothNotEmpty = (a, b) => a.length > 0 && b.length > 0;
 
 if (bothNotEmpty(foo, bar)) {}
+```
+
+`!foo.length` used as the left side of a comparison is also unsafe to fix due to operator precedence.
+
+```js
+// ❌
+if (!foo.length > 0) {}
 ```
 
 The rule is smart enough to know some `LogicalExpression`s are safe to fix, like when it's inside `if`, `while`, etc.

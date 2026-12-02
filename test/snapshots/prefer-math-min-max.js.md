@@ -270,6 +270,31 @@ exports[`invalid(5): 'var foo: number;\\nvar bar: number;\\n\\…' > Output 1`] 
 "
 `;
 
+exports[`invalid(6): 'function foo(a, b) {\\n\\treturn (a as …' > Code 1`] = `
+"
+  1 | function foo(a, b) {
+  2 | 	return (a as number) > b ? (a as number) : b;
+  3 | }
+"
+`;
+
+exports[`invalid(6): 'function foo(a, b) {\\n\\treturn (a as …' > Error 1/1 1`] = `
+"
+  1 | function foo(a, b) {
+> 2 | 	return (a as number) > b ? (a as number) : b;
+    | 	       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Math.max()\` to simplify ternary expressions.
+  3 | }
+"
+`;
+
+exports[`invalid(6): 'function foo(a, b) {\\n\\treturn (a as …' > Output 1`] = `
+"
+  1 | function foo(a, b) {
+  2 | 	return Math.max(a as number, b);
+  3 | }
+"
+`;
+
 exports[`invalid(6): 'window.height > 50 ? 50 : window.heig…' > Code 1`] = `
 "
   1 | window.height > 50 ? 50 : window.height
@@ -289,6 +314,31 @@ exports[`invalid(6): 'window.height > 50 ? 50 : window.heig…' > Output 1`] = `
 "
 `;
 
+exports[`invalid(7): 'function foo(a, b) {\\n\\treturn (<numb…' > Code 1`] = `
+"
+  1 | function foo(a, b) {
+  2 | 	return (<number>a) > b ? (<number>a) : b;
+  3 | }
+"
+`;
+
+exports[`invalid(7): 'function foo(a, b) {\\n\\treturn (<numb…' > Error 1/1 1`] = `
+"
+  1 | function foo(a, b) {
+> 2 | 	return (<number>a) > b ? (<number>a) : b;
+    | 	       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Math.max()\` to simplify ternary expressions.
+  3 | }
+"
+`;
+
+exports[`invalid(7): 'function foo(a, b) {\\n\\treturn (<numb…' > Output 1`] = `
+"
+  1 | function foo(a, b) {
+  2 | 	return Math.max(<number>a, b);
+  3 | }
+"
+`;
+
 exports[`invalid(7): 'window.height < 50 ? window.height : …' > Code 1`] = `
 "
   1 | window.height < 50 ? window.height : 50
@@ -305,6 +355,31 @@ exports[`invalid(7): 'window.height < 50 ? window.height : …' > Error 1/1 1`] 
 exports[`invalid(7): 'window.height < 50 ? window.height : …' > Output 1`] = `
 "
   1 | Math.min(window.height, 50)
+"
+`;
+
+exports[`invalid(8): 'function foo(a, b) {\\n\\treturn a! > b…' > Code 1`] = `
+"
+  1 | function foo(a, b) {
+  2 | 	return a! > b ? a! : b;
+  3 | }
+"
+`;
+
+exports[`invalid(8): 'function foo(a, b) {\\n\\treturn a! > b…' > Error 1/1 1`] = `
+"
+  1 | function foo(a, b) {
+> 2 | 	return a! > b ? a! : b;
+    | 	       ^^^^^^^^^^^^^^^ Prefer \`Math.max()\` to simplify ternary expressions.
+  3 | }
+"
+`;
+
+exports[`invalid(8): 'function foo(a, b) {\\n\\treturn a! > b…' > Output 1`] = `
+"
+  1 | function foo(a, b) {
+  2 | 	return Math.max(a!, b);
+  3 | }
 "
 `;
 

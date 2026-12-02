@@ -2,13 +2,17 @@
 
 /** @type {import('eslint-doc-generator').GenerateOptions} */
 const config = {
+	configEmoji: [
+		['recommended', '✅'],
+		['unopinionated', '☑️'],
+	],
 	ignoreConfig: [
 		'all',
 		'flat/all',
 		'flat/recommended',
 	],
 	ignoreDeprecatedRules: true,
-	ruleDocTitleFormat: 'desc',
+	ruleDocTitleFormat: 'name',
 	ruleListColumns: [
 		'name',
 		'description',

@@ -146,7 +146,11 @@ test.snapshot({
 		'Array.from([...a, ...b], )',
 		'Array.from([1])',
 		'Array.from([...a, ...b])',
+		'Array.from((/* keep */ [1]))',
+		'Array.from((/* comment */ foo))',
 		'/* 1 */ Array /* 2 */ .from /* 3 */ ( /* 4 */ a /* 5 */,)',
+		// Comments inside should prevent autofix
+		'Array.from(/* comment */ foo)',
 	],
 });
 
@@ -275,7 +279,7 @@ test.snapshot({
 		'do foo.concat(1); while (test)',
 		{
 			code: 'with (foo) foo.concat(1)',
-			languageOptions: {parserOptions: {ecmaVersion: 6, sourceType: 'script'}},
+			languageOptions: {parserOptions: {sourceType: 'script'}},
 		},
 		// Code from example in docs
 		outdent`
@@ -284,6 +288,37 @@ test.snapshot({
 		`,
 		// This not considered `Array#join()` since there are more than one argument
 		'foo.join(foo, bar).concat("...")',
+		'foo.concat((/* keep */ [1]))',
+		'[1].concat([/* keep */ 2])',
+		'[1].concat([2, /* keep */], [3])',
+		'foo.concat((/* keep */ []))',
+		'foo.concat([/* keep */])',
+		'foo.concat([1], /* keep */ bar)',
+		'foo.concat(/* keep */ [1], bar)',
+		outdent`
+			foo.concat(
+				// keep
+				[1],
+				bar,
+			)
+		`,
+		outdent`
+			foo.concat(
+				// keep
+				[1],
+			)
+		`,
+		'foo/* keep */.concat([1], bar)',
+		'foo.concat(/* keep */ [1])',
+		'foo/* keep */.concat([1])',
+		// Comments inside should prevent autofix
+		'[1].concat(/* comment */ 2)',
+		outdent`
+			[1].concat(
+				// eslint-disable-next-line no-restricted-syntax
+				[2, 3],
+			)
+		`,
 	],
 });
 
@@ -314,6 +349,24 @@ test.snapshot({
 		'file.slice()',
 		'class A {foo() {this.slice()}}',
 		'scopeManager?.scopes.slice()',
+		// TypedArray/ArrayBuffer constructors - spreading doesn't work or changes type
+		'new ArrayBuffer(10).slice()',
+		'new ArrayBuffer(10).slice(0)',
+		'new SharedArrayBuffer(10).slice()',
+		'new SharedArrayBuffer(10).slice(0)',
+		'new Int8Array([1, 2, 3]).slice()',
+		'new Int8Array([1, 2, 3]).slice(0)',
+		'new Uint8Array([10, 20, 30, 40, 50]).slice()',
+		'new Uint8Array([10, 20, 30, 40, 50]).slice(0)',
+		'new Uint8ClampedArray([1, 2, 3]).slice()',
+		'new Int16Array([1, 2, 3]).slice()',
+		'new Uint16Array([1, 2, 3]).slice()',
+		'new Int32Array([1, 2, 3]).slice()',
+		'new Uint32Array([1, 2, 3]).slice()',
+		'new Float32Array([1, 2, 3]).slice()',
+		'new Float64Array([1, 2, 3]).slice()',
+		'new BigInt64Array([1n, 2n, 3n]).slice()',
+		'new BigUint64Array([1n, 2n, 3n]).slice()',
 	],
 	invalid: [
 		'array.slice()',
@@ -328,13 +381,15 @@ test.snapshot({
 			bar()
 			foo.slice()
 		`,
-		// `{String,TypedArray}#slice` are wrongly detected
+		// `String#slice` is wrongly detected (strings are iterable but spreading produces array, not string)
 		'"".slice()',
-		'new Uint8Array([10, 20, 30, 40, 50]).slice()',
 		'array.slice(0)',
 		'array.slice(0b0)',
 		'array.slice(0.00)',
 		'array.slice(0.00, )',
+		'(/* comment */ array).slice()',
+		// Comments inside should prevent autofix
+		'array.slice(/* comment */)',
 	],
 });
 
@@ -374,6 +429,8 @@ test.snapshot({
 		// `{String,TypedArray}#toSpliced` are wrongly detected
 		'"".toSpliced()',
 		'new Uint8Array([10, 20, 30, 40, 50]).toSpliced()',
+		// Comments inside should prevent autofix
+		'array.toSpliced(/* comment */)',
 	],
 });
 
@@ -417,5 +474,8 @@ test.snapshot({
 		// Not result the same
 		'"🦄".split("")',
 		'const {length} = "🦄".split("")',
+		// Comments inside should prevent autofix
+		'"string".split(/* comment */ "")',
+		'unknown.split(/* comment */ "")',
 	],
 });

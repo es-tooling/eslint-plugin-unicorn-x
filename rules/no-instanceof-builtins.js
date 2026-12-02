@@ -1,6 +1,6 @@
 import {checkVueTemplate} from './utils/rule.js';
-import {getParenthesizedRange} from './utils/parentheses.js';
 import {getTokenStore} from './utils/get-token-store.js';
+import {getParenthesizedRange} from './utils/index.js';
 import {
 	replaceNodeOrTokenAndSpacesBefore,
 	fixSpaceAroundKeyword,
@@ -66,9 +66,9 @@ const replaceWithFunctionCall = (node, context, functionName) =>
 		const instanceofToken = tokenStore.getTokenAfter(left, isInstanceofToken);
 		const {sourceCode} = context;
 
-		yield* fixSpaceAroundKeyword(fixer, node, sourceCode);
+		yield* fixSpaceAroundKeyword(fixer, node, context);
 
-		const range = getParenthesizedRange(left, tokenStore);
+		const range = getParenthesizedRange(left, {sourceCode: tokenStore});
 		yield fixer.insertTextBeforeRange(range, functionName + '(');
 		yield fixer.insertTextAfterRange(range, ')');
 
@@ -76,14 +76,14 @@ const replaceWithFunctionCall = (node, context, functionName) =>
 			instanceofToken,
 			'',
 			fixer,
-			sourceCode,
+			context,
 			tokenStore,
 		);
 		yield* replaceNodeOrTokenAndSpacesBefore(
 			right,
 			'',
 			fixer,
-			sourceCode,
+			context,
 			tokenStore,
 		);
 	};
@@ -107,14 +107,14 @@ const replaceWithTypeOfExpression = (node, context) =>
 				? '"'
 				: "'";
 
-		yield* fixSpaceAroundKeyword(fixer, node, sourceCode);
+		yield* fixSpaceAroundKeyword(fixer, node, context);
 
-		const leftRange = getParenthesizedRange(left, tokenStore);
+		const leftRange = getParenthesizedRange(left, {sourceCode: tokenStore});
 		yield fixer.insertTextBeforeRange(leftRange, 'typeof ');
 
 		yield fixer.replaceText(instanceofToken, '===');
 
-		const rightRange = getParenthesizedRange(right, tokenStore);
+		const rightRange = getParenthesizedRange(right, {sourceCode: tokenStore});
 
 		yield fixer.replaceTextRange(
 			rightRange,
@@ -227,7 +227,7 @@ const config = {
 		type: 'problem',
 		docs: {
 			description: 'Disallow `instanceof` with built-in objects',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		schema,

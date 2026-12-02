@@ -46,6 +46,19 @@ const create = (context) => ({
 		}
 		checkNode(node.source, context);
 	},
+	// `type Foo = import('fs')`, where the specifier is wrapped in a `TSLiteralType`
+	TSImportType(node) {
+		const {argument} = node;
+
+		if (
+			argument?.type !== 'TSLiteralType' ||
+			argument.literal?.type !== 'Literal'
+		) {
+			return;
+		}
+
+		checkNode(argument.literal, context);
+	},
 	CallExpression(node) {
 		if (
 			!isMethodCall(node, {
@@ -78,7 +91,7 @@ const config = {
 		docs: {
 			description:
 				'Prefer using the `node:` protocol when importing Node.js builtin modules.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		messages,

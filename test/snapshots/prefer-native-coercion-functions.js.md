@@ -474,6 +474,25 @@ exports[`invalid(11): 'class A {\\n\\tstatic foo(v) {\\n\\t\\tret…' > Output 1
 "
 `;
 
+exports[`invalid(12): 'array.filter((value): boolean => valu…' > Code 1`] = `
+"
+  1 | array.filter((value): boolean => value)
+"
+`;
+
+exports[`invalid(12): 'array.filter((value): boolean => valu…' > Error 1/1 1`] = `
+"
+> 1 | array.filter((value): boolean => value)
+    |                               ^^ arrow function is equivalent to \`Boolean\`. Use \`Boolean\` directly.
+"
+`;
+
+exports[`invalid(12): 'array.filter((value): boolean => valu…' > Output 1`] = `
+"
+  1 | array.filter(Boolean)
+"
+`;
+
 exports[`invalid(12): 'class A {\\n\\t#foo(v) {\\n\\t\\treturn St…' > Code 1`] = `
 "
   1 | class A {

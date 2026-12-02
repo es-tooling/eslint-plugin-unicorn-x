@@ -1,10 +1,7 @@
 import {getStaticValue} from '@eslint-community/eslint-utils';
-import {
-	getParenthesizedText,
-	getParenthesizedRange,
-} from './utils/parentheses.js';
+import {getParenthesizedText, getParenthesizedRange} from './utils/index.js';
 import {replaceArgument} from './fix/index.js';
-import {isNumberLiteral, isMethodCall} from './ast/index.js';
+import {isNumericLiteral, isMethodCall} from './ast/index.js';
 
 const MESSAGE_ID_SUBSTR = 'substr';
 const MESSAGE_ID_SUBSTRING = 'substring';
@@ -14,7 +11,7 @@ const messages = {
 };
 
 const getNumericValue = (node) => {
-	if (isNumberLiteral(node)) {
+	if (isNumericLiteral(node)) {
 		return node.value;
 	}
 
@@ -41,17 +38,19 @@ function* fixSubstrArguments({node, fixer, context, abort}) {
 	const {sourceCode} = context;
 	const scope = sourceCode.getScope(node);
 	const firstArgumentStaticResult = getStaticValue(firstArgument, scope);
-	const secondArgumentRange = getParenthesizedRange(secondArgument, sourceCode);
+	const secondArgumentRange = getParenthesizedRange(secondArgument, context);
 	const replaceSecondArgument = (text) =>
-		replaceArgument(fixer, secondArgument, text, sourceCode);
+		replaceArgument(fixer, secondArgument, text, context);
 
 	if (firstArgumentStaticResult?.value === 0) {
-		if (isNumberLiteral(secondArgument) || isLengthProperty(secondArgument)) {
+		if (isNumericLiteral(secondArgument) || isLengthProperty(secondArgument)) {
 			return;
 		}
 
 		if (typeof getNumericValue(secondArgument) === 'number') {
-			yield replaceSecondArgument(Math.max(0, getNumericValue(secondArgument)));
+			yield replaceSecondArgument(
+				String(Math.max(0, getNumericValue(secondArgument))),
+			);
 			return;
 		}
 
@@ -60,8 +59,10 @@ function* fixSubstrArguments({node, fixer, context, abort}) {
 		return;
 	}
 
-	if (argumentNodes.every((node) => isNumberLiteral(node))) {
-		yield replaceSecondArgument(firstArgument.value + secondArgument.value);
+	if (argumentNodes.every((node) => isNumericLiteral(node))) {
+		yield replaceSecondArgument(
+			String(firstArgument.value + secondArgument.value),
+		);
 		return;
 	}
 
@@ -69,15 +70,14 @@ function* fixSubstrArguments({node, fixer, context, abort}) {
 }
 
 function* fixSubstringArguments({node, fixer, context, abort}) {
-	const {sourceCode} = context;
 	const [firstArgument, secondArgument] = node.arguments;
 
 	const firstNumber = firstArgument
 		? getNumericValue(firstArgument)
 		: undefined;
-	const firstArgumentText = getParenthesizedText(firstArgument, sourceCode);
+	const firstArgumentText = getParenthesizedText(firstArgument, context);
 	const replaceFirstArgument = (text) =>
-		replaceArgument(fixer, firstArgument, text, sourceCode);
+		replaceArgument(fixer, firstArgument, text, context);
 
 	if (!secondArgument) {
 		if (isLengthProperty(firstArgument)) {
@@ -85,20 +85,20 @@ function* fixSubstringArguments({node, fixer, context, abort}) {
 		}
 
 		if (firstNumber !== undefined) {
-			yield replaceFirstArgument(Math.max(0, firstNumber));
+			yield replaceFirstArgument(String(Math.max(0, firstNumber)));
 			return;
 		}
 
-		const firstArgumentRange = getParenthesizedRange(firstArgument, sourceCode);
+		const firstArgumentRange = getParenthesizedRange(firstArgument, context);
 		yield fixer.insertTextBeforeRange(firstArgumentRange, 'Math.max(0, ');
 		yield fixer.insertTextAfterRange(firstArgumentRange, ')');
 		return;
 	}
 
 	const secondNumber = getNumericValue(secondArgument);
-	const secondArgumentText = getParenthesizedText(secondArgument, sourceCode);
+	const secondArgumentText = getParenthesizedText(secondArgument, context);
 	const replaceSecondArgument = (text) =>
-		replaceArgument(fixer, secondArgument, text, sourceCode);
+		replaceArgument(fixer, secondArgument, text, context);
 
 	if (firstNumber !== undefined && secondNumber !== undefined) {
 		const argumentsValue = [
@@ -110,25 +110,25 @@ function* fixSubstringArguments({node, fixer, context, abort}) {
 		}
 
 		if (argumentsValue[0] !== firstNumber) {
-			yield replaceFirstArgument(argumentsValue[0]);
+			yield replaceFirstArgument(String(argumentsValue[0]));
 		}
 
 		if (argumentsValue[1] !== secondNumber) {
-			yield replaceSecondArgument(argumentsValue[1]);
+			yield replaceSecondArgument(String(argumentsValue[1]));
 		}
 
 		return;
 	}
 
 	if (firstNumber === 0 || secondNumber === 0) {
-		yield replaceFirstArgument(0);
+		yield replaceFirstArgument('0');
 		yield replaceSecondArgument(
 			`Math.max(0, ${firstNumber === 0 ? secondArgumentText : firstArgumentText})`,
 		);
 		return;
 	}
 
-	// As values aren't Literal, we can not know whether secondArgument will become smaller than the first or not, causing an issue:
+	// As values aren't Literal, we cannot know whether secondArgument will become smaller than the first or not, causing an issue:
 	//   .substring(0, 2) and .substring(2, 0) returns the same result
 	//   .slice(0, 2) and .slice(2, 0) doesn't return the same result
 	// There's also an issue with us now knowing whether the value will be negative or not, due to:
@@ -139,8 +139,8 @@ function* fixSubstringArguments({node, fixer, context, abort}) {
 }
 
 /** @param {import('eslint').Rule.RuleContext} context */
-const create = (context) => ({
-	CallExpression(node) {
+const create = (context) => {
+	context.on('CallExpression', (node) => {
 		if (!isMethodCall(node, {methods: ['substr', 'substring']})) {
 			return;
 		}
@@ -174,8 +174,8 @@ const create = (context) => ({
 				});
 			},
 		};
-	},
-});
+	});
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {
@@ -185,7 +185,7 @@ const config = {
 		docs: {
 			description:
 				'Prefer `String#slice()` over `String#substr()` and `String#substring()`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		messages,

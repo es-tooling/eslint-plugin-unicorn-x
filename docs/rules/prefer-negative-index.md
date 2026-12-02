@@ -1,6 +1,8 @@
-# Prefer negative index over `.length - index` when possible
+# prefer-negative-index
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Prefer negative index over `.length - index` when possible.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -21,47 +23,45 @@ Prefer negative index over calculating from `.length` for:
 - [`TypedArray#with()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/with)
 - [`TypedArray#subarray()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/subarray)
 
-## Fail
+## Examples
 
 ```js
+// ❌
 foo.slice(foo.length - 2, foo.length - 1);
-```
 
-```js
-foo.splice(foo.length - 1, 1);
-```
-
-```js
-foo.at(foo.length - 1);
-```
-
-```js
-Array.prototype.slice.call(foo, foo.length - 2, foo.length - 1);
-```
-
-```js
-Array.prototype.slice.apply(foo, [foo.length - 2, foo.length - 1]);
-```
-
-## Pass
-
-```js
+// ✅
 foo.slice(-2, -1);
 ```
 
 ```js
+// ❌
+foo.splice(foo.length - 1, 1);
+
+// ✅
 foo.splice(-1, 1);
 ```
 
 ```js
+// ❌
+foo.at(foo.length - 1);
+
+// ✅
 foo.at(-1);
 ```
 
 ```js
+// ❌
+Array.prototype.slice.call(foo, foo.length - 2, foo.length - 1);
+
+// ✅
 Array.prototype.slice.call(foo, -2, -1);
 ```
 
 ```js
+// ❌
+Array.prototype.slice.apply(foo, [foo.length - 2, foo.length - 1]);
+
+// ✅
 Array.prototype.slice.apply(foo, [-2, -1]);
 ```
 

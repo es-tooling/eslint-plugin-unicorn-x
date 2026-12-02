@@ -14,12 +14,12 @@ const create = (context) => {
 	const startsWithHashBang = context.sourceCode.lines[0].indexOf('#!') === 0;
 
 	if (startsWithHashBang) {
-		return {};
+		return;
 	}
 
 	let processEventHandler;
 
-	// Only report if it's outside an worker thread context. See #328.
+	// Only report if it's outside a worker thread context. See #328.
 	let requiredWorkerThreadsModule = false;
 	const problemNodes = [];
 
@@ -99,7 +99,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Disallow `process.exit()`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		messages,
 	},

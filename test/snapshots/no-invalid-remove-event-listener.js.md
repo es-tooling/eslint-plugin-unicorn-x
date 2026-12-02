@@ -78,52 +78,78 @@ exports[`invalid(5): 'el.removeEventListener("mouseover", f…' > Error 1/1 1`] 
 "
 `;
 
-exports[`invalid(6): 'el.removeEventListener("mouseout", fu…' > Code 1`] = `
+exports[`invalid(6): 'el?.removeEventListener("mouseover", …' > Code 1`] = `
+"
+  1 | el?.removeEventListener("mouseover", fn.bind(abc))
+"
+`;
+
+exports[`invalid(6): 'el?.removeEventListener("mouseover", …' > Error 1/1 1`] = `
+"
+> 1 | el?.removeEventListener("mouseover", fn.bind(abc))
+    |                                         ^^^^ The listener argument should be a function reference.
+"
+`;
+
+exports[`invalid(7): 'el.removeEventListener("mouseout", fu…' > Code 1`] = `
 "
   1 | el.removeEventListener("mouseout", function (e) {})
 "
 `;
 
-exports[`invalid(6): 'el.removeEventListener("mouseout", fu…' > Error 1/1 1`] = `
+exports[`invalid(7): 'el.removeEventListener("mouseout", fu…' > Error 1/1 1`] = `
 "
 > 1 | el.removeEventListener("mouseout", function (e) {})
     |                                    ^^^^^^^^^ The listener argument should be a function reference.
 "
 `;
 
-exports[`invalid(7): 'el.removeEventListener("mouseout", fu…' > Code 1`] = `
+exports[`invalid(8): 'el?.removeEventListener("mouseout", f…' > Code 1`] = `
+"
+  1 | el?.removeEventListener("mouseout", function (e) {})
+"
+`;
+
+exports[`invalid(8): 'el?.removeEventListener("mouseout", f…' > Error 1/1 1`] = `
+"
+> 1 | el?.removeEventListener("mouseout", function (e) {})
+    |                                     ^^^^^^^^^ The listener argument should be a function reference.
+"
+`;
+
+exports[`invalid(9): 'el.removeEventListener("mouseout", fu…' > Code 1`] = `
 "
   1 | el.removeEventListener("mouseout", function (e) {}, true)
 "
 `;
 
-exports[`invalid(7): 'el.removeEventListener("mouseout", fu…' > Error 1/1 1`] = `
+exports[`invalid(9): 'el.removeEventListener("mouseout", fu…' > Error 1/1 1`] = `
 "
 > 1 | el.removeEventListener("mouseout", function (e) {}, true)
     |                                    ^^^^^^^^^ The listener argument should be a function reference.
 "
 `;
 
-exports[`invalid(8): 'el.removeEventListener("click", funct…' > Code 1`] = `
+exports[`invalid(10): 'el.removeEventListener("click", funct…' > Code 1`] = `
 "
   1 | el.removeEventListener("click", function (e) {}, ...moreArguments)
 "
 `;
 
-exports[`invalid(8): 'el.removeEventListener("click", funct…' > Error 1/1 1`] = `
+exports[`invalid(10): 'el.removeEventListener("click", funct…' > Error 1/1 1`] = `
 "
 > 1 | el.removeEventListener("click", function (e) {}, ...moreArguments)
     |                                 ^^^^^^^^^ The listener argument should be a function reference.
 "
 `;
 
-exports[`invalid(9): 'el.removeEventListener(() => {}, () =…' > Code 1`] = `
+exports[`invalid(11): 'el.removeEventListener(() => {}, () =…' > Code 1`] = `
 "
   1 | el.removeEventListener(() => {}, () => {}, () => {})
 "
 `;
 
-exports[`invalid(9): 'el.removeEventListener(() => {}, () =…' > Error 1/1 1`] = `
+exports[`invalid(11): 'el.removeEventListener(() => {}, () =…' > Error 1/1 1`] = `
 "
 > 1 | el.removeEventListener(() => {}, () => {}, () => {})
     |                                     ^^ The listener argument should be a function reference.

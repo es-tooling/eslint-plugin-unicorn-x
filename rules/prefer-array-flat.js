@@ -1,3 +1,4 @@
+import {findVariable} from '@eslint-community/eslint-utils';
 import {
 	getParenthesizedText,
 	isArrayPrototypeProperty,
@@ -20,15 +21,83 @@ const messages = {
 const isEmptyArrayExpression = (node) =>
 	node.type === 'ArrayExpression' && node.elements.length === 0;
 
+const pascalCaseNamePattern = /^\p{Lu}/u;
+const isPascalCaseIdentifier = (node) =>
+	node.type === 'Identifier' && pascalCaseNamePattern.test(node.name);
+
+const isKnownNonArrayConstruction = (node) =>
+	node.type === 'NewExpression' &&
+	node.callee.type === 'Identifier' &&
+	node.callee.name !== 'Array';
+
+const isDefinitelyArrayExpression = (node) =>
+	node.type === 'ArrayExpression' ||
+	(node.type === 'NewExpression' &&
+		node.callee.type === 'Identifier' &&
+		node.callee.name === 'Array');
+
+const isDefinitelyNonArrayExpression = (node) =>
+	node.type === 'ObjectExpression' ||
+	node.type === 'Literal' ||
+	node.type === 'TemplateLiteral' ||
+	node.type === 'ArrowFunctionExpression' ||
+	node.type === 'FunctionExpression' ||
+	node.type === 'ClassExpression' ||
+	isKnownNonArrayConstruction(node);
+
+const getConstVariableInitializer = (node, context) => {
+	if (node.type !== 'Identifier') {
+		return;
+	}
+
+	const variable = findVariable(context.sourceCode.getScope(node), node);
+	if (!variable || variable.defs.length !== 1) {
+		return;
+	}
+
+	const [definition] = variable.defs;
+	if (
+		definition.type !== 'Variable' ||
+		definition.node.type !== 'VariableDeclarator' ||
+		definition.parent.type !== 'VariableDeclaration' ||
+		definition.parent.kind !== 'const'
+	) {
+		return;
+	}
+
+	return definition.node.init;
+};
+
+const isConstNonArrayVariable = (node, context) => {
+	const initializer = getConstVariableInitializer(node, context);
+	return (
+		initializer !== undefined &&
+		initializer !== null &&
+		isDefinitelyNonArrayExpression(initializer)
+	);
+};
+
+const isConstArrayVariable = (node, context) => {
+	const initializer = getConstVariableInitializer(node, context);
+	return (
+		initializer !== undefined &&
+		initializer !== null &&
+		isDefinitelyArrayExpression(initializer)
+	);
+};
+
+const isObviouslyNonArrayFlatMapReceiver = (node, context) =>
+	(isPascalCaseIdentifier(node) && !isConstArrayVariable(node, context)) ||
+	isConstNonArrayVariable(node, context);
+
 // `array.flatMap(x => x)`
 const arrayFlatMap = {
-	testFunction(node) {
+	testFunction(node, context) {
 		if (
 			!isMethodCall(node, {
 				method: 'flatMap',
 				argumentsLength: 1,
 				optionalCall: false,
-				optionalMember: false,
 			})
 		) {
 			return false;
@@ -39,7 +108,8 @@ const arrayFlatMap = {
 			firstArgument.type === 'ArrowFunctionExpression' &&
 			!firstArgument.async &&
 			firstArgument.params.length === 1 &&
-			isSameIdentifier(firstArgument.params[0], firstArgument.body)
+			isSameIdentifier(firstArgument.params[0], firstArgument.body) &&
+			!isObviouslyNonArrayFlatMapReceiver(node.callee.object, context)
 		);
 	},
 	getArrayNode: (node) => node.callee.object,
@@ -55,7 +125,6 @@ const arrayReduce = {
 				method: 'reduce',
 				argumentsLength: 2,
 				optionalCall: false,
-				optionalMember: false,
 			})
 		) {
 			return false;
@@ -171,20 +240,21 @@ const lodashFlattenFunctions = [
 	'underscore.flatten',
 ];
 
-function fix(node, array, sourceCode, shouldSwitchToArray) {
+function fix(node, array, context, shouldSwitchToArray) {
+	const {sourceCode} = context;
 	if (typeof shouldSwitchToArray === 'function') {
 		shouldSwitchToArray = shouldSwitchToArray(node);
 	}
 
 	return function* (fixer) {
-		let fixed = getParenthesizedText(array, sourceCode);
+		let fixed = getParenthesizedText(array, context);
 		if (shouldSwitchToArray) {
 			// `array` is an argument, when it changes to `array[]`, we don't need add extra parentheses
 			fixed = `[${fixed}]`;
 			// And we don't need to add parentheses to the new array to call `.flat()`
 		} else if (
-			!isParenthesized(array, sourceCode) &&
-			shouldAddParenthesesToMemberExpressionObject(array, sourceCode)
+			!isParenthesized(array, context) &&
+			shouldAddParenthesesToMemberExpressionObject(array, context)
 		) {
 			fixed = `(${fixed})`;
 		}
@@ -192,13 +262,13 @@ function fix(node, array, sourceCode, shouldSwitchToArray) {
 		fixed = `${fixed}.flat()`;
 
 		const tokenBefore = sourceCode.getTokenBefore(node);
-		if (needsSemicolon(tokenBefore, sourceCode, fixed)) {
+		if (needsSemicolon(tokenBefore, context, fixed)) {
 			fixed = `;${fixed}`;
 		}
 
 		yield fixer.replaceText(node, fixed);
 
-		yield* fixSpaceAroundKeyword(fixer, node, sourceCode);
+		yield* fixSpaceAroundKeyword(fixer, node, context);
 	};
 }
 
@@ -234,7 +304,7 @@ function create(context) {
 				getArrayNode,
 				shouldSwitchToArray,
 			} of cases) {
-				if (!testFunction(node)) {
+				if (!testFunction(node, context)) {
 					continue;
 				}
 
@@ -258,7 +328,7 @@ function create(context) {
 					sourceCode.getCommentsInside(node).length ===
 					sourceCode.getCommentsInside(array).length
 				) {
-					problem.fix = fix(node, array, sourceCode, shouldSwitchToArray);
+					problem.fix = fix(node, array, context, shouldSwitchToArray);
 				}
 
 				context.report(problem);
@@ -275,6 +345,7 @@ const schema = [
 			functions: {
 				type: 'array',
 				uniqueItems: true,
+				description: 'Additional functions to check.',
 			},
 		},
 	},

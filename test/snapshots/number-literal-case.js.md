@@ -19,39 +19,6 @@ exports[`invalid(0): '<template><div v-if="0XdeEd_Beef > 0"…' > Output 1`] = `
 "
 `;
 
-exports[`invalid(0): 'console.log(BigInt(0B10 + 1.2E+3) + 0…' > Code 1`] = `
-"
-  1 | console.log(BigInt(0B10 + 1.2E+3) + 0XdeEd_Beefn)
-"
-`;
-
-exports[`invalid(0): 'console.log(BigInt(0B10 + 1.2E+3) + 0…' > Error 1/3 1`] = `
-"
-> 1 | console.log(BigInt(0B10 + 1.2E+3) + 0XdeEd_Beefn)
-    |                    ^^^^ Invalid number literal casing.
-"
-`;
-
-exports[`invalid(0): 'console.log(BigInt(0B10 + 1.2E+3) + 0…' > Error 2/3 1`] = `
-"
-> 1 | console.log(BigInt(0B10 + 1.2E+3) + 0XdeEd_Beefn)
-    |                           ^^^^^^ Invalid number literal casing.
-"
-`;
-
-exports[`invalid(0): 'console.log(BigInt(0B10 + 1.2E+3) + 0…' > Error 3/3 1`] = `
-"
-> 1 | console.log(BigInt(0B10 + 1.2E+3) + 0XdeEd_Beefn)
-    |                                     ^^^^^^^^^^^^ Invalid number literal casing.
-"
-`;
-
-exports[`invalid(0): 'console.log(BigInt(0B10 + 1.2E+3) + 0…' > Output 1`] = `
-"
-  1 | console.log(BigInt(0b10 + 1.2e+3) + 0xDEED_BEEFn)
-"
-`;
-
 exports[`invalid(1): '<template><div v-if="0XdeEd_Beefn > 0…' > Code 1`] = `
 "
   1 | <template><div v-if="0XdeEd_Beefn > 0n"></div></template>

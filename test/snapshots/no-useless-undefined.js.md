@@ -46,14 +46,11 @@ exports[`invalid(0): 'foo(\\n\\tundefined,\\n\\tbar,\\n\\tundefin…' > Error 1/
   1 | foo(
   2 | 	undefined,
   3 | 	bar,
-> 4 | 	undefined,
-    | 	^^^^^^^^^^
-> 5 | 	undefined,
-    | ^^^^^^^^^^^
-> 6 | 	undefined,
-    | ^^^^^^^^^^^
+  4 | 	undefined,
+  5 | 	undefined,
+  6 | 	undefined,
 > 7 | 	undefined,
-    | ^^^^^^^^^^^ Do not use useless \`undefined\`.
+    | 	^^^^^^^^^ Do not use useless \`undefined\`.
   8 | )
 "
 `;
@@ -152,7 +149,7 @@ exports[`invalid(2): 'foo(bar, undefined, undefined);' > Code 1`] = `
 exports[`invalid(2): 'foo(bar, undefined, undefined);' > Error 1/1 1`] = `
 "
 > 1 | foo(bar, undefined, undefined);
-    |          ^^^^^^^^^^^^^^^^^^^^ Do not use useless \`undefined\`.
+    |                     ^^^^^^^^^ Do not use useless \`undefined\`.
 "
 `;
 
@@ -612,6 +609,36 @@ exports[`invalid(11): 'function f(foo = undefined) {}' > Output 1`] = `
 "
 `;
 
+exports[`invalid(12): 'const referencedExports =\\n\\tcompilat…' > Code 1`] = `
+"
+  1 | const referencedExports =
+  2 | 	compilation.getDependencyReferencedExports(
+  3 | 		/** @type {Dependency} */ (connection.dependency),
+  4 | 		undefined
+  5 | 	);
+"
+`;
+
+exports[`invalid(12): 'const referencedExports =\\n\\tcompilat…' > Error 1/1 1`] = `
+"
+  1 | const referencedExports =
+  2 | 	compilation.getDependencyReferencedExports(
+  3 | 		/** @type {Dependency} */ (connection.dependency),
+> 4 | 		undefined
+    | 		^^^^^^^^^ Do not use useless \`undefined\`.
+  5 | 	);
+"
+`;
+
+exports[`invalid(12): 'const referencedExports =\\n\\tcompilat…' > Output 1`] = `
+"
+  1 | const referencedExports =
+  2 | 	compilation.getDependencyReferencedExports(
+  3 | 		/** @type {Dependency} */ (connection.dependency)
+  4 | 	);
+"
+`;
+
 exports[`invalid(12): 'function f(foo = undefined) {}' > Code 1`] = `
 "
   1 | function f(foo = undefined) {}
@@ -637,6 +664,25 @@ exports[`invalid(12): 'function f(foo = undefined) {}' > Output 1`] = `
 "
 `;
 
+exports[`invalid(13): 'foo( ((a)), ((undefined)), ((undefine…' > Code 1`] = `
+"
+  1 | foo( ((a)), ((undefined)), ((undefined)), )
+"
+`;
+
+exports[`invalid(13): 'foo( ((a)), ((undefined)), ((undefine…' > Error 1/1 1`] = `
+"
+> 1 | foo( ((a)), ((undefined)), ((undefined)), )
+    |                              ^^^^^^^^^ Do not use useless \`undefined\`.
+"
+`;
+
+exports[`invalid(13): 'foo( ((a)), ((undefined)), ((undefine…' > Output 1`] = `
+"
+  1 | foo( ((a)), )
+"
+`;
+
 exports[`invalid(13): 'function a({foo} = undefined) {}' > Code 1`] = `
 "
   1 | function a({foo} = undefined) {}
@@ -659,5 +705,24 @@ foo.ts
 exports[`invalid(13): 'function a({foo} = undefined) {}' > Output 1`] = `
 "
   1 | function a({foo}?) {}
+"
+`;
+
+exports[`invalid(14): 'foo( ((undefined)), ((undefined)), )' > Code 1`] = `
+"
+  1 | foo( ((undefined)), ((undefined)), )
+"
+`;
+
+exports[`invalid(14): 'foo( ((undefined)), ((undefined)), )' > Error 1/1 1`] = `
+"
+> 1 | foo( ((undefined)), ((undefined)), )
+    |                       ^^^^^^^^^ Do not use useless \`undefined\`.
+"
+`;
+
+exports[`invalid(14): 'foo( ((undefined)), ((undefined)), )' > Output 1`] = `
+"
+  1 | foo(  )
 "
 `;

@@ -343,3 +343,108 @@ Suggestion 2/2: Switch to \`||\` operator.
   2 | ;(a && b) || 1
 "
 `;
+
+exports[`invalid(16): '(foo as string) ? (foo as string) : b…' > Code 1`] = `
+"
+  1 | (foo as string) ? (foo as string) : bar;
+"
+`;
+
+exports[`invalid(16): '(foo as string) ? (foo as string) : b…' > Error 1/1 1`] = `
+"
+> 1 | (foo as string) ? (foo as string) : bar;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer using a logical operator over a ternary.
+
+--------------------------------------------------------------------------------
+Suggestion 1/2: Switch to \`??\` operator.
+  1 | (foo as string) ?? bar;
+
+--------------------------------------------------------------------------------
+Suggestion 2/2: Switch to \`||\` operator.
+  1 | (foo as string) || bar;
+"
+`;
+
+exports[`invalid(17): '(foo.bar as string) ? (foo.bar as str…' > Code 1`] = `
+"
+  1 | (foo.bar as string) ? (foo.bar as string) : foo.baz
+"
+`;
+
+exports[`invalid(17): '(foo.bar as string) ? (foo.bar as str…' > Error 1/1 1`] = `
+"
+> 1 | (foo.bar as string) ? (foo.bar as string) : foo.baz
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer using a logical operator over a ternary.
+
+--------------------------------------------------------------------------------
+Suggestion 1/2: Switch to \`??\` operator.
+  1 | (foo.bar as string) ?? foo.baz
+
+--------------------------------------------------------------------------------
+Suggestion 2/2: Switch to \`||\` operator.
+  1 | (foo.bar as string) || foo.baz
+"
+`;
+
+exports[`invalid(18): '(a && b as boolean) ? (a && b as bool…' > Code 1`] = `
+"
+  1 | (a && b as boolean) ? (a && b as boolean) : bar
+"
+`;
+
+exports[`invalid(18): '(a && b as boolean) ? (a && b as bool…' > Error 1/1 1`] = `
+"
+> 1 | (a && b as boolean) ? (a && b as boolean) : bar
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer using a logical operator over a ternary.
+
+--------------------------------------------------------------------------------
+Suggestion 1/2: Switch to \`??\` operator.
+  1 | (a && b as boolean) ?? bar
+
+--------------------------------------------------------------------------------
+Suggestion 2/2: Switch to \`||\` operator.
+  1 | (a && b as boolean) || bar
+"
+`;
+
+exports[`invalid(19): 'foo! ? foo! : bar;' > Code 1`] = `
+"
+  1 | foo! ? foo! : bar;
+"
+`;
+
+exports[`invalid(19): 'foo! ? foo! : bar;' > Error 1/1 1`] = `
+"
+> 1 | foo! ? foo! : bar;
+    | ^^^^^^^^^^^^^^^^^ Prefer using a logical operator over a ternary.
+
+--------------------------------------------------------------------------------
+Suggestion 1/2: Switch to \`??\` operator.
+  1 | foo! ?? bar;
+
+--------------------------------------------------------------------------------
+Suggestion 2/2: Switch to \`||\` operator.
+  1 | foo! || bar;
+"
+`;
+
+exports[`invalid(20): 'foo.bar! ? foo.bar! : foo.baz' > Code 1`] = `
+"
+  1 | foo.bar! ? foo.bar! : foo.baz
+"
+`;
+
+exports[`invalid(20): 'foo.bar! ? foo.bar! : foo.baz' > Error 1/1 1`] = `
+"
+> 1 | foo.bar! ? foo.bar! : foo.baz
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer using a logical operator over a ternary.
+
+--------------------------------------------------------------------------------
+Suggestion 1/2: Switch to \`??\` operator.
+  1 | foo.bar! ?? foo.baz
+
+--------------------------------------------------------------------------------
+Suggestion 2/2: Switch to \`||\` operator.
+  1 | foo.bar! || foo.baz
+"
+`;

@@ -1,47 +1,38 @@
-# Enforce the use of built-in methods instead of unnecessary polyfills
+# no-unnecessary-polyfills
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Enforce the use of built-in methods instead of unnecessary polyfills.
+
+💼🚫 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config). This rule is _disabled_ in the ☑️ `unopinionated` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
 
 <!-- end auto-generated rule header -->
 
-<!-- Do not manually modify RULE_NOTICE part. Run: `npm run generate-rule-notices` -->
-<!-- RULE_NOTICE -->
+This rule helps to use existing methods instead of using extra polyfills.
 
-✅ _This rule is part of the [recommended](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config) config._
-
-<!-- /RULE_NOTICE -->
-
-This rules helps to use existing methods instead of using extra polyfills.
-
-## Fail
+## Examples
 
 package.json
 
-```json
+```js
+// package.json
 {
 	"engines": {
 		"node": ">=8"
 	}
 }
-```
 
-```js
+// ❌
 import assign from 'object-assign';
 ```
 
-## Pass
-
-package.json
-
-```json
+```js
+// package.json
 {
 	"engines": {
 		"node": "4"
 	}
 }
-```
 
-```js
+// ✅
 import assign from 'object-assign'; // Passes as Object.assign is not supported
 ```
 

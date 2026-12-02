@@ -6,6 +6,7 @@ import isShorthandExportLocal from '../utils/is-shorthand-export-local.js';
 export default function replaceReferenceIdentifier(
 	identifier,
 	replacement,
+	context,
 	fixer,
 ) {
 	if (
@@ -15,14 +16,14 @@ export default function replaceReferenceIdentifier(
 		return fixer.replaceText(identifier, `${identifier.name}: ${replacement}`);
 	}
 
-	if (isShorthandImportLocal(identifier)) {
+	if (isShorthandImportLocal(identifier, context)) {
 		return fixer.replaceText(
 			identifier,
 			`${identifier.name} as ${replacement}`,
 		);
 	}
 
-	if (isShorthandExportLocal(identifier)) {
+	if (isShorthandExportLocal(identifier, context)) {
 		return fixer.replaceText(
 			identifier,
 			`${replacement} as ${identifier.name}`,
@@ -31,9 +32,12 @@ export default function replaceReferenceIdentifier(
 
 	// `typeAnnotation`
 	if (identifier.typeAnnotation) {
+		const {sourceCode} = context;
 		return fixer.replaceTextRange(
-			// eslint-disable-next-line internal/no-restricted-property-access
-			[identifier.range[0], identifier.typeAnnotation.range[0]],
+			[
+				sourceCode.getRange(identifier)[0],
+				sourceCode.getRange(identifier.typeAnnotation)[0],
+			],
 			`${replacement}${identifier.optional ? '?' : ''}`,
 		);
 	}

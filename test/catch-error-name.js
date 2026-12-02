@@ -73,8 +73,11 @@ test({
 			}
 		`,
 		'obj.catch(error => {})',
+		'obj.catch?.(error => {})',
 		'obj.then(undefined, error => {})',
 		'obj.then(result => {}, error => {})',
+		'obj.then?.(undefined, error => {})',
+		'obj.then?.(result => {}, error => {})',
 		outdent`
 			const handleError = error => {
 				obj.catch(error_ => { });
@@ -322,6 +325,11 @@ test({
 			errors: [generateError('err', 'error')],
 		}),
 		invalidTestCase({
+			code: 'obj?.catch(err => err)',
+			output: 'obj?.catch(error => error)',
+			errors: [generateError('err', 'error')],
+		}),
+		invalidTestCase({
 			code: 'obj.then(undefined, err => err)',
 			output: 'obj.then(undefined, error => error)',
 			errors: [generateError('err', 'error')],
@@ -335,6 +343,12 @@ test({
 		invalidTestCase({
 			code: 'obj.then(undefined, error => error.stack)',
 			output: 'obj.then(undefined, err => err.stack)',
+			name: 'err',
+			errors: [generateError('error', 'err')],
+		}),
+		invalidTestCase({
+			code: 'obj?.then(undefined, error => error.stack)',
+			output: 'obj?.then(undefined, err => err.stack)',
 			name: 'err',
 			errors: [generateError('error', 'err')],
 		}),
@@ -900,21 +914,43 @@ test.typescript({
 	],
 });
 
-test.babel({
+test.typescript({
 	testerOptions: {
 		languageOptions: {
 			parserOptions: {
-				babelOptions: {
-					parserOpts: {
-						plugins: [['decorators', {decoratorsBeforeExport: true}]],
-					},
+				ecmaFeatures: {
+					decorators: true,
 				},
 			},
 		},
 	},
 	valid: [],
 	invalid: [
-		// https://github.com/untitled-labs/metabase-custom/blob/0fbb8b3d6f183bff6ad786d5158ddabf745f1f5c/frontend/src/metabase/containers/dnd/ItemDragSource.jsx#L51
+		{
+			code: outdent`
+				@DragSource({
+					async endDrag(props, monitor, component) {
+						try {
+						} catch (e) {
+							alert("There was a problem moving these items: " + e);
+						}
+					}
+				})
+				export default class A {}
+			`,
+			output: outdent`
+				@DragSource({
+					async endDrag(props, monitor, component) {
+						try {
+						} catch (error) {
+							alert("There was a problem moving these items: " + error);
+						}
+					}
+				})
+				export default class A {}
+			`,
+			errors: 1,
+		},
 		{
 			code: outdent`
 				@DragSource({

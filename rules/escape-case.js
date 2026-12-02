@@ -69,7 +69,8 @@ const create = (context) => {
 			node,
 			original: node.value.raw,
 			lowercase,
-			fix: (fixer, fixed) => replaceTemplateElement(fixer, node, fixed),
+			fix: (fixer, fixed) =>
+				replaceTemplateElement(node, fixed, context, fixer),
 		});
 	});
 };
@@ -77,6 +78,7 @@ const create = (context) => {
 const schema = [
 	{
 		enum: ['uppercase', 'lowercase'],
+		description: 'The case style for escape sequences.',
 	},
 ];
 
@@ -88,7 +90,7 @@ const config = {
 		docs: {
 			description:
 				'Require escape sequences to use uppercase or lowercase values.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		schema,

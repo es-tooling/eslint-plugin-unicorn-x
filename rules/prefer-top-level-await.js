@@ -3,6 +3,7 @@ import {
 	getFunctionHeadLocation,
 } from '@eslint-community/eslint-utils';
 import {isFunction, isMemberExpression, isMethodCall} from './ast/index.js';
+import {isLogicalExpression} from './utils/index.js';
 
 const ERROR_PROMISE = 'promise';
 const ERROR_IIFE = 'iife';
@@ -53,16 +54,38 @@ const isAwaitExpressionArgument = (node) => {
 	);
 };
 
+// Expressions that can wrap an array element without changing which array it belongs to
+const isArrayElementWrapper = (node) =>
+	(node.parent.type === 'ChainExpression' && node.parent.expression === node) ||
+	(node.parent.type === 'ConditionalExpression' &&
+		(node.parent.consequent === node || node.parent.alternate === node)) ||
+	(isLogicalExpression(node.parent) &&
+		(node.parent.right === node ||
+			(node.parent.left === node && node.parent.operator !== '&&')));
+
 // `Promise.{all,allSettled,any,race}([foo()])`
-const isInPromiseMethods = (node) =>
-	node.parent.type === 'ArrayExpression' &&
-	node.parent.elements.includes(node) &&
-	isMethodCall(node.parent.parent, {
-		object: 'Promise',
-		methods: ['all', 'allSettled', 'any', 'race'],
-		argumentsLength: 1,
-	}) &&
-	node.parent.parent.arguments[0] === node.parent;
+const isInPromiseMethods = (node) => {
+	let expression = node;
+	while (isArrayElementWrapper(expression)) {
+		expression = expression.parent;
+	}
+
+	if (
+		expression.parent.type !== 'ArrayExpression' ||
+		!expression.parent.elements.includes(expression)
+	) {
+		return false;
+	}
+
+	const arrayExpression = expression.parent;
+	return (
+		isMethodCall(arrayExpression.parent, {
+			object: 'Promise',
+			methods: ['all', 'allSettled', 'any', 'race'],
+			argumentsLength: 1,
+		}) && arrayExpression.parent.arguments[0] === arrayExpression
+	);
+};
 
 /** @param {import('eslint').Rule.RuleContext} context */
 function create(context) {
@@ -153,7 +176,7 @@ const config = {
 		docs: {
 			description:
 				'Prefer top-level await over top-level promises and async function calls.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		hasSuggestions: true,
 		messages,

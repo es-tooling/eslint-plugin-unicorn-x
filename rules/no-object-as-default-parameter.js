@@ -9,8 +9,8 @@ const messages = {
 };
 
 /** @param {import('eslint').Rule.RuleContext} context */
-const create = () => ({
-	AssignmentPattern(node) {
+const create = (context) => {
+	context.on('AssignmentPattern', (node) => {
 		if (
 			!(
 				node.right.type === 'ObjectExpression' &&
@@ -36,8 +36,8 @@ const create = () => ({
 			node: right,
 			messageId: MESSAGE_ID_NON_IDENTIFIER,
 		};
-	},
-});
+	});
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {
@@ -46,7 +46,7 @@ const config = {
 		type: 'problem',
 		docs: {
 			description: 'Disallow the use of objects as default parameters.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		messages,
 	},

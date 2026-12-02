@@ -1,6 +1,8 @@
-# Enforce the use of Unicode escapes instead of hexadecimal escapes
+# no-hex-escape
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Enforce the use of Unicode escapes instead of hexadecimal escapes.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,16 +11,20 @@
 
 Enforces a convention of using [Unicode escapes](https://mathiasbynens.be/notes/javascript-escapes#unicode) instead of [hexadecimal escapes](https://mathiasbynens.be/notes/javascript-escapes#hexadecimal) for consistency and clarity.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const foo = '\x1B';
-const foo = `\x1B${bar}`;
+
+// ✅
+const foo = '\u001B';
 ```
 
-## Pass
-
 ```js
-const foo = '\u001B';
+// ❌
+const foo = `\x1B${bar}`;
+
+// ✅
 const foo = `\u001B${bar}`;
 ```

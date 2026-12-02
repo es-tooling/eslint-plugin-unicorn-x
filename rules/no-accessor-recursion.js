@@ -121,9 +121,11 @@ const isPropertyWrite = (thisExpression, property) => {
 const create = (context) => {
 	const {sourceCode} = context;
 
-	return {
-		/** @param {import('estree').ThisExpression} thisExpression */
-		ThisExpression(thisExpression) {
+	context.on(
+		'ThisExpression',
+		/** @param {import('estree').ThisExpression} thisExpression */ (
+			thisExpression,
+		) => {
 			const scope = getClosestFunctionScope(sourceCode, thisExpression);
 
 			if (!scope) {
@@ -156,7 +158,7 @@ const create = (context) => {
 				};
 			}
 		},
-	};
+	);
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
@@ -167,7 +169,7 @@ const config = {
 		docs: {
 			description:
 				'Disallow recursive access to `this` within getters and setters.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		defaultOptions: [],
 		messages,

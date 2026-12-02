@@ -1,7 +1,8 @@
-import {isParenthesized, getStaticValue} from '@eslint-community/eslint-utils';
+import {getStaticValue} from '@eslint-community/eslint-utils';
 import {checkVueTemplate} from './utils/rule.js';
 import {isRegexLiteral, isNewExpression, isMethodCall} from './ast/index.js';
 import {
+	isParenthesized,
 	isBooleanNode,
 	shouldAddParenthesesToMemberExpressionObject,
 } from './utils/index.js';
@@ -46,12 +47,13 @@ const cases = [
 			methodNode: node.callee.property,
 			regexpNode: node.arguments[0],
 		}),
-		*fix(fixer, {stringNode, methodNode, regexpNode}, sourceCode) {
+		*fix(fixer, {stringNode, methodNode, regexpNode}, context) {
+			const {sourceCode} = context;
 			yield fixer.replaceText(methodNode, 'test');
 
 			let stringText = sourceCode.getText(stringNode);
 			if (
-				!isParenthesized(regexpNode, sourceCode) &&
+				!isParenthesized(regexpNode, context) &&
 				// Only `SequenceExpression` need add parentheses
 				stringNode.type === 'SequenceExpression'
 			) {
@@ -62,8 +64,8 @@ const cases = [
 
 			let regexpText = sourceCode.getText(regexpNode);
 			if (
-				!isParenthesized(stringNode, sourceCode) &&
-				shouldAddParenthesesToMemberExpressionObject(regexpNode, sourceCode)
+				!isParenthesized(stringNode, context) &&
+				shouldAddParenthesesToMemberExpressionObject(regexpNode, context)
 			) {
 				regexpText = `(${regexpText})`;
 			}
@@ -121,7 +123,7 @@ const create = (context) => ({
 			};
 
 			const {sourceCode} = context;
-			const fixFunction = (fixer) => fix(fixer, nodes, sourceCode);
+			const fixFunction = (fixer) => fix(fixer, nodes, context);
 
 			if (
 				isRegExpNode(regexpNode) ||
@@ -150,7 +152,7 @@ const config = {
 		docs: {
 			description:
 				'Prefer `RegExp#test()` over `String#match()` and `RegExp#exec()`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

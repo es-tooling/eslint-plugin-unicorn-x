@@ -1,6 +1,8 @@
-# Prefer `Array#toReversed()` over `Array#reverse()`
+# no-array-reverse
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Prefer `Array#toReversed()` over `Array#reverse()`.
+
+💼🚫 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config). This rule is _disabled_ in the ☑️ `unopinionated` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
 
 💡 This rule is manually fixable by [editor suggestions](https://eslint.org/docs/latest/use/core-concepts#rule-suggestions).
 
@@ -33,10 +35,9 @@ Default: `true`
 This rule allows `array.reverse()` to be used as an expression statement by default.
 Pass `allowExpressionStatement: false` to forbid `Array#reverse()` even if it's an expression statement.
 
-#### Fail
-
 ```js
-// eslint unicorn/no-array-reverse: ["error", {"allowExpressionStatement": false}]
+/* eslint unicorn/no-array-reverse: ["error", {"allowExpressionStatement": false}] */
+// ❌
 array.reverse();
 ```
 

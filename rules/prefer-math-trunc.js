@@ -57,7 +57,7 @@ const create = (context) => {
 					yield fixer.replaceText(operatorToken, '=');
 					yield fixer.replaceText(right, fixed);
 				} else {
-					yield* fixSpaceAroundKeyword(fixer, node, sourceCode);
+					yield* fixSpaceAroundKeyword(fixer, node, context);
 					yield fixer.replaceText(node, fixed);
 				}
 			};
@@ -92,7 +92,7 @@ const create = (context) => {
 						node,
 						mathTruncFunctionCall(node.argument.argument),
 					);
-					yield* fixSpaceAroundKeyword(fixer, node, sourceCode);
+					yield* fixSpaceAroundKeyword(fixer, node, context);
 				},
 			};
 		}
@@ -107,7 +107,7 @@ const config = {
 		docs: {
 			description:
 				'Enforce the use of `Math.trunc` instead of bitwise operators.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

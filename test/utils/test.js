@@ -45,7 +45,6 @@ function normalizeInvalidTest(test, rule) {
 	return {
 		// Use `null` instead of `code` to get a better message
 		// See https://github.com/eslint/eslint/blob/8a77b661bc921c3408bae01b3aa41579edfc6e58/lib/rule-tester/rule-tester.js#L847-L853
-		// eslint-disable-next-line unicorn-x/no-null
 		output: null,
 		...test,
 	};
@@ -188,5 +187,5 @@ const avoidTestTitleConflict = (tests, comment) => {
 	};
 };
 
-export {getTester, avoidTestTitleConflict};
+export {normalizeTestCase, getTester, avoidTestTitleConflict};
 export {default as parsers} from './parsers.js';

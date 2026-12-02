@@ -36,13 +36,13 @@ const checkParseStringifyCall = (node, context) => {
 					yield fixer.replaceText(node.callee, 'structuredClone');
 
 					yield fixer.remove(jsonStringify.callee);
-					yield* removeParentheses(jsonStringify.callee, fixer, sourceCode);
+					yield* removeParentheses(jsonStringify.callee, fixer, context);
 
 					const {
 						openingParenthesisToken,
 						closingParenthesisToken,
 						trailingCommaToken,
-					} = getCallExpressionTokens(sourceCode, jsonStringify);
+					} = getCallExpressionTokens(jsonStringify, context);
 
 					yield fixer.remove(openingParenthesisToken);
 					yield fixer.remove(closingParenthesisToken);
@@ -83,10 +83,7 @@ const checkFunctionCall = (node, functions, context) => {
 
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
-	const {functions: configFunctions} = {
-		functions: [],
-		...context.options[0],
-	};
+	const {functions: configFunctions} = context.options[0];
 	const functions = [...configFunctions, ...lodashCloneDeepFunctions];
 
 	return {
@@ -132,6 +129,7 @@ const schema = [
 			functions: {
 				type: 'array',
 				uniqueItems: true,
+				description: 'Additional functions to check.',
 			},
 		},
 	},
@@ -148,7 +146,7 @@ const config = {
 		},
 		hasSuggestions: true,
 		schema,
-		defaultOptions: [{}],
+		defaultOptions: [{functions: []}],
 		messages,
 	},
 };

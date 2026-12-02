@@ -1829,3 +1829,71 @@ exports[`invalid(22): 'function unicorn() {\\n\\tif (foo === 1…' > Output 1`] 
   100 | }
 "
 `;
+
+exports[`invalid(23): 'if ((foo as number) === 1) {}\\nelse i…' > Code 1`] = `
+"
+  1 | if ((foo as number) === 1) {}
+  2 | else if ((foo as number) === 2) {}
+  3 | else if ((foo as number) === 3) {}
+"
+`;
+
+exports[`invalid(23): 'if ((foo as number) === 1) {}\\nelse i…' > Error 1/1 1`] = `
+"
+> 1 | if ((foo as number) === 1) {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Use \`switch\` instead of multiple \`else-if\`.
+  2 | else if ((foo as number) === 2) {}
+  3 | else if ((foo as number) === 3) {}
+"
+`;
+
+exports[`invalid(23): 'if ((foo as number) === 1) {}\\nelse i…' > Output 1`] = `
+"
+   1 | switch (foo as number) {
+   2 | case 1: {
+   3 | break;
+   4 | }
+   5 | case 2: {
+   6 | break;
+   7 | }
+   8 | case 3: {
+   9 | break;
+  10 | }
+  11 | // No default
+  12 | }
+"
+`;
+
+exports[`invalid(24): 'if (foo! === 1) {}\\nelse if (foo! ===…' > Code 1`] = `
+"
+  1 | if (foo! === 1) {}
+  2 | else if (foo! === 2) {}
+  3 | else if (foo! === 3) {}
+"
+`;
+
+exports[`invalid(24): 'if (foo! === 1) {}\\nelse if (foo! ===…' > Error 1/1 1`] = `
+"
+> 1 | if (foo! === 1) {}
+    | ^^^^^^^^^^^^^^^^ Use \`switch\` instead of multiple \`else-if\`.
+  2 | else if (foo! === 2) {}
+  3 | else if (foo! === 3) {}
+"
+`;
+
+exports[`invalid(24): 'if (foo! === 1) {}\\nelse if (foo! ===…' > Output 1`] = `
+"
+   1 | switch (foo!) {
+   2 | case 1: {
+   3 | break;
+   4 | }
+   5 | case 2: {
+   6 | break;
+   7 | }
+   8 | case 3: {
+   9 | break;
+  10 | }
+  11 | // No default
+  12 | }
+"
+`;

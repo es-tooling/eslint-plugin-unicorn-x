@@ -1,5 +1,4 @@
 import {
-	isParenthesized,
 	isCommaToken,
 	isSemicolonToken,
 	isClosingParenToken,
@@ -11,19 +10,23 @@ import {
 	fixSpaceAroundKeyword,
 	removeParentheses,
 } from './fix/index.js';
-import needsSemicolon from './utils/needs-semicolon.js';
-import shouldAddParenthesesToExpressionStatementExpression from './utils/should-add-parentheses-to-expression-statement-expression.js';
-import shouldAddParenthesesToMemberExpressionObject from './utils/should-add-parentheses-to-member-expression-object.js';
-import {getParentheses, getParenthesizedRange} from './utils/parentheses.js';
-import isFunctionSelfUsedInside from './utils/is-function-self-used-inside.js';
-import {isNodeMatches} from './utils/is-node-matches.js';
-import assertToken from './utils/assert-token.js';
 import {
 	isArrowFunctionBody,
 	isMethodCall,
 	isReferenceIdentifier,
 	functionTypes,
 } from './ast/index.js';
+import {
+	needsSemicolon,
+	shouldAddParenthesesToExpressionStatementExpression,
+	shouldAddParenthesesToMemberExpressionObject,
+	isParenthesized,
+	getParentheses,
+	getParenthesizedRange,
+	isFunctionSelfUsedInside,
+	isNodeMatches,
+	assertToken,
+} from './utils/index.js';
 
 const MESSAGE_ID_ERROR = 'no-array-for-each/error';
 const MESSAGE_ID_SUGGESTION = 'no-array-for-each/suggestion';
@@ -114,14 +117,11 @@ function getFixFunction(callExpression, functionInfo, context) {
 		text += ' of ';
 
 		const shouldAddParenthesesToObject =
-			isParenthesized(iterableObject, sourceCode) ||
+			isParenthesized(iterableObject, context) ||
 			// `1?.forEach()` -> `(1).entries()`
 			(isOptionalObject &&
 				shouldUseEntries &&
-				shouldAddParenthesesToMemberExpressionObject(
-					iterableObject,
-					sourceCode,
-				));
+				shouldAddParenthesesToMemberExpressionObject(iterableObject, context));
 
 		text += shouldAddParenthesesToObject ? `(${objectText})` : objectText;
 
@@ -136,7 +136,7 @@ function getFixFunction(callExpression, functionInfo, context) {
 
 	const getForOfLoopHeadRange = () => {
 		const [start] = sourceCode.getRange(callExpression);
-		const [end] = getParenthesizedRange(callback.body, sourceCode);
+		const [end] = getParenthesizedRange(callback.body, context);
 		return [start, end];
 	};
 
@@ -160,7 +160,7 @@ function getFixFunction(callExpression, functionInfo, context) {
 		let textBefore = '';
 		let textAfter = '';
 		const shouldAddParentheses =
-			!isParenthesized(returnStatement.argument, sourceCode) &&
+			!isParenthesized(returnStatement.argument, context) &&
 			shouldAddParenthesesToExpressionStatementExpression(
 				returnStatement.argument,
 			);
@@ -176,7 +176,7 @@ function getFixFunction(callExpression, functionInfo, context) {
 		} else if (
 			needsSemicolon(
 				previousToken,
-				sourceCode,
+				context,
 				shouldAddParentheses ? '(' : nextToken.value,
 			)
 		) {
@@ -219,10 +219,9 @@ function getFixFunction(callExpression, functionInfo, context) {
 
 	function* removeCallbackParentheses(fixer) {
 		// Opening parenthesis tokens already included in `getForOfLoopHeadRange`
-		const closingParenthesisTokens = getParentheses(
-			callback,
-			sourceCode,
-		).filter((token) => isClosingParenToken(token));
+		const closingParenthesisTokens = getParentheses(callback, context).filter(
+			(token) => isClosingParenToken(token),
+		);
 
 		for (const closingParenthesisToken of closingParenthesisTokens) {
 			yield fixer.remove(closingParenthesisToken);
@@ -231,7 +230,7 @@ function getFixFunction(callExpression, functionInfo, context) {
 
 	return function* (fixer) {
 		// `(( foo.forEach(bar => bar) ))`
-		yield* removeParentheses(callExpression, fixer, sourceCode);
+		yield* removeParentheses(callExpression, fixer, context);
 
 		// Replace these with `for (const … of …) `
 		// foo.forEach(bar =>    bar)
@@ -288,7 +287,7 @@ function getFixFunction(callExpression, functionInfo, context) {
 			yield fixer.insertTextAfter(callExpression, ' }');
 		}
 
-		yield* fixSpaceAroundKeyword(fixer, callExpression.parent, sourceCode);
+		yield* fixSpaceAroundKeyword(fixer, callExpression.parent, context);
 
 		if (isOptionalObject) {
 			yield fixer.insertTextBefore(callExpression, `if (${objectText}) `);
@@ -438,6 +437,8 @@ const ignoredObjects = [
 	'R',
 	// https://www.npmjs.com/package/p-iteration
 	'pIteration',
+	// https://www.npmjs.com/package/effect
+	'Effect',
 ];
 
 /** @param {import('eslint').Rule.RuleContext} context */
@@ -540,7 +541,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Prefer `for…of` over the `forEach` method.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

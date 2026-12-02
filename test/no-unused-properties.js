@@ -402,10 +402,37 @@ test({
 			`,
 			errors: [error],
 		},
+		/*
+		JSX member access requires scope analysis to treat `JSXIdentifier` as a
+		reference. `eslint-scope` supports this, but ESLint 9 does not pass
+		`jsx: true` to `eslint-scope.analyze()`, so `styles` has no references and
+		the rule skips it. Re-enable when this plugin moves to ESLint 10.
+
+		{
+			code: outdent`
+				const styles = {
+					wrapper: styled('div', {}),
+					unused: styled('div', {}),
+				};
+
+				function Component() {
+					return <styles.wrapper />;
+				}
+			`,
+			languageOptions: {
+				parserOptions: {
+					ecmaFeatures: {
+						jsx: true,
+					},
+				},
+			},
+			errors: [error],
+		},
+		*/
 	],
 });
 
-test.babel({
+test({
 	valid: [
 		outdent`
 			const foo1 = {a: 1, b: 2};
@@ -417,6 +444,32 @@ test.babel({
 				...bar,
 			};
 			console.log(foo.a);
+		`,
+	],
+	invalid: [],
+});
+
+test.typescript({
+	valid: [
+		outdent`
+			type Configuration = {
+				debounce: {
+					wait: number;
+				};
+			};
+
+			const configurationInput = {};
+
+			const {
+				debounce: userDebounce,
+			}: Configuration = {
+				debounce: {
+					wait: 1000,
+				},
+				...configurationInput,
+			};
+
+			console.log(userDebounce);
 		`,
 	],
 	invalid: [],

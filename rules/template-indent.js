@@ -41,13 +41,7 @@ const parseEsquerySelector = (selector) => {
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
 	const {sourceCode} = context;
-	const options = {
-		tags: ['outdent', 'dedent', 'gql', 'sql', 'html', 'styled'],
-		functions: ['dedent', 'stripIndent'],
-		selectors: [],
-		comments: ['HTML', 'indent'],
-		...context.options[0],
-	};
+	const options = {...context.options[0]};
 
 	options.comments = options.comments.map((comment) => comment.toLowerCase());
 
@@ -111,7 +105,12 @@ const create = (context) => {
 				fixed
 					.split(delimiter)
 					.map((replacement, index) =>
-						replaceTemplateElement(fixer, node.quasis[index], replacement),
+						replaceTemplateElement(
+							node.quasis[index],
+							replacement,
+							context,
+							fixer,
+						),
 					),
 		};
 	};
@@ -186,12 +185,15 @@ const schema = [
 					{
 						type: 'string',
 						pattern: /^\s+$/.source,
+						description: 'Whitespace string to use as indentation.',
 					},
 					{
 						type: 'integer',
 						minimum: 1,
+						description: 'Number of spaces to use as indentation.',
 					},
 				],
+				description: 'The indentation to use inside the template literal.',
 			},
 			tags: {
 				type: 'array',
@@ -199,6 +201,7 @@ const schema = [
 				items: {
 					type: 'string',
 				},
+				description: 'Tagged template names to check.',
 			},
 			functions: {
 				type: 'array',
@@ -206,6 +209,8 @@ const schema = [
 				items: {
 					type: 'string',
 				},
+				description:
+					'Function names whose template literal arguments to check.',
 			},
 			selectors: {
 				type: 'array',
@@ -213,6 +218,7 @@ const schema = [
 				items: {
 					type: 'string',
 				},
+				description: 'AST selectors for template literals to check.',
 			},
 			comments: {
 				type: 'array',
@@ -220,6 +226,7 @@ const schema = [
 				items: {
 					type: 'string',
 				},
+				description: 'Comment patterns to mark template literals for checking.',
 			},
 		},
 	},
@@ -236,7 +243,14 @@ const config = {
 		},
 		fixable: 'code',
 		schema,
-		defaultOptions: [{}],
+		defaultOptions: [
+			{
+				tags: ['outdent', 'dedent', 'gql', 'sql', 'html', 'styled'],
+				functions: ['dedent', 'stripIndent'],
+				selectors: [],
+				comments: ['HTML', 'indent'],
+			},
+		],
 		messages,
 	},
 };

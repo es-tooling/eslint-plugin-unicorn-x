@@ -1,6 +1,8 @@
-# Require `new` when creating an error
+# throw-new-error
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Require `new` when creating an error.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,30 +11,28 @@
 
 While it's possible to create a new error without using the `new` keyword, it's better to be explicit.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const error = Error('unicorn');
-```
 
-```js
-throw TypeError('unicorn');
-```
-
-```js
-throw lib.TypeError('unicorn');
-```
-
-## Pass
-
-```js
+// ✅
 const error = new Error('unicorn');
 ```
 
 ```js
+// ❌
+throw TypeError('unicorn');
+
+// ✅
 throw new TypeError('unicorn');
 ```
 
 ```js
+// ❌
+throw lib.TypeError('unicorn');
+
+// ✅
 throw new lib.TypeError('unicorn');
 ```

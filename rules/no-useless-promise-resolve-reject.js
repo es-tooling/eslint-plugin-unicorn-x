@@ -78,7 +78,8 @@ function createProblem(callExpression, fix) {
 	};
 }
 
-function fix(callExpression, isInTryStatement, sourceCode) {
+function fix(callExpression, isInTryStatement, context) {
+	const {sourceCode} = context;
 	if (callExpression.arguments.length > 1) {
 		return;
 	}
@@ -118,7 +119,7 @@ function fix(callExpression, isInTryStatement, sourceCode) {
 
 			if (isYieldExpression) {
 				return fixer.replaceTextRange(
-					getParenthesizedRange(parent, sourceCode),
+					getParenthesizedRange(parent, context),
 					text,
 				);
 			}
@@ -129,7 +130,7 @@ function fix(callExpression, isInTryStatement, sourceCode) {
 			if (isArrowFunctionBody) {
 				text = `{ ${text} }`;
 				return fixer.replaceTextRange(
-					getParenthesizedRange(callExpression, sourceCode),
+					getParenthesizedRange(callExpression, context),
 					text,
 				);
 			}
@@ -191,7 +192,7 @@ const create = (context) => {
 
 			return createProblem(
 				callExpression,
-				fix(callExpression, isInTryStatement, sourceCode),
+				fix(callExpression, isInTryStatement, context),
 			);
 		},
 	};
@@ -205,7 +206,7 @@ const config = {
 		docs: {
 			description:
 				'Disallow returning/yielding `Promise.resolve/reject()` in async functions or promise callbacks',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		messages,

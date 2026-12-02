@@ -37,11 +37,10 @@ const config = {
 						replacementFunction,
 					},
 					*fix(fixer) {
-						const {sourceCode} = context;
 						yield removeMemberExpressionProperty(
 							fixer,
 							memberExpression,
-							sourceCode,
+							context,
 						);
 						yield fixer.insertTextBefore(
 							memberExpression,

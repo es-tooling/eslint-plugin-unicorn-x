@@ -23,23 +23,19 @@ const isPromiseCatchParameter = (node) =>
 		method: 'then',
 		argumentsLength: 2,
 		optionalCall: false,
-		optionalMember: false,
+		optionalMember: undefined,
 	}) ||
 		isMethodCall(node.parent.parent, {
 			method: 'catch',
 			argumentsLength: 1,
 			optionalCall: false,
-			optionalMember: false,
+			optionalMember: undefined,
 		})) &&
 	node.parent.parent.arguments.at(-1) === node.parent;
 
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
-	const options = {
-		name: 'error',
-		ignore: [],
-		...context.options[0],
-	};
+	const options = context.options[0];
 	const {name: expectedName} = options;
 	const ignore = options.ignore.map((pattern) =>
 		isRegExp(pattern) ? pattern : new RegExp(pattern, 'u'),
@@ -98,7 +94,8 @@ const create = (context) => {
 			};
 
 			if (fixedName) {
-				problem.fix = (fixer) => renameVariable(variable, fixedName, fixer);
+				problem.fix = (fixer) =>
+					renameVariable(variable, fixedName, context, fixer);
 			}
 
 			context.report(problem);
@@ -113,10 +110,12 @@ const schema = [
 		properties: {
 			name: {
 				type: 'string',
+				description: 'The expected name for the error variable.',
 			},
 			ignore: {
 				type: 'array',
 				uniqueItems: true,
+				description: 'Patterns to ignore.',
 			},
 		},
 	},
@@ -133,7 +132,7 @@ const config = {
 		},
 		fixable: 'code',
 		schema,
-		defaultOptions: [{}],
+		defaultOptions: [{name: 'error', ignore: []}],
 		messages,
 	},
 };

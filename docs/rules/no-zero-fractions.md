@@ -1,6 +1,8 @@
-# Disallow number literals with zero fractions or dangling dots
+# no-zero-fractions
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow number literals with zero fractions or dangling dots.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,58 +11,67 @@
 
 There is no difference in JavaScript between, for example, `1`, `1.0` and `1.`, so prefer the former for consistency and brevity.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 const foo = 1.0;
-```
 
-```js
-const foo = -1.0;
-```
-
-```js
-const foo = 123_456.000_000;
-```
-
-```js
+// ❌
 const foo = 1.;
-```
 
-```js
-const foo = 123.111000000;
-```
-
-```js
-const foo = 123.00e20;
-```
-
-## Pass
-
-```js
+// ✅
 const foo = 1;
 ```
 
 ```js
+// ❌
+const foo = -1.0;
+
+// ✅
 const foo = -1;
 ```
 
 ```js
-const foo = 123456;
+// ❌
+const foo = 123_456.000_000;
+
+// ✅
+const foo = 123_456;
 ```
 
 ```js
+// ❌
+const foo = 123.111000000;
+
+// ✅
+const foo = 123.111;
+```
+
+```js
+// ❌
+const foo = 123.00e20;
+
+// ✅
+const foo = 123e20;
+```
+
+```js
+// ✅
 const foo = 1.1;
 ```
 
 ```js
+// ✅
 const foo = -1.1;
 ```
 
 ```js
+// ✅
 const foo = 123.456;
 ```
 
 ```js
+// ✅
 const foo = 1e3;
 ```

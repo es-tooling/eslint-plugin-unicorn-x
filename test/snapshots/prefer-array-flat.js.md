@@ -340,6 +340,44 @@ exports[`invalid(1): 'array.reduce((a, b) => [...a, ...b,],…' > Output 1`] = `
 "
 `;
 
+exports[`invalid(1): 'array?.flatMap(x => x)' > Code 1`] = `
+"
+  1 | array?.flatMap(x => x)
+"
+`;
+
+exports[`invalid(1): 'array?.flatMap(x => x)' > Error 1/1 1`] = `
+"
+> 1 | array?.flatMap(x => x)
+    | ^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#flatMap()\` to flatten an array.
+"
+`;
+
+exports[`invalid(1): 'array?.flatMap(x => x)' > Output 1`] = `
+"
+  1 | array.flat()
+"
+`;
+
+exports[`invalid(1): 'array?.reduce((a, b) => a.concat(b), …' > Code 1`] = `
+"
+  1 | array?.reduce((a, b) => a.concat(b), [])
+"
+`;
+
+exports[`invalid(1): 'array?.reduce((a, b) => a.concat(b), …' > Error 1/1 1`] = `
+"
+> 1 | array?.reduce((a, b) => a.concat(b), [])
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#reduce()\` to flatten an array.
+"
+`;
+
+exports[`invalid(1): 'array?.reduce((a, b) => a.concat(b), …' > Output 1`] = `
+"
+  1 | array.flat()
+"
+`;
+
 exports[`invalid(1): 'before()\\nArray.prototype.concat.appl…' > Code 1`] = `
 "
   1 | before()
@@ -392,44 +430,6 @@ exports[`invalid(1): 'flat(array,)' > Options 1`] = `
 exports[`invalid(1): 'flat(array,)' > Output 1`] = `
 "
   1 | array.flat()
-"
-`;
-
-exports[`invalid(1): 'function foo(){return[].flatMap(x => …' > Code 1`] = `
-"
-  1 | function foo(){return[].flatMap(x => x)}
-"
-`;
-
-exports[`invalid(1): 'function foo(){return[].flatMap(x => …' > Error 1/1 1`] = `
-"
-> 1 | function foo(){return[].flatMap(x => x)}
-    |                      ^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#flatMap()\` to flatten an array.
-"
-`;
-
-exports[`invalid(1): 'function foo(){return[].flatMap(x => …' > Output 1`] = `
-"
-  1 | function foo(){return [].flat()}
-"
-`;
-
-exports[`invalid(1): 'function foo(){return[].reduce((a, b)…' > Code 1`] = `
-"
-  1 | function foo(){return[].reduce((a, b) => a.concat(b), [])}
-"
-`;
-
-exports[`invalid(1): 'function foo(){return[].reduce((a, b)…' > Error 1/1 1`] = `
-"
-> 1 | function foo(){return[].reduce((a, b) => a.concat(b), [])}
-    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#reduce()\` to flatten an array.
-"
-`;
-
-exports[`invalid(1): 'function foo(){return[].reduce((a, b)…' > Output 1`] = `
-"
-  1 | function foo(){return [].flat()}
 "
 `;
 
@@ -588,26 +588,32 @@ exports[`invalid(2): 'before()\\nArray.prototype.concat.call…' > Output 1`] = 
 "
 `;
 
-exports[`invalid(2): 'foo.flatMap(x => x)instanceof Array' > Code 1`] = `
+exports[`invalid(2): 'function foo(){return[].flatMap(x => …' > Code 1`] = `
 "
-  1 | foo.flatMap(x => x)instanceof Array
-"
-`;
-
-exports[`invalid(2): 'foo.flatMap(x => x)instanceof Array' > Error 1/1 1`] = `
-"
-> 1 | foo.flatMap(x => x)instanceof Array
-    | ^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#flatMap()\` to flatten an array.
+  1 | function foo(){return[].flatMap(x => x)}
 "
 `;
 
-exports[`invalid(2): 'foo.flatMap(x => x)instanceof Array' > Output 1`] = `
+exports[`invalid(2): 'function foo(){return[].flatMap(x => …' > Error 1/1 1`] = `
 "
-  1 | foo.flat() instanceof Array
+> 1 | function foo(){return[].flatMap(x => x)}
+    |                      ^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#flatMap()\` to flatten an array.
+"
+`;
+
+exports[`invalid(2): 'function foo(){return[].flatMap(x => …' > Output 1`] = `
+"
+  1 | function foo(){return [].flat()}
 "
 `;
 
 exports[`invalid(2): 'function foo(){return[].reduce((a, b)…' > Code 1`] = `
+"
+  1 | function foo(){return[].reduce((a, b) => a.concat(b), [])}
+"
+`;
+
+exports[`invalid(2): 'function foo(){return[].reduce((a, b)…' > Code 2`] = `
 "
   1 | function foo(){return[].reduce((a, b) => [...a, ...b,], [])}
 "
@@ -615,12 +621,25 @@ exports[`invalid(2): 'function foo(){return[].reduce((a, b)…' > Code 1`] = `
 
 exports[`invalid(2): 'function foo(){return[].reduce((a, b)…' > Error 1/1 1`] = `
 "
+> 1 | function foo(){return[].reduce((a, b) => a.concat(b), [])}
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#reduce()\` to flatten an array.
+"
+`;
+
+exports[`invalid(2): 'function foo(){return[].reduce((a, b)…' > Error 1/1 2`] = `
+"
 > 1 | function foo(){return[].reduce((a, b) => [...a, ...b,], [])}
     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#reduce()\` to flatten an array.
 "
 `;
 
 exports[`invalid(2): 'function foo(){return[].reduce((a, b)…' > Output 1`] = `
+"
+  1 | function foo(){return [].flat()}
+"
+`;
+
+exports[`invalid(2): 'function foo(){return[].reduce((a, b)…' > Output 2`] = `
 "
   1 | function foo(){return [].flat()}
 "
@@ -808,6 +827,44 @@ exports[`invalid(3): 'Array.prototype.concat.apply([], [foo…' > Error 1/1 1`] 
 exports[`invalid(3): 'Array.prototype.concat.apply([], [foo…' > Output 1`] = `
 "
   1 | [foo].flat()
+"
+`;
+
+exports[`invalid(3): 'foo.flatMap(x => x)instanceof Array' > Code 1`] = `
+"
+  1 | foo.flatMap(x => x)instanceof Array
+"
+`;
+
+exports[`invalid(3): 'foo.flatMap(x => x)instanceof Array' > Error 1/1 1`] = `
+"
+> 1 | foo.flatMap(x => x)instanceof Array
+    | ^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#flatMap()\` to flatten an array.
+"
+`;
+
+exports[`invalid(3): 'foo.flatMap(x => x)instanceof Array' > Output 1`] = `
+"
+  1 | foo.flat() instanceof Array
+"
+`;
+
+exports[`invalid(3): 'function foo(){return[]?.reduce((a, b…' > Code 1`] = `
+"
+  1 | function foo(){return[]?.reduce((a, b) => a.concat(b), [])}
+"
+`;
+
+exports[`invalid(3): 'function foo(){return[]?.reduce((a, b…' > Error 1/1 1`] = `
+"
+> 1 | function foo(){return[]?.reduce((a, b) => a.concat(b), [])}
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`Array#flat()\` over \`Array#reduce()\` to flatten an array.
+"
+`;
+
+exports[`invalid(3): 'function foo(){return[]?.reduce((a, b…' > Output 1`] = `
+"
+  1 | function foo(){return [].flat()}
 "
 `;
 

@@ -1,6 +1,8 @@
-# Do not use leading/trailing space between `console.log` parameters
+# no-console-spaces
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Do not use leading/trailing space between `console.log` parameters.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,35 +11,72 @@
 
 The [`console.log()` method](https://developer.mozilla.org/en-US/docs/Web/API/Console/log) and similar methods joins the parameters with a space, so adding a leading/trailing space to a parameter, results in two spaces being added.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 console.log('abc ', 'def');
+
+// ❌
 console.log('abc', ' def');
 
+// ❌
 console.log("abc ", " def");
+
+// ❌
 console.log(`abc `, ` def`);
 
-console.debug('abc ', 'def');
-console.info('abc ', 'def');
-console.warn('abc ', 'def');
-console.error('abc ', 'def');
+// ✅
+console.log('abc', 'def');
 ```
 
-## Pass
+```js
+// ❌
+console.debug('abc ', 'def');
+
+// ✅
+console.debug('abc', 'def');
+```
 
 ```js
-console.log('abc');
-console.log('abc', 'def');
+// ❌
+console.info('abc ', 'def');
 
+// ✅
+console.info('abc', 'def');
+```
+
+```js
+// ❌
+console.warn('abc ', 'def');
+
+// ✅
+console.warn('abc', 'def');
+```
+
+```js
+// ❌
+console.error('abc ', 'def');
+
+// ✅
+console.error('abc', 'def');
+```
+
+```js
+// ✅
 console.log('abc ');
+
+// ✅
 console.log(' abc');
+```
 
+```js
+// ✅
 console.log('abc  ', 'def');
-console.log('abc\t', 'def');
-console.log('abc\n', 'def');
 
-console.log(`
-	abc
-`);
+// ✅
+console.log('abc\t', 'def');
+
+// ✅
+console.log('abc\n', 'def');
 ```

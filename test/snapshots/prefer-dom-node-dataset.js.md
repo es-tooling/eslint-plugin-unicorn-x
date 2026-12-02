@@ -255,25 +255,6 @@ exports[`invalid(2): 'element.setAttribute(\\'data-🦄\\', \\'…' > Output 1`]
 "
 `;
 
-exports[`invalid(3): 'element.getAttribute("data-unicorn",);' > Code 1`] = `
-"
-  1 | element.getAttribute("data-unicorn",);
-"
-`;
-
-exports[`invalid(3): 'element.getAttribute("data-unicorn",);' > Error 1/1 1`] = `
-"
-> 1 | element.getAttribute("data-unicorn",);
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
-"
-`;
-
-exports[`invalid(3): 'element.getAttribute("data-unicorn",);' > Output 1`] = `
-"
-  1 | element.dataset.unicorn;
-"
-`;
-
 exports[`invalid(3): 'element.hasAttribute("data-unicorn",);' > Code 1`] = `
 "
   1 | element.hasAttribute("data-unicorn",);
@@ -331,22 +312,41 @@ exports[`invalid(3): 'element.setAttribute(\\'data-ゆ\\', \\'ゆ\\…' > Output
 "
 `;
 
-exports[`invalid(4): 'element.getAttribute("data-🦄");' > Code 1`] = `
+exports[`invalid(3): 'element?.getAttribute("data-unicorn");' > Code 1`] = `
 "
-  1 | element.getAttribute("data-🦄");
-"
-`;
-
-exports[`invalid(4): 'element.getAttribute("data-🦄");' > Error 1/1 1`] = `
-"
-> 1 | element.getAttribute("data-🦄");
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+  1 | element?.getAttribute("data-unicorn");
 "
 `;
 
-exports[`invalid(4): 'element.getAttribute("data-🦄");' > Output 1`] = `
+exports[`invalid(3): 'element?.getAttribute("data-unicorn");' > Error 1/1 1`] = `
 "
-  1 | element.dataset["🦄"];
+> 1 | element?.getAttribute("data-unicorn");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(3): 'element?.getAttribute("data-unicorn");' > Output 1`] = `
+"
+  1 | element?.dataset.unicorn;
+"
+`;
+
+exports[`invalid(4): 'element.getAttribute("data-unicorn",);' > Code 1`] = `
+"
+  1 | element.getAttribute("data-unicorn",);
+"
+`;
+
+exports[`invalid(4): 'element.getAttribute("data-unicorn",);' > Error 1/1 1`] = `
+"
+> 1 | element.getAttribute("data-unicorn",);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(4): 'element.getAttribute("data-unicorn",);' > Output 1`] = `
+"
+  1 | element.dataset.unicorn;
 "
 `;
 
@@ -407,22 +407,22 @@ exports[`invalid(4): 'element.setAttribute(\\'data-foo2\\', \\…' > Output 1`] 
 "
 `;
 
-exports[`invalid(5): 'element.getAttribute("data-ゆ");' > Code 1`] = `
+exports[`invalid(5): 'element.getAttribute("data-🦄");' > Code 1`] = `
 "
-  1 | element.getAttribute("data-ゆ");
-"
-`;
-
-exports[`invalid(5): 'element.getAttribute("data-ゆ");' > Error 1/1 1`] = `
-"
-> 1 | element.getAttribute("data-ゆ");
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+  1 | element.getAttribute("data-🦄");
 "
 `;
 
-exports[`invalid(5): 'element.getAttribute("data-ゆ");' > Output 1`] = `
+exports[`invalid(5): 'element.getAttribute("data-🦄");' > Error 1/1 1`] = `
 "
-  1 | element.dataset.ゆ;
+> 1 | element.getAttribute("data-🦄");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(5): 'element.getAttribute("data-🦄");' > Output 1`] = `
+"
+  1 | element.dataset["🦄"];
 "
 `;
 
@@ -483,22 +483,22 @@ exports[`invalid(5): 'element.setAttribute(\\'data-foo:bar\\'…' > Output 1`] =
 "
 `;
 
-exports[`invalid(6): 'element.getAttribute("data-foo2");' > Code 1`] = `
+exports[`invalid(6): 'element.getAttribute("data-ゆ");' > Code 1`] = `
 "
-  1 | element.getAttribute("data-foo2");
-"
-`;
-
-exports[`invalid(6): 'element.getAttribute("data-foo2");' > Error 1/1 1`] = `
-"
-> 1 | element.getAttribute("data-foo2");
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+  1 | element.getAttribute("data-ゆ");
 "
 `;
 
-exports[`invalid(6): 'element.getAttribute("data-foo2");' > Output 1`] = `
+exports[`invalid(6): 'element.getAttribute("data-ゆ");' > Error 1/1 1`] = `
 "
-  1 | element.dataset.foo2;
+> 1 | element.getAttribute("data-ゆ");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(6): 'element.getAttribute("data-ゆ");' > Output 1`] = `
+"
+  1 | element.dataset.ゆ;
 "
 `;
 
@@ -559,22 +559,22 @@ exports[`invalid(6): 'element.setAttribute("data-foo:bar", …' > Output 1`] = `
 "
 `;
 
-exports[`invalid(7): 'element.getAttribute("data-foo:bar");' > Code 1`] = `
+exports[`invalid(7): 'element.getAttribute("data-foo2");' > Code 1`] = `
 "
-  1 | element.getAttribute("data-foo:bar");
-"
-`;
-
-exports[`invalid(7): 'element.getAttribute("data-foo:bar");' > Error 1/1 1`] = `
-"
-> 1 | element.getAttribute("data-foo:bar");
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+  1 | element.getAttribute("data-foo2");
 "
 `;
 
-exports[`invalid(7): 'element.getAttribute("data-foo:bar");' > Output 1`] = `
+exports[`invalid(7): 'element.getAttribute("data-foo2");' > Error 1/1 1`] = `
 "
-  1 | element.dataset["foo:bar"];
+> 1 | element.getAttribute("data-foo2");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(7): 'element.getAttribute("data-foo2");' > Output 1`] = `
+"
+  1 | element.dataset.foo2;
 "
 `;
 
@@ -711,22 +711,22 @@ exports[`invalid(8): 'element.setAttribute(\\'data-foo-bar\\'…' > Output 1`] =
 "
 `;
 
-exports[`invalid(9): 'element.getAttribute("data-foo.bar");' > Code 1`] = `
+exports[`invalid(9): 'element.getAttribute("data-foo:bar");' > Code 1`] = `
 "
-  1 | element.getAttribute("data-foo.bar");
+  1 | element.getAttribute("data-foo:bar");
 "
 `;
 
-exports[`invalid(9): 'element.getAttribute("data-foo.bar");' > Error 1/1 1`] = `
+exports[`invalid(9): 'element.getAttribute("data-foo:bar");' > Error 1/1 1`] = `
 "
-> 1 | element.getAttribute("data-foo.bar");
+> 1 | element.getAttribute("data-foo:bar");
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
 "
 `;
 
-exports[`invalid(9): 'element.getAttribute("data-foo.bar");' > Output 1`] = `
+exports[`invalid(9): 'element.getAttribute("data-foo:bar");' > Output 1`] = `
 "
-  1 | element.dataset["foo.bar"];
+  1 | element.dataset["foo:bar"];
 "
 `;
 
@@ -787,22 +787,22 @@ exports[`invalid(9): 'element.setAttribute(\\'data-foo\\', /*…' > Output 1`] =
 "
 `;
 
-exports[`invalid(10): 'element.getAttribute("data-foo-bar");' > Code 1`] = `
+exports[`invalid(10): 'element.getAttribute("data-foo.bar");' > Code 1`] = `
 "
-  1 | element.getAttribute("data-foo-bar");
+  1 | element.getAttribute("data-foo.bar");
 "
 `;
 
-exports[`invalid(10): 'element.getAttribute("data-foo-bar");' > Error 1/1 1`] = `
+exports[`invalid(10): 'element.getAttribute("data-foo.bar");' > Error 1/1 1`] = `
 "
-> 1 | element.getAttribute("data-foo-bar");
+> 1 | element.getAttribute("data-foo.bar");
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
 "
 `;
 
-exports[`invalid(10): 'element.getAttribute("data-foo-bar");' > Output 1`] = `
+exports[`invalid(10): 'element.getAttribute("data-foo.bar");' > Output 1`] = `
 "
-  1 | element.dataset.fooBar;
+  1 | element.dataset["foo.bar"];
 "
 `;
 
@@ -863,22 +863,22 @@ exports[`invalid(10): 'element.removeAttribute("data-foo-bar…' > Output 1`] = 
 "
 `;
 
-exports[`invalid(11): 'element.getAttribute("data-foo");' > Code 1`] = `
+exports[`invalid(11): 'element.getAttribute("data-foo-bar");' > Code 1`] = `
 "
-  1 | element.getAttribute("data-foo");
-"
-`;
-
-exports[`invalid(11): 'element.getAttribute("data-foo");' > Error 1/1 1`] = `
-"
-> 1 | element.getAttribute("data-foo");
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+  1 | element.getAttribute("data-foo-bar");
 "
 `;
 
-exports[`invalid(11): 'element.getAttribute("data-foo");' > Output 1`] = `
+exports[`invalid(11): 'element.getAttribute("data-foo-bar");' > Error 1/1 1`] = `
 "
-  1 | element.dataset.foo;
+> 1 | element.getAttribute("data-foo-bar");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(11): 'element.getAttribute("data-foo-bar");' > Output 1`] = `
+"
+  1 | element.dataset.fooBar;
 "
 `;
 
@@ -939,22 +939,22 @@ exports[`invalid(11): 'element.setAttribute("data-", "🦄");' > Output 1`] = `
 "
 `;
 
-exports[`invalid(12): 'element.querySelector("#selector").ge…' > Code 1`] = `
+exports[`invalid(12): 'element.getAttribute("data-foo");' > Code 1`] = `
 "
-  1 | element.querySelector("#selector").getAttribute("data-AllowAccess");
-"
-`;
-
-exports[`invalid(12): 'element.querySelector("#selector").ge…' > Error 1/1 1`] = `
-"
-> 1 | element.querySelector("#selector").getAttribute("data-AllowAccess");
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+  1 | element.getAttribute("data-foo");
 "
 `;
 
-exports[`invalid(12): 'element.querySelector("#selector").ge…' > Output 1`] = `
+exports[`invalid(12): 'element.getAttribute("data-foo");' > Error 1/1 1`] = `
 "
-  1 | element.querySelector("#selector").dataset.allowaccess;
+> 1 | element.getAttribute("data-foo");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(12): 'element.getAttribute("data-foo");' > Output 1`] = `
+"
+  1 | element.dataset.foo;
 "
 `;
 
@@ -1015,6 +1015,25 @@ exports[`invalid(12): 'element.setAttribute("data--foo", "🦄…' > Output 1`] 
 "
 `;
 
+exports[`invalid(13): 'element.querySelector("#selector").ge…' > Code 1`] = `
+"
+  1 | element.querySelector("#selector").getAttribute("data-AllowAccess");
+"
+`;
+
+exports[`invalid(13): 'element.querySelector("#selector").ge…' > Error 1/1 1`] = `
+"
+> 1 | element.querySelector("#selector").getAttribute("data-AllowAccess");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(13): 'element.querySelector("#selector").ge…' > Output 1`] = `
+"
+  1 | element.querySelector("#selector").dataset.allowaccess;
+"
+`;
+
 exports[`invalid(13): 'element.removeAttribute("data-");' > Code 1`] = `
 "
   1 | element.removeAttribute("data-");
@@ -1053,25 +1072,6 @@ exports[`invalid(13): 'element.setAttribute("DATA--FOO", "🦄…' > Output 1`] 
 "
 `;
 
-exports[`invalid(13): 'optional?.element.getAttribute("data-…' > Code 1`] = `
-"
-  1 | optional?.element.getAttribute("data-unicorn");
-"
-`;
-
-exports[`invalid(13): 'optional?.element.getAttribute("data-…' > Error 1/1 1`] = `
-"
-> 1 | optional?.element.getAttribute("data-unicorn");
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
-"
-`;
-
-exports[`invalid(13): 'optional?.element.getAttribute("data-…' > Output 1`] = `
-"
-  1 | optional?.element.dataset.unicorn;
-"
-`;
-
 exports[`invalid(13): 'optional?.element.hasAttribute("data-…' > Code 1`] = `
 "
   1 | optional?.element.hasAttribute("data-unicorn");
@@ -1088,25 +1088,6 @@ exports[`invalid(13): 'optional?.element.hasAttribute("data-…' > Error 1/1 1`]
 exports[`invalid(13): 'optional?.element.hasAttribute("data-…' > Output 1`] = `
 "
   1 | Object.hasOwn(optional?.element.dataset, "unicorn");
-"
-`;
-
-exports[`invalid(14): 'element.getAttribute("data-unicorn").…' > Code 1`] = `
-"
-  1 | element.getAttribute("data-unicorn").toString()
-"
-`;
-
-exports[`invalid(14): 'element.getAttribute("data-unicorn").…' > Error 1/1 1`] = `
-"
-> 1 | element.getAttribute("data-unicorn").toString()
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
-"
-`;
-
-exports[`invalid(14): 'element.getAttribute("data-unicorn").…' > Output 1`] = `
-"
-  1 | element.dataset.unicorn.toString()
 "
 `;
 
@@ -1148,6 +1129,25 @@ exports[`invalid(14): 'element.setAttribute("DATA- ", "🦄");' > Output 1`] = `
 "
 `;
 
+exports[`invalid(14): 'optional?.element.getAttribute("data-…' > Code 1`] = `
+"
+  1 | optional?.element.getAttribute("data-unicorn");
+"
+`;
+
+exports[`invalid(14): 'optional?.element.getAttribute("data-…' > Error 1/1 1`] = `
+"
+> 1 | optional?.element.getAttribute("data-unicorn");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(14): 'optional?.element.getAttribute("data-…' > Output 1`] = `
+"
+  1 | optional?.element.dataset.unicorn;
+"
+`;
+
 exports[`invalid(14): 'optional?.element.removeAttribute("da…' > Code 1`] = `
 "
   1 | optional?.element.removeAttribute("data-unicorn");
@@ -1164,6 +1164,25 @@ exports[`invalid(14): 'optional?.element.removeAttribute("da…' > Error 1/1 1`]
 exports[`invalid(14): 'optional?.element.removeAttribute("da…' > Output 1`] = `
 "
   1 | delete optional?.element.dataset.unicorn;
+"
+`;
+
+exports[`invalid(15): 'element.getAttribute("data-unicorn").…' > Code 1`] = `
+"
+  1 | element.getAttribute("data-unicorn").toString()
+"
+`;
+
+exports[`invalid(15): 'element.getAttribute("data-unicorn").…' > Error 1/1 1`] = `
+"
+> 1 | element.getAttribute("data-unicorn").toString()
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.dataset\` over \`getAttribute(…)\`.
+"
+`;
+
+exports[`invalid(15): 'element.getAttribute("data-unicorn").…' > Output 1`] = `
+"
+  1 | element.dataset.unicorn.toString()
 "
 `;
 

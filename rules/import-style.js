@@ -148,34 +148,27 @@ const create = (context) => {
 		} = {},
 	] = context.options;
 
-	const stylesMap = new Map();
+	styles = extendDefaultStyles
+		? Object.fromEntries(
+				[...Object.keys(defaultStyles), ...Object.keys(styles)].map((name) => [
+					name,
+					styles[name] === false
+						? {}
+						: {...defaultStyles[name], ...styles[name]},
+				]),
+			)
+		: styles;
 
-	const allKeys = new Set(
-		extendDefaultStyles
-			? [...Object.keys(defaultStyles), ...Object.keys(styles)]
-			: Object.keys(styles),
+	styles = new Map(
+		Object.entries(styles).map(([moduleName, styles]) => [
+			moduleName,
+			new Set(
+				Object.entries(styles)
+					.filter(([, isAllowed]) => isAllowed)
+					.map(([style]) => style),
+			),
+		]),
 	);
-
-	for (const key of allKeys) {
-		const userStyle = styles[key];
-		const defaultStyle = defaultStyles[key];
-
-		if (userStyle !== false) {
-			stylesMap.set(
-				key,
-				new Set(
-					Object.entries({
-						...(extendDefaultStyles ? defaultStyle : {}),
-						...userStyle,
-					})
-						.filter(([, isAllowed]) => isAllowed)
-						.map(([style]) => style),
-				),
-			);
-		}
-	}
-
-	styles = stylesMap;
 
 	const {sourceCode} = context;
 
@@ -300,6 +293,10 @@ const create = (context) => {
 		});
 
 		context.on('ExportNamedDeclaration', (node) => {
+			if (!node.source) {
+				return;
+			}
+
 			const moduleName = getStringIfConstant(
 				node.source,
 				sourceCode.getScope(node.source),
@@ -319,8 +316,7 @@ const create = (context) => {
 					isCallExpression(node, {
 						name: 'require',
 						argumentsLength: 1,
-						optionalCall: false,
-						optionalMember: false,
+						optional: false,
 					}) &&
 					node.parent.type === 'ExpressionStatement' &&
 					node.parent.expression === node
@@ -380,21 +376,27 @@ const schema = {
 			properties: {
 				checkImport: {
 					type: 'boolean',
+					description: 'Whether to check `import` statements.',
 				},
 				checkDynamicImport: {
 					type: 'boolean',
+					description: 'Whether to check dynamic `import()` expressions.',
 				},
 				checkExportFrom: {
 					type: 'boolean',
+					description: 'Whether to check `export … from` statements.',
 				},
 				checkRequire: {
 					type: 'boolean',
+					description: 'Whether to check `require()` calls.',
 				},
 				extendDefaultStyles: {
 					type: 'boolean',
+					description: 'Whether to extend the default styles.',
 				},
 				styles: {
 					$ref: '#/definitions/moduleStyles',
+					description: 'Module import styles.',
 				},
 			},
 		},
@@ -432,7 +434,7 @@ const config = {
 		type: 'problem',
 		docs: {
 			description: 'Enforce specific import styles per module.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		schema,
 		defaultOptions: [{}],

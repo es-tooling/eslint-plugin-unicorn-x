@@ -1,14 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import {codeFrameColumns} from '@babel/code-frame';
 import {ESLint} from 'eslint';
 import styleText from 'node-style-text';
 import {outdent} from 'outdent';
-import babelParser from '@babel/eslint-parser';
-import typescriptParser from '@typescript-eslint/parser';
-import vueParser from 'vue-eslint-parser';
 import prettyMilliseconds from 'pretty-ms';
+import {
+	typescriptEslintParser,
+	vueEslintParser,
+} from '../../scripts/parsers.js';
 import eslintPluginUnicorn from '../../index.js';
 
 class UnicornIntegrationTestError extends AggregateError {
@@ -34,15 +34,18 @@ class UnicornEslintFatalError extends SyntaxError {
 	get codeFrame() {
 		const {source, output} = this.eslintFile;
 		const {line, column, message, ruleId} = this.eslintMessage;
+		const code = source ?? output;
+		const lines = code.split('\n');
+		const frameMessage = ruleId ? `[${ruleId}]: ${message}` : message;
 
-		return codeFrameColumns(
-			source ?? output,
-			{start: {line, column}},
-			{
-				message: ruleId ? `[${ruleId}]: ${message}` : message,
-				highlightCode: true,
-			},
-		);
+		const result = [];
+		for (const [index, line_] of lines.entries()) {
+			const lineNumber = index + 1;
+			result.push(`${lineNumber.toString().padStart(3)} | ${line_}`);
+		}
+
+		result.push(`    | ${frameMessage}`);
+		return result.join('\n');
 	}
 }
 
@@ -65,13 +68,13 @@ const basicConfigs = [
 	{
 		rules: {
 			// This rule crashing on replace string inside `jsx` or `Unicode escape sequence`
-			'unicorn-x/string-content': 'off',
+			'unicorn/string-content': 'off',
 		},
 	},
 	{
 		files: ['**/*.ts', '**/*.mts', '**/*.cts', '**/*.tsx'],
 		languageOptions: {
-			parser: typescriptParser,
+			parser: typescriptEslintParser,
 			parserOptions: {
 				project: [],
 			},
@@ -80,7 +83,7 @@ const basicConfigs = [
 	{
 		files: ['**/*.vue'],
 		languageOptions: {
-			parser: vueParser,
+			parser: vueEslintParser,
 			parserOptions: {
 				parser: '@typescript-eslint/parser',
 				ecmaFeatures: {
@@ -91,26 +94,6 @@ const basicConfigs = [
 		},
 	},
 ];
-
-function getBabelParserConfig(project) {
-	return {
-		languageOptions: {
-			sourceType: 'module',
-			parser: babelParser,
-			parserOptions: {
-				requireConfigFile: false,
-				babelOptions: {
-					babelrc: false,
-					configFile: false,
-					parserOpts: {
-						allowReturnOutsideFunction: true,
-						plugins: ['jsx', 'exportDefaultFrom', ...project.babelPlugins],
-					},
-				},
-			},
-		},
-	};
-}
 
 async function runEslint(project) {
 	const eslintIgnoreFile = path.join(project.location, '.eslintignore');
@@ -125,12 +108,16 @@ async function runEslint(project) {
 		cwd: project.location,
 		overrideConfigFile: true,
 		overrideConfig: [
-			getBabelParserConfig(project),
 			...basicConfigs,
 			{ignores: [...ignore, ...project.ignore]},
 		],
 		fix: true,
 		errorOnUnmatchedPattern: false,
+		/*
+		TODO: Try to figure out how to make it work, currently it throws error
+		"The option "overrideConfig" cannot be cloned. When concurrency is enabled, all options must be cloneable values (JSON values). Remove uncloneable options or use an options module."
+		*/
+		// concurrency: 'auto',
 	});
 
 	const startTime = process.hrtime.bigint();
@@ -154,7 +141,7 @@ async function runEslint(project) {
 	const fixableWarningCount = sum(results, 'fixableWarningCount');
 	console.log();
 	console.log(outdent`
-		${styleText.green.bold.underline(`[${project.name}]`)} ${results.length} files linted:
+		${styleText.green.bold.underline`[${project.name}]`} ${results.length} files linted:
 		- error: ${styleText.gray(String(errorCount))}
 		- warning: ${styleText.gray(String(warningCount))}
 		- fixable error: ${styleText.gray(String(fixableErrorCount))}
@@ -164,4 +151,4 @@ async function runEslint(project) {
 }
 
 export default runEslint;
-export {UnicornIntegrationTestError};
+export {UnicornEslintFatalError, UnicornIntegrationTestError};

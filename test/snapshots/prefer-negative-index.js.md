@@ -308,3 +308,98 @@ exports[`invalid(14): 'Uint8Array.prototype.subarray.apply(f…' > Output 1`] = 
   1 | Uint8Array.prototype.subarray.apply(foo, [- 3, - 6])
 "
 `;
+
+exports[`invalid(15): '(foo as string[]).slice((foo as strin…' > Code 1`] = `
+"
+  1 | (foo as string[]).slice((foo as string[]).length - 1)
+"
+`;
+
+exports[`invalid(15): '(foo as string[]).slice((foo as strin…' > Error 1/1 1`] = `
+"
+> 1 | (foo as string[]).slice((foo as string[]).length - 1)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer negative index over length minus index for \`slice\`.
+"
+`;
+
+exports[`invalid(15): '(foo as string[]).slice((foo as strin…' > Output 1`] = `
+"
+  1 | (foo as string[]).slice(- 1)
+"
+`;
+
+exports[`invalid(16): '(array as number[]).splice((array as …' > Code 1`] = `
+"
+  1 | (array as number[]).splice((array as number[]).length - 2, 1)
+"
+`;
+
+exports[`invalid(16): '(array as number[]).splice((array as …' > Error 1/1 1`] = `
+"
+> 1 | (array as number[]).splice((array as number[]).length - 2, 1)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer negative index over length minus index for \`splice\`.
+"
+`;
+
+exports[`invalid(16): '(array as number[]).splice((array as …' > Output 1`] = `
+"
+  1 | (array as number[]).splice(- 2, 1)
+"
+`;
+
+exports[`invalid(17): 'Array.prototype.slice.call(foo as any…' > Code 1`] = `
+"
+  1 | Array.prototype.slice.call(foo as any[], (foo as any[]).length - 1)
+"
+`;
+
+exports[`invalid(17): 'Array.prototype.slice.call(foo as any…' > Error 1/1 1`] = `
+"
+> 1 | Array.prototype.slice.call(foo as any[], (foo as any[]).length - 1)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer negative index over length minus index for \`slice\`.
+"
+`;
+
+exports[`invalid(17): 'Array.prototype.slice.call(foo as any…' > Output 1`] = `
+"
+  1 | Array.prototype.slice.call(foo as any[], - 1)
+"
+`;
+
+exports[`invalid(18): 'foo!.slice(foo!.length - 1)' > Code 1`] = `
+"
+  1 | foo!.slice(foo!.length - 1)
+"
+`;
+
+exports[`invalid(18): 'foo!.slice(foo!.length - 1)' > Error 1/1 1`] = `
+"
+> 1 | foo!.slice(foo!.length - 1)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer negative index over length minus index for \`slice\`.
+"
+`;
+
+exports[`invalid(18): 'foo!.slice(foo!.length - 1)' > Output 1`] = `
+"
+  1 | foo!.slice(- 1)
+"
+`;
+
+exports[`invalid(19): 'array!.splice(array!.length - 2, 1)' > Code 1`] = `
+"
+  1 | array!.splice(array!.length - 2, 1)
+"
+`;
+
+exports[`invalid(19): 'array!.splice(array!.length - 2, 1)' > Error 1/1 1`] = `
+"
+> 1 | array!.splice(array!.length - 2, 1)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer negative index over length minus index for \`splice\`.
+"
+`;
+
+exports[`invalid(19): 'array!.splice(array!.length - 2, 1)' > Output 1`] = `
+"
+  1 | array!.splice(- 2, 1)
+"
+`;

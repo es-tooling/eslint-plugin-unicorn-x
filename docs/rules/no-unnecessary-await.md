@@ -1,6 +1,8 @@
-# Disallow awaiting non-promise values
+# no-unnecessary-await
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Disallow awaiting non-promise values.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -9,22 +11,20 @@
 
 The [`await` operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await) should only be used on [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) values.
 
-## Fail
+## Examples
 
 ```js
+// ❌
 await await promise;
-```
 
-```js
-await [promise1, promise2];
-```
-
-## Pass
-
-```js
+// ✅
 await promise;
 ```
 
 ```js
+// ❌
+await [promise1, promise2];
+
+// ✅
 await Promise.allSettled([promise1, promise2]);
 ```

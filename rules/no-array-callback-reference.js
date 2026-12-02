@@ -1,3 +1,4 @@
+import {findVariable} from '@eslint-community/eslint-utils';
 import {isMethodCall} from './ast/index.js';
 import {
 	isNodeMatches,
@@ -190,18 +191,17 @@ function getProblem(context, node, method, options) {
 				parameters: suggestionParameters,
 			},
 			fix(fixer) {
-				const {sourceCode} = context;
-				let text = getParenthesizedText(node, sourceCode);
+				let text = getParenthesizedText(node, context);
 
 				if (
-					!isParenthesized(node, sourceCode) &&
+					!isParenthesized(node, context) &&
 					shouldAddParenthesesToCallExpressionCallee(node)
 				) {
 					text = `(${text})`;
 				}
 
 				return fixer.replaceTextRange(
-					getParenthesizedRange(node, sourceCode),
+					getParenthesizedRange(node, context),
 					returnsUndefined
 						? `(${suggestionParameters}) => { ${text}(${suggestionParameters}); }`
 						: `(${suggestionParameters}) => ${text}(${suggestionParameters})`,
@@ -225,9 +225,76 @@ function* getTernaryConsequentAndALternate(node) {
 	yield node;
 }
 
+// These methods have dedicated type-predicate overloads in TypeScript's lib files.
+// Wrapping a type guard can lose narrowing, so direct references should be allowed here.
+const methodsWithTypePredicateOverloads = new Set([
+	'every',
+	'filter',
+	'find',
+	'findLast',
+]);
+
+function hasTypePredicateReturnType(node) {
+	return node.returnType?.typeAnnotation?.type === 'TSTypePredicate';
+}
+
+function hasTypePredicateFunctionType(node) {
+	return (
+		node.typeAnnotation?.typeAnnotation?.returnType?.typeAnnotation?.type ===
+		'TSTypePredicate'
+	);
+}
+
+function isTypePredicateCallback(callback, context) {
+	if (callback.type !== 'Identifier') {
+		return false;
+	}
+
+	// Keep this local and syntax-based. Imported/member expressions need type-aware linting.
+	const variable = findVariable(
+		context.sourceCode.getScope(callback),
+		callback,
+	);
+	const definition = variable?.defs[0];
+
+	if (!definition) {
+		return false;
+	}
+
+	if (definition.type === 'FunctionName') {
+		return hasTypePredicateReturnType(definition.node);
+	}
+
+	// Imported callbacks may be type guards, but we can't inspect their predicate return
+	// type without type-aware linting. Be conservative on methods with predicate overloads.
+	if (definition.type === 'ImportBinding') {
+		return true;
+	}
+
+	if (definition.type === 'Parameter') {
+		return hasTypePredicateFunctionType(definition.name);
+	}
+
+	if (definition.type === 'Variable') {
+		if (hasTypePredicateFunctionType(definition.node.id)) {
+			return true;
+		}
+
+		const {init} = definition.node;
+		return (
+			init &&
+			(init.type === 'ArrowFunctionExpression' ||
+				init.type === 'FunctionExpression') &&
+			hasTypePredicateReturnType(init)
+		);
+	}
+
+	return false;
+}
+
 /** @param {import('eslint').Rule.RuleContext} context */
-const create = (context) => ({
-	*CallExpression(callExpression) {
+const create = (context) => {
+	context.on('CallExpression', function* (callExpression) {
 		if (
 			!isMethodCall(callExpression, {
 				minimumArguments: 1,
@@ -257,18 +324,20 @@ const create = (context) => ({
 			if (
 				callback.type === 'FunctionExpression' ||
 				callback.type === 'ArrowFunctionExpression' ||
-				// Ignore all `CallExpression`s include `function.bind()`
+				// Ignore all `CallExpression`s, including `function.bind()`
 				callback.type === 'CallExpression' ||
 				options.shouldIgnoreCallback(callback) ||
-				isNodeValueNotFunction(callback)
+				isNodeValueNotFunction(callback) ||
+				(methodsWithTypePredicateOverloads.has(methodName) &&
+					isTypePredicateCallback(callback, context))
 			) {
 				continue;
 			}
 
 			yield getProblem(context, callback, methodName, options);
 		}
-	},
-});
+	});
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {

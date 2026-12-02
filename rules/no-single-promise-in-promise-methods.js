@@ -34,12 +34,12 @@ const isPromiseMethodCallWithSingleElementArray = (node) =>
 	node.arguments[0].elements[0] &&
 	node.arguments[0].elements[0].type !== 'SpreadElement';
 
-const unwrapAwaitedCallExpression = (callExpression, sourceCode) => (fixer) => {
+const unwrapAwaitedCallExpression = (callExpression, context) => (fixer) => {
 	const [promiseNode] = callExpression.arguments[0].elements;
-	let text = getParenthesizedText(promiseNode, sourceCode);
+	let text = getParenthesizedText(promiseNode, context);
 
 	if (
-		!isParenthesized(promiseNode, sourceCode) &&
+		!isParenthesized(promiseNode, context) &&
 		shouldAddParenthesesToAwaitExpressionArgument(promiseNode)
 	) {
 		text = `(${text})`;
@@ -50,33 +50,33 @@ const unwrapAwaitedCallExpression = (callExpression, sourceCode) => (fixer) => {
 	return fixer.replaceText(callExpression, text);
 };
 
-const unwrapNonAwaitedCallExpression =
-	(callExpression, sourceCode) => (fixer) => {
-		const [promiseNode] = callExpression.arguments[0].elements;
-		let text = getParenthesizedText(promiseNode, sourceCode);
+const unwrapNonAwaitedCallExpression = (callExpression, context) => (fixer) => {
+	const {sourceCode} = context;
+	const [promiseNode] = callExpression.arguments[0].elements;
+	let text = getParenthesizedText(promiseNode, context);
 
-		if (
-			!isParenthesized(promiseNode, sourceCode) &&
-			// Since the original call expression can be anywhere, it's hard to tell if the promise
-			// need to be parenthesized, but it's safe to add parentheses
-			!(
-				// Known cases that not need parentheses
-				(
-					promiseNode.type === 'Identifier' ||
-					promiseNode.type === 'MemberExpression'
-				)
+	if (
+		!isParenthesized(promiseNode, context) &&
+		// Since the original call expression can be anywhere, it's hard to tell if the promise
+		// need to be parenthesized, but it's safe to add parentheses
+		!(
+			// Known cases that not need parentheses
+			(
+				promiseNode.type === 'Identifier' ||
+				promiseNode.type === 'MemberExpression'
 			)
-		) {
-			text = `(${text})`;
-		}
+		)
+	) {
+		text = `(${text})`;
+	}
 
-		const previousToken = sourceCode.getTokenBefore(callExpression);
-		if (needsSemicolon(previousToken, sourceCode, text)) {
-			text = `;${text}`;
-		}
+	const previousToken = sourceCode.getTokenBefore(callExpression);
+	if (needsSemicolon(previousToken, context, text)) {
+		text = `;${text}`;
+	}
 
-		return fixer.replaceText(callExpression, text);
-	};
+	return fixer.replaceText(callExpression, text);
+};
 
 const switchToPromiseResolve = (callExpression, sourceCode) =>
 	function* (fixer) {
@@ -142,7 +142,7 @@ const create = (context) => ({
 			(methodName !== 'all' ||
 				isExpressionStatement(callExpression.parent.parent))
 		) {
-			problem.fix = unwrapAwaitedCallExpression(callExpression, sourceCode);
+			problem.fix = unwrapAwaitedCallExpression(callExpression, context);
 			context.report(problem);
 			return;
 		}
@@ -155,7 +155,7 @@ const create = (context) => ({
 		problem.suggest = [
 			{
 				messageId: MESSAGE_ID_SUGGESTION_UNWRAP,
-				fix: unwrapNonAwaitedCallExpression(callExpression, sourceCode),
+				fix: unwrapNonAwaitedCallExpression(callExpression, context),
 			},
 			{
 				messageId: MESSAGE_ID_SUGGESTION_SWITCH_TO_PROMISE_RESOLVE,
@@ -175,7 +175,7 @@ const config = {
 		docs: {
 			description:
 				'Disallow passing single-element arrays to `Promise` methods.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

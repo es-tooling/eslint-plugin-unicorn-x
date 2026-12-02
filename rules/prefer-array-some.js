@@ -7,6 +7,7 @@ import {
 import {removeMemberExpressionProperty} from './fix/index.js';
 import {
 	isLiteral,
+	isNullLiteral,
 	isUndefined,
 	isMethodCall,
 	isMemberExpression,
@@ -32,8 +33,7 @@ const isCheckingUndefined = (node) =>
 		node.parent.operator === '!==') &&
 		isUndefined(node.parent.right)) ||
 		((node.parent.operator === '!=' || node.parent.operator === '==') &&
-			// eslint-disable-next-line unicorn-x/no-null
-			isLiteral(node.parent.right, null)));
+			isNullLiteral(node.parent.right)));
 const isNegativeOne = (node) =>
 	node.type === 'UnaryExpression' &&
 	node.operator === '-' &&
@@ -83,10 +83,7 @@ const create = (context) => {
 							}
 
 							const {sourceCode} = context;
-							const parenthesizedRange = getParenthesizedRange(
-								node,
-								sourceCode,
-							);
+							const parenthesizedRange = getParenthesizedRange(node, context);
 							yield fixer.removeRange([
 								parenthesizedRange[1],
 								sourceCode.getRange(node.parent)[1],
@@ -191,11 +188,7 @@ const create = (context) => {
 								`(( (( array.filter() )).length )) > (( 0 ))`
 								------------------------^^^^^^^
 							*/
-							yield removeMemberExpressionProperty(
-								fixer,
-								lengthNode,
-								sourceCode,
-							);
+							yield removeMemberExpressionProperty(fixer, lengthNode, context);
 
 							/*
 								Remove `> 0`
@@ -203,7 +196,7 @@ const create = (context) => {
 								----------------------------------^^^^^^^^^^
 							*/
 							yield fixer.removeRange([
-								getParenthesizedRange(lengthNode, sourceCode)[1],
+								getParenthesizedRange(lengthNode, context)[1],
 								sourceCode.getRange(node)[1],
 							]);
 
@@ -224,7 +217,7 @@ const config = {
 		docs: {
 			description:
 				'Prefer `.some(…)` over `.filter(…).length` check and `.{find,findLast,findIndex,findLastIndex}(…)`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		messages,

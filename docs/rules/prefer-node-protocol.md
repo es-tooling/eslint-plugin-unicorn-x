@@ -1,6 +1,8 @@
-# Prefer using the `node:` protocol when importing Node.js builtin modules
+# prefer-node-protocol
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Prefer using the `node:` protocol when importing Node.js builtin modules.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -49,4 +51,12 @@ const fs = process.getBuiltinModule('fs/promises');
 
 // ✅
 const fs = process.getBuiltinModule('node:fs/promises');
+```
+
+```ts
+// ❌
+type Fs = import('fs');
+
+// ✅
+type Fs = import('node:fs');
 ```

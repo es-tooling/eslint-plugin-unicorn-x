@@ -1140,21 +1140,10 @@ exports[`invalid(12): 'bar(!foo.length || foo.length)' > Code 1`] = `
 "
 `;
 
-exports[`invalid(12): 'bar(!foo.length || foo.length)' > Error 1/2 1`] = `
+exports[`invalid(12): 'bar(!foo.length || foo.length)' > Error 1/1 1`] = `
 "
 > 1 | bar(!foo.length || foo.length)
     |     ^^^^^^^^^^^ Use \`.length === 0\` when checking length is zero.
-"
-`;
-
-exports[`invalid(12): 'bar(!foo.length || foo.length)' > Error 2/2 1`] = `
-"
-> 1 | bar(!foo.length || foo.length)
-    |                    ^^^^^^^^^^ Use \`.length > 0\` when checking length is not zero.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Replace \`.length\` with \`.length > 0\`.
-  1 | bar(!foo.length || foo.length > 0)
 "
 `;
 

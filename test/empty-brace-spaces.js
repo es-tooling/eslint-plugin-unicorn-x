@@ -49,7 +49,7 @@ test({
 		// `with`
 		{
 			code: 'with (foo) {}',
-			languageOptions: {ecmaVersion: 5, sourceType: 'script'},
+			languageOptions: {sourceType: 'script'},
 		},
 		// We don't check these cases
 		...ignoredCases.map((code) => code.replace(SPACES_PLACEHOLDER, '   ')),
@@ -67,7 +67,7 @@ test({
 			code: 'with (foo) {     }',
 			output: 'with (foo) {}',
 			errors: 1,
-			languageOptions: {ecmaVersion: 5, sourceType: 'script'},
+			languageOptions: {sourceType: 'script'},
 		},
 	],
 });
@@ -95,51 +95,3 @@ const enableBabelPlugins = (plugins) => ({
 	},
 });
 const enableBabelPlugin = (plugin) => enableBabelPlugins([plugin]);
-test.babel({
-	valid: [],
-	invalid: [
-		{
-			code: outdent`
-				const foo = do     {
-				};
-			`,
-			output: 'const foo = do     {};',
-			languageOptions: enableBabelPlugin('doExpressions'),
-			errors: 1,
-		},
-		{
-			code: outdent`
-				class Foo {
-					static    {
-					}
-				}
-			`,
-			output: outdent`
-				class Foo {
-					static    {}
-				}
-			`,
-			languageOptions: enableBabelPlugin('classStaticBlock'),
-			errors: 1,
-		},
-		// ESLint can't parse this now
-		// {
-		// 	code: 'const foo = module     {    };',
-		// 	output: 'const foo = module     {};',
-		// 	languageOptions: enableBabelPlugin('moduleBlocks'),
-		// 	errors: 1
-		// },
-		{
-			code: outdent`
-				const foo = async    do    {
-				};
-			`,
-			output: 'const foo = async    do    {};',
-			languageOptions: enableBabelPlugins([
-				'doExpressions',
-				'asyncDoExpressions',
-			]),
-			errors: 1,
-		},
-	],
-});

@@ -4,7 +4,6 @@ import rules from './rules/index.js';
 import packageJson from './package.json' with {type: 'json'};
 
 const deprecatedRules = createDeprecatedRules({
-	// {ruleId: {message: string, replacedBy: string[]}}
 	'no-instanceof-array': {
 		message: 'Replaced by `unicorn-x/no-instanceof-builtins` which covers more cases.',
 		replacedBy: ['unicorn-x/no-instanceof-builtins'],
@@ -30,6 +29,13 @@ const recommendedRules = Object.fromEntries(
 	Object.entries(rules).map(([id, rule]) => [
 		`unicorn-x/${id}`,
 		rule.meta.docs.recommended ? 'error' : 'off',
+	]),
+);
+
+const unopinionatedRules = Object.fromEntries(
+	Object.entries(rules).map(([id, rule]) => [
+		`unicorn-x/${id}`,
+		rule.meta.docs.recommended === 'unopinionated' ? 'error' : 'off',
 	]),
 );
 
@@ -65,6 +71,7 @@ const unicorn = {
 
 const configs = {
 	recommended: createConfig(recommendedRules, 'unicorn-x/recommended'),
+	unopinionated: createConfig(unopinionatedRules, 'unicorn-x/unopinionated'),
 	all: createConfig(allRules, 'unicorn-x/all'),
 
 	// TODO: Remove this at some point. Kept for now to avoid breaking users.
@@ -72,9 +79,6 @@ const configs = {
 	'flat/all': createConfig(allRules, 'unicorn-x/flat/all'),
 };
 
-const allConfigs = {
-	...unicorn,
-	configs,
-};
+unicorn.configs = configs;
 
-export default allConfigs;
+export default unicorn;

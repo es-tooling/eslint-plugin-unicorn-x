@@ -1,4 +1,4 @@
-import {isMethodCall, isCallExpression, isLiteral} from './ast/index.js';
+import {isMethodCall, isCallExpression, isNullLiteral} from './ast/index.js';
 
 const ERROR_MESSAGE_ID = 'error';
 const SUGGESTION_REPLACE_MESSAGE_ID = 'replace';
@@ -16,16 +16,12 @@ const isStrictEqual = (node) =>
 
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
-	const {checkStrictEquality} = {
-		checkStrictEquality: false,
-		...context.options[0],
-	};
+	const {checkStrictEquality} = context.options[0];
 
 	return {
 		Literal(node) {
 			if (
-				// eslint-disable-next-line unicorn-x/no-null
-				!isLiteral(node, null) ||
+				!isNullLiteral(node) ||
 				(!checkStrictEquality && isStrictEqual(node.parent)) ||
 				// `Object.create(null)`, `Object.create(null, foo)`
 				(isMethodCall(node.parent, {
@@ -59,7 +55,6 @@ const create = (context) => {
 					method: 'insertBefore',
 					argumentsLength: 2,
 					optionalCall: false,
-					optionalMember: false,
 				}) &&
 					node.parent.arguments[1] === node)
 			) {
@@ -130,6 +125,8 @@ const schema = [
 		properties: {
 			checkStrictEquality: {
 				type: 'boolean',
+				description:
+					'Whether to check strict equality comparisons against `null`.',
 			},
 		},
 	},

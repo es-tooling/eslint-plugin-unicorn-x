@@ -1,9 +1,12 @@
 import {hasSideEffect} from '@eslint-community/eslint-utils';
 import {removeArgument} from './fix/index.js';
-import {getParentheses, getParenthesizedText} from './utils/parentheses.js';
-import shouldAddParenthesesToMemberExpressionObject from './utils/should-add-parentheses-to-member-expression-object.js';
-import {isNodeMatches} from './utils/is-node-matches.js';
-import {isNodeValueNotFunction} from './utils/index.js';
+import {
+	getParentheses,
+	getParenthesizedText,
+	shouldAddParenthesesToMemberExpressionObject,
+	isNodeMatches,
+	isNodeValueNotFunction,
+} from './utils/index.js';
 import {isMethodCall} from './ast/index.js';
 
 const ERROR_PROTOTYPE_METHOD = 'error-prototype-method';
@@ -73,29 +76,29 @@ const ignored = [
 	'underscore.some',
 ];
 
-function removeThisArgument(thisArgumentNode, sourceCode) {
-	return (fixer) => removeArgument(fixer, thisArgumentNode, sourceCode);
+function removeThisArgument(thisArgumentNode, context) {
+	return (fixer) => removeArgument(fixer, thisArgumentNode, context);
 }
 
-function useBoundFunction(callbackNode, thisArgumentNode, sourceCode) {
+function useBoundFunction(callbackNode, thisArgumentNode, context) {
 	return function* (fixer) {
-		yield removeThisArgument(thisArgumentNode, sourceCode)(fixer);
+		yield removeThisArgument(thisArgumentNode, context)(fixer);
 
-		const callbackParentheses = getParentheses(callbackNode, sourceCode);
+		const callbackParentheses = getParentheses(callbackNode, context);
 		const isParenthesized = callbackParentheses.length > 0;
 		const callbackLastToken = isParenthesized
 			? callbackParentheses.at(-1)
 			: callbackNode;
 		if (
 			!isParenthesized &&
-			shouldAddParenthesesToMemberExpressionObject(callbackNode, sourceCode)
+			shouldAddParenthesesToMemberExpressionObject(callbackNode, context)
 		) {
 			yield fixer.insertTextBefore(callbackLastToken, '(');
 			yield fixer.insertTextAfter(callbackLastToken, ')');
 		}
 
-		const thisArgumentText = getParenthesizedText(thisArgumentNode, sourceCode);
-		// `thisArgument` was a argument, no need add extra parentheses
+		const thisArgumentText = getParenthesizedText(thisArgumentNode, context);
+		// `thisArgument` was an argument, no need to add extra parentheses
 		yield fixer.insertTextAfter(
 			callbackLastToken,
 			`.bind(${thisArgumentText})`,
@@ -104,7 +107,7 @@ function useBoundFunction(callbackNode, thisArgumentNode, sourceCode) {
 }
 
 function getProblem({
-	sourceCode,
+	context,
 	callExpression,
 	callbackNode,
 	thisArgumentNode,
@@ -122,17 +125,17 @@ function getProblem({
 	if (isArrowCallback) {
 		const thisArgumentHasSideEffect = hasSideEffect(
 			thisArgumentNode,
-			sourceCode,
+			context.sourceCode,
 		);
 		if (thisArgumentHasSideEffect) {
 			problem.suggest = [
 				{
 					messageId: SUGGESTION_REMOVE,
-					fix: removeThisArgument(thisArgumentNode, sourceCode),
+					fix: removeThisArgument(thisArgumentNode, context),
 				},
 			];
 		} else {
-			problem.fix = removeThisArgument(thisArgumentNode, sourceCode);
+			problem.fix = removeThisArgument(thisArgumentNode, context);
 		}
 
 		return problem;
@@ -141,11 +144,11 @@ function getProblem({
 	problem.suggest = [
 		{
 			messageId: SUGGESTION_REMOVE,
-			fix: removeThisArgument(thisArgumentNode, sourceCode),
+			fix: removeThisArgument(thisArgumentNode, context),
 		},
 		{
 			messageId: SUGGESTION_BIND,
-			fix: useBoundFunction(callbackNode, thisArgumentNode, sourceCode),
+			fix: useBoundFunction(callbackNode, thisArgumentNode, context),
 		},
 	];
 
@@ -154,8 +157,6 @@ function getProblem({
 
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
-	const {sourceCode} = context;
-
 	// Prototype methods
 	context.on('CallExpression', (callExpression) => {
 		if (
@@ -174,7 +175,6 @@ const create = (context) => {
 				],
 				argumentsLength: 2,
 				optionalCall: false,
-				optionalMember: false,
 			}) ||
 			isNodeMatches(callExpression.callee, ignored) ||
 			isNodeValueNotFunction(callExpression.arguments[0])
@@ -183,7 +183,7 @@ const create = (context) => {
 		}
 
 		return getProblem({
-			sourceCode,
+			context,
 			callExpression,
 			callbackNode: callExpression.arguments[0],
 			thisArgumentNode: callExpression.arguments[1],
@@ -207,7 +207,7 @@ const create = (context) => {
 		}
 
 		return getProblem({
-			sourceCode,
+			context,
 			callExpression,
 			callbackNode: callExpression.arguments[1],
 			thisArgumentNode: callExpression.arguments[2],
@@ -223,7 +223,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Disallow using the `this` argument in array methods.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

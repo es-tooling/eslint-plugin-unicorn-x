@@ -360,25 +360,6 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(9): 'Array.from(iterableOrArrayLike, () =>…' > Code 1`] = `
-"
-  1 | Array.from(iterableOrArrayLike, () => {}, thisArgument)
-"
-`;
-
-exports[`invalid(9): 'Array.from(iterableOrArrayLike, () =>…' > Error 1/1 1`] = `
-"
-> 1 | Array.from(iterableOrArrayLike, () => {}, thisArgument)
-    |                                           ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.from()\`.
-"
-`;
-
-exports[`invalid(9): 'Array.from(iterableOrArrayLike, () =>…' > Output 1`] = `
-"
-  1 | Array.from(iterableOrArrayLike, () => {})
-"
-`;
-
 exports[`invalid(9): 'Array.from(iterableOrArrayLike, funct…' > Code 1`] = `
 "
   1 | Array.from(iterableOrArrayLike, function callback () {}, thisArgument)
@@ -400,26 +381,51 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(10): 'Array.fromAsync(iterableOrArrayLike, …' > Code 1`] = `
+exports[`invalid(9): 'array?.map(() => {}, thisArgument)' > Code 1`] = `
 "
-  1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument)
+  1 | array?.map(() => {}, thisArgument)
 "
 `;
 
-exports[`invalid(10): 'Array.fromAsync(iterableOrArrayLike, …' > Code 2`] = `
+exports[`invalid(9): 'array?.map(() => {}, thisArgument)' > Error 1/1 1`] = `
+"
+> 1 | array?.map(() => {}, thisArgument)
+    |                      ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
+"
+`;
+
+exports[`invalid(9): 'array?.map(() => {}, thisArgument)' > Output 1`] = `
+"
+  1 | array?.map(() => {})
+"
+`;
+
+exports[`invalid(10): 'Array.from(iterableOrArrayLike, () =>…' > Code 1`] = `
+"
+  1 | Array.from(iterableOrArrayLike, () => {}, thisArgument)
+"
+`;
+
+exports[`invalid(10): 'Array.from(iterableOrArrayLike, () =>…' > Error 1/1 1`] = `
+"
+> 1 | Array.from(iterableOrArrayLike, () => {}, thisArgument)
+    |                                           ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.from()\`.
+"
+`;
+
+exports[`invalid(10): 'Array.from(iterableOrArrayLike, () =>…' > Output 1`] = `
+"
+  1 | Array.from(iterableOrArrayLike, () => {})
+"
+`;
+
+exports[`invalid(10): 'Array.fromAsync(iterableOrArrayLike, …' > Code 1`] = `
 "
   1 | Array.fromAsync(iterableOrArrayLike, function callback () {}, thisArgument)
 "
 `;
 
 exports[`invalid(10): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 1`] = `
-"
-> 1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument)
-    |                                                ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.
-"
-`;
-
-exports[`invalid(10): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 2`] = `
 "
 > 1 | Array.fromAsync(iterableOrArrayLike, function callback () {}, thisArgument)
     |                                                               ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.
@@ -434,7 +440,20 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(10): 'Array.fromAsync(iterableOrArrayLike, …' > Output 1`] = `
+exports[`invalid(11): 'Array.fromAsync(iterableOrArrayLike, …' > Code 1`] = `
+"
+  1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument)
+"
+`;
+
+exports[`invalid(11): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 1`] = `
+"
+> 1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument)
+    |                                                ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.
+"
+`;
+
+exports[`invalid(11): 'Array.fromAsync(iterableOrArrayLike, …' > Output 1`] = `
 "
   1 | Array.fromAsync(iterableOrArrayLike, () => {})
 "
@@ -461,25 +480,6 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(11): 'array.map(() => {}, thisArgument,)' > Code 1`] = `
-"
-  1 | array.map(() => {}, thisArgument,)
-"
-`;
-
-exports[`invalid(11): 'array.map(() => {}, thisArgument,)' > Error 1/1 1`] = `
-"
-> 1 | array.map(() => {}, thisArgument,)
-    |                     ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
-"
-`;
-
-exports[`invalid(11): 'array.map(() => {}, thisArgument,)' > Output 1`] = `
-"
-  1 | array.map(() => {},)
-"
-`;
-
 exports[`invalid(12): 'Array.from(iterableOrArrayLike, foo a…' > Code 1`] = `
 "
   1 | Array.from(iterableOrArrayLike, foo as bar, (( thisArgument )),)
@@ -501,41 +501,22 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(12): 'array.map(() => {}, (0, thisArgument)…' > Code 1`] = `
+exports[`invalid(12): 'array.map(() => {}, thisArgument,)' > Code 1`] = `
 "
-  1 | array.map(() => {}, (0, thisArgument),)
-"
-`;
-
-exports[`invalid(12): 'array.map(() => {}, (0, thisArgument)…' > Error 1/1 1`] = `
-"
-> 1 | array.map(() => {}, (0, thisArgument),)
-    |                      ^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
+  1 | array.map(() => {}, thisArgument,)
 "
 `;
 
-exports[`invalid(12): 'array.map(() => {}, (0, thisArgument)…' > Output 1`] = `
+exports[`invalid(12): 'array.map(() => {}, thisArgument,)' > Error 1/1 1`] = `
+"
+> 1 | array.map(() => {}, thisArgument,)
+    |                     ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
+"
+`;
+
+exports[`invalid(12): 'array.map(() => {}, thisArgument,)' > Output 1`] = `
 "
   1 | array.map(() => {},)
-"
-`;
-
-exports[`invalid(13): 'Array.from(iterableOrArrayLike, () =>…' > Code 1`] = `
-"
-  1 | Array.from(iterableOrArrayLike, () => {}, thisArgument,)
-"
-`;
-
-exports[`invalid(13): 'Array.from(iterableOrArrayLike, () =>…' > Error 1/1 1`] = `
-"
-> 1 | Array.from(iterableOrArrayLike, () => {}, thisArgument,)
-    |                                           ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.from()\`.
-"
-`;
-
-exports[`invalid(13): 'Array.from(iterableOrArrayLike, () =>…' > Output 1`] = `
-"
-  1 | Array.from(iterableOrArrayLike, () => {},)
 "
 `;
 
@@ -560,22 +541,41 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(14): 'Array.fromAsync(iterableOrArrayLike, …' > Code 1`] = `
+exports[`invalid(13): 'array.map(() => {}, (0, thisArgument)…' > Code 1`] = `
 "
-  1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument,)
-"
-`;
-
-exports[`invalid(14): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 1`] = `
-"
-> 1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument,)
-    |                                                ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.
+  1 | array.map(() => {}, (0, thisArgument),)
 "
 `;
 
-exports[`invalid(14): 'Array.fromAsync(iterableOrArrayLike, …' > Output 1`] = `
+exports[`invalid(13): 'array.map(() => {}, (0, thisArgument)…' > Error 1/1 1`] = `
 "
-  1 | Array.fromAsync(iterableOrArrayLike, () => {},)
+> 1 | array.map(() => {}, (0, thisArgument),)
+    |                      ^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
+"
+`;
+
+exports[`invalid(13): 'array.map(() => {}, (0, thisArgument)…' > Output 1`] = `
+"
+  1 | array.map(() => {},)
+"
+`;
+
+exports[`invalid(14): 'Array.from(iterableOrArrayLike, () =>…' > Code 1`] = `
+"
+  1 | Array.from(iterableOrArrayLike, () => {}, thisArgument,)
+"
+`;
+
+exports[`invalid(14): 'Array.from(iterableOrArrayLike, () =>…' > Error 1/1 1`] = `
+"
+> 1 | Array.from(iterableOrArrayLike, () => {}, thisArgument,)
+    |                                           ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.from()\`.
+"
+`;
+
+exports[`invalid(14): 'Array.from(iterableOrArrayLike, () =>…' > Output 1`] = `
+"
+  1 | Array.from(iterableOrArrayLike, () => {},)
 "
 `;
 
@@ -621,37 +621,22 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(15): 'array.map(() => {}, thisArgumentHasSi…' > Code 1`] = `
+exports[`invalid(15): 'Array.fromAsync(iterableOrArrayLike, …' > Code 1`] = `
 "
-  1 | array.map(() => {}, thisArgumentHasSideEffect())
-"
-`;
-
-exports[`invalid(15): 'array.map(() => {}, thisArgumentHasSi…' > Error 1/1 1`] = `
-"
-> 1 | array.map(() => {}, thisArgumentHasSideEffect())
-    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Remove this argument.
-  1 | array.map(() => {})
+  1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument,)
 "
 `;
 
-exports[`invalid(16): 'Array.from(iterableOrArrayLike, () =>…' > Code 1`] = `
+exports[`invalid(15): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 1`] = `
 "
-  1 | Array.from(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
+> 1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgument,)
+    |                                                ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.
 "
 `;
 
-exports[`invalid(16): 'Array.from(iterableOrArrayLike, () =>…' > Error 1/1 1`] = `
+exports[`invalid(15): 'Array.fromAsync(iterableOrArrayLike, …' > Output 1`] = `
 "
-> 1 | Array.from(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
-    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.from()\`.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Remove this argument.
-  1 | Array.from(iterableOrArrayLike, () => {})
+  1 | Array.fromAsync(iterableOrArrayLike, () => {},)
 "
 `;
 
@@ -676,20 +661,20 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
-exports[`invalid(17): 'Array.fromAsync(iterableOrArrayLike, …' > Code 1`] = `
+exports[`invalid(16): 'array.map(() => {}, thisArgumentHasSi…' > Code 1`] = `
 "
-  1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
+  1 | array.map(() => {}, thisArgumentHasSideEffect())
 "
 `;
 
-exports[`invalid(17): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 1`] = `
+exports[`invalid(16): 'array.map(() => {}, thisArgumentHasSi…' > Error 1/1 1`] = `
 "
-> 1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
-    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.
+> 1 | array.map(() => {}, thisArgumentHasSideEffect())
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Remove this argument.
-  1 | Array.fromAsync(iterableOrArrayLike, () => {})
+  1 | array.map(() => {})
 "
 `;
 
@@ -714,6 +699,23 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
+exports[`invalid(17): 'array?.map(() => {}, thisArgumentHasS…' > Code 1`] = `
+"
+  1 | array?.map(() => {}, thisArgumentHasSideEffect())
+"
+`;
+
+exports[`invalid(17): 'array?.map(() => {}, thisArgumentHasS…' > Error 1/1 1`] = `
+"
+> 1 | array?.map(() => {}, thisArgumentHasSideEffect())
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array#map()\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Remove this argument.
+  1 | array?.map(() => {})
+"
+`;
+
 exports[`invalid(18): 'Array.from(iterableOrArrayLike, (( 0,…' > Code 1`] = `
 "
   1 | Array.from(iterableOrArrayLike, (( 0, callback )), (( thisArgument )),)
@@ -735,13 +737,47 @@ Suggestion 2/2: Use a bound function.
 "
 `;
 
+exports[`invalid(18): 'Array.from(iterableOrArrayLike, () =>…' > Code 1`] = `
+"
+  1 | Array.from(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
+"
+`;
+
+exports[`invalid(18): 'Array.from(iterableOrArrayLike, () =>…' > Error 1/1 1`] = `
+"
+> 1 | Array.from(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
+    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.from()\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Remove this argument.
+  1 | Array.from(iterableOrArrayLike, () => {})
+"
+`;
+
 exports[`invalid(19): 'Array.fromAsync(iterableOrArrayLike, …' > Code 1`] = `
+"
+  1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
+"
+`;
+
+exports[`invalid(19): 'Array.fromAsync(iterableOrArrayLike, …' > Code 2`] = `
 "
   1 | Array.fromAsync(iterableOrArrayLike, (( 0, callback )), (( thisArgument )),)
 "
 `;
 
 exports[`invalid(19): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 1`] = `
+"
+> 1 | Array.fromAsync(iterableOrArrayLike, () => {}, thisArgumentHasSideEffect())
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Remove this argument.
+  1 | Array.fromAsync(iterableOrArrayLike, () => {})
+"
+`;
+
+exports[`invalid(19): 'Array.fromAsync(iterableOrArrayLike, …' > Error 1/1 2`] = `
 "
 > 1 | Array.fromAsync(iterableOrArrayLike, (( 0, callback )), (( thisArgument )),)
     |                                                            ^^^^^^^^^^^^ Do not use the \`this\` argument in \`Array.fromAsync()\`.

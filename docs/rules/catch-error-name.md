@@ -1,6 +1,8 @@
-# Enforce a specific parameter name in catch clauses
+# catch-error-name
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Enforce a specific parameter name in catch clauses.
+
+💼🚫 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config). This rule is _disabled_ in the ☑️ `unopinionated` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -21,54 +23,52 @@ The following names are ignored:
 - Descriptive names, for example, `fsError` or `authError`.
 - Names matching [`options.ignore`](#ignore).
 
-## Fail
+## Examples
 
 ```js
+// ❌
 try {} catch (badName) {}
-```
 
-```js
-// `_` is not allowed if it's used
-try {} catch (_) {
-	console.log(_);
-}
-```
-
-```js
-promise.catch(badName => {});
-```
-
-```js
-promise.then(undefined, badName => {});
-```
-
-## Pass
-
-```js
+// ✅
 try {} catch (error) {}
 ```
 
 ```js
+// ❌
+promise.catch(badName => {});
+
+// ✅
 promise.catch(error => {});
 ```
 
 ```js
+// ❌
+promise.then(undefined, badName => {});
+
+// ✅
 promise.then(undefined, error => {});
 ```
 
 ```js
-// `_` is allowed when it's not used
+// ❌
+try {} catch (_) {
+	console.log(_);
+}
+
+// ✅
 try {} catch (_) {
 	console.log(foo);
 }
 ```
 
 ```js
+// ✅
 // Descriptive name is allowed
 try {} catch (fsError) {}
 ```
 
 ```js
+// ✅
 // `error_` is allowed because of shadowed variables
 try {} catch (error_) {
 	const error = new Error('🦄');

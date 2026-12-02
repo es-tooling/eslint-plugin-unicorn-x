@@ -1,6 +1,8 @@
-# Prefer `import.meta.{dirname,filename}` over legacy techniques for getting file paths
+# prefer-import-meta-properties
 
-🚫 This rule is _disabled_ in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Prefer `import.meta.{dirname,filename}` over legacy techniques for getting file paths.
+
+🚫 This rule is _disabled_ in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -18,7 +20,7 @@ This rule replaces legacy patterns with `import.meta.{dirname,filename}`.
 
 ```js
 import path from 'node:path';
-import {fileURLToPath} from "node:url";
+import {fileURLToPath} from 'node:url';
 
 // ❌
 const filename = fileURLToPath(import.meta.url);

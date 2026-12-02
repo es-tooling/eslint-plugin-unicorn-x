@@ -1,4 +1,5 @@
 import packageJson from '../../package.json' with {type: 'json'};
+import getDocumentationUrl from './get-documentation-url.js';
 
 const repoUrl = 'https://github.com/es-tooling/eslint-plugin-unicorn-x';
 
@@ -6,7 +7,7 @@ const repoUrl = 'https://github.com/es-tooling/eslint-plugin-unicorn-x';
 export default function createDeprecatedRules(rules) {
 	return Object.fromEntries(
 		Object.entries(rules).map(([ruleId, deprecatedInfo]) => {
-			const url = `${repoUrl}/blob/v${packageJson.version}/docs/deprecated-rules.md#${ruleId}`;
+			const url = `${repoUrl}/blob/v${packageJson.version}/docs/deleted-and-deprecated-rules.md#${ruleId}`;
 			return [
 				ruleId,
 				{
@@ -19,7 +20,14 @@ export default function createDeprecatedRules(rules) {
 						deprecated: {
 							message: deprecatedInfo.message,
 							url,
-							replacedBy: deprecatedInfo.replacedBy,
+							replacedBy: deprecatedInfo.replacedBy.map(
+								(replacementRuleId) => ({
+									rule: {
+										name: replacementRuleId,
+										url: getDocumentationUrl(replacementRuleId),
+									},
+								}),
+							),
 						},
 					},
 				},

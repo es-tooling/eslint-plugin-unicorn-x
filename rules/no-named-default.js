@@ -9,14 +9,15 @@ const messages = {
 const isValueImport = (node) => !node.importKind || node.importKind === 'value';
 const isValueExport = (node) => !node.exportKind || node.exportKind === 'value';
 
-const fixImportSpecifier = (importSpecifier, {sourceCode}) =>
+const fixImportSpecifier = (importSpecifier, context) =>
 	function* (fixer) {
+		const {sourceCode} = context;
 		const declaration = importSpecifier.parent;
 
 		yield* removeSpecifier(
 			importSpecifier,
 			fixer,
-			sourceCode,
+			context,
 			/* keepDeclaration */ true,
 		);
 
@@ -56,18 +57,18 @@ const fixImportSpecifier = (importSpecifier, {sourceCode}) =>
 		);
 	};
 
-const fixExportSpecifier = (exportSpecifier, {sourceCode}) =>
+const fixExportSpecifier = (exportSpecifier, context) =>
 	function* (fixer) {
 		const declaration = exportSpecifier.parent;
-		yield* removeSpecifier(exportSpecifier, fixer, sourceCode);
+		yield* removeSpecifier(exportSpecifier, fixer, context);
 
-		const text = `export default ${sourceCode.getText(exportSpecifier.local)};`;
+		const text = `export default ${context.sourceCode.getText(exportSpecifier.local)};`;
 		yield fixer.insertTextBefore(declaration, `${text}\n`);
 	};
 
 /** @param {import('eslint').Rule.RuleContext} context */
-const create = (context) => ({
-	ImportSpecifier(specifier) {
+const create = (context) => {
+	context.on('ImportSpecifier', (specifier) => {
 		if (
 			!(
 				isValueImport(specifier) &&
@@ -84,8 +85,9 @@ const create = (context) => ({
 			data: {type: 'import'},
 			fix: fixImportSpecifier(specifier, context),
 		};
-	},
-	ExportSpecifier(specifier) {
+	});
+
+	context.on('ExportSpecifier', (specifier) => {
 		if (
 			!(
 				isValueExport(specifier) &&
@@ -103,8 +105,8 @@ const create = (context) => ({
 			data: {type: 'export'},
 			fix: fixExportSpecifier(specifier, context),
 		};
-	},
-});
+	});
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {
@@ -113,7 +115,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Disallow named usage of default import and export.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		messages,

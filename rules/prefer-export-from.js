@@ -32,13 +32,13 @@ const isTypeExport = (specifier) =>
 const isTypeImport = (specifier) =>
 	specifier.importKind === 'type' || specifier.parent.importKind === 'type';
 
-function* removeImportOrExport(node, fixer, sourceCode) {
+function* removeImportOrExport(node, fixer, context) {
 	switch (node.type) {
 		case 'ImportSpecifier':
 		case 'ExportSpecifier':
 		case 'ImportDefaultSpecifier':
 		case 'ImportNamespaceSpecifier': {
-			yield* removeSpecifier(node, fixer, sourceCode);
+			yield* removeSpecifier(node, fixer, context);
 			return;
 		}
 
@@ -52,7 +52,8 @@ function* removeImportOrExport(node, fixer, sourceCode) {
 	}
 }
 
-function getSourceAndAssertionsText(declaration, sourceCode) {
+function getSourceAndAssertionsText(declaration, context) {
+	const {sourceCode} = context;
 	const keywordFromToken = sourceCode.getTokenBefore(
 		declaration.source,
 		(token) => token.type === 'Identifier' && token.value === 'from',
@@ -63,7 +64,7 @@ function getSourceAndAssertionsText(declaration, sourceCode) {
 }
 
 function getFixFunction({
-	sourceCode,
+	context,
 	imported,
 	exported,
 	exportDeclarations,
@@ -79,13 +80,13 @@ function getFixFunction({
 		// If a type export declaration already exists, reuse it, else use a value export declaration with an inline type specifier.
 		exportDeclaration = exportDeclarations.find(
 			({source, exportKind}) =>
-				source.value === sourceValue && exportKind === 'type',
+				exportKind === 'type' && source.value === sourceValue,
 		);
 	}
 
 	exportDeclaration ||= exportDeclarations.find(
 		({source, exportKind}) =>
-			source.value === sourceValue && exportKind !== 'type',
+			exportKind !== 'type' && source.value === sourceValue,
 	);
 
 	/** @param {import('eslint').Rule.RuleFixer} fixer */
@@ -93,7 +94,7 @@ function getFixFunction({
 		if (imported.name === NAMESPACE_SPECIFIER_NAME) {
 			yield fixer.insertTextAfter(
 				program,
-				`\nexport * as ${exported.text} ${getSourceAndAssertionsText(importDeclaration, sourceCode)}`,
+				`\nexport ${shouldExportAsType ? 'type ' : ''}* as ${exported.text} ${getSourceAndAssertionsText(importDeclaration, context)}`,
 			);
 		} else {
 			let specifierText =
@@ -101,7 +102,7 @@ function getFixFunction({
 					? exported.text
 					: `${imported.text} as ${exported.text}`;
 
-			// Add an inline type specifier if the value is a type and the export deceleration is a value deceleration
+			// Add an inline type specifier if the value is a type and the export declaration is a value declaration
 			if (
 				shouldExportAsType &&
 				(!exportDeclaration || exportDeclaration.exportKind !== 'type')
@@ -116,7 +117,7 @@ function getFixFunction({
 				if (lastSpecifier) {
 					yield fixer.insertTextAfter(lastSpecifier, `, ${specifierText}`);
 				} else {
-					const openingBraceToken = sourceCode.getFirstToken(
+					const openingBraceToken = context.sourceCode.getFirstToken(
 						exportDeclaration,
 						isOpeningBraceToken,
 					);
@@ -125,16 +126,18 @@ function getFixFunction({
 			} else {
 				yield fixer.insertTextAfter(
 					program,
-					`\nexport {${specifierText}} ${getSourceAndAssertionsText(importDeclaration, sourceCode)}`,
+					`\nexport {${specifierText}} ${getSourceAndAssertionsText(importDeclaration, context)}`,
 				);
 			}
 		}
 
-		if (imported.variable.references.length === 1) {
-			yield* removeImportOrExport(imported.node, fixer, sourceCode);
+		const importHasSideEffects =
+			exported.isTypeExport && !imported.isTypeImport;
+		if (imported.variable.references.length === 1 && !importHasSideEffects) {
+			yield* removeImportOrExport(imported.node, fixer, context);
 		}
 
-		yield* removeImportOrExport(exported.node, fixer, sourceCode);
+		yield* removeImportOrExport(exported.node, fixer, context);
 	};
 }
 
@@ -277,6 +280,7 @@ const schema = [
 		properties: {
 			ignoreUsedVariables: {
 				type: 'boolean',
+				description: 'Whether to ignore variables that are used in the module.',
 			},
 		},
 	},
@@ -285,98 +289,95 @@ const schema = [
 /** @param {import('eslint').Rule.RuleContext} context */
 function create(context) {
 	const {sourceCode} = context;
-	const {ignoreUsedVariables} = {
-		ignoreUsedVariables: false,
-		...context.options[0],
-	};
+	const {ignoreUsedVariables} = context.options[0];
 	const importDeclarations = new Set();
 	const exportDeclarations = [];
 
-	return {
-		ImportDeclaration(node) {
-			if (node.specifiers.length > 0) {
-				importDeclarations.add(node);
+	context.on('ImportDeclaration', (node) => {
+		if (node.specifiers.length > 0) {
+			importDeclarations.add(node);
+		}
+	});
+
+	// `ExportAllDeclaration` and `ExportDefaultDeclaration` can't be reused
+	context.on('ExportNamedDeclaration', (node) => {
+		if (isStringLiteral(node.source)) {
+			exportDeclarations.push(node);
+		}
+	});
+
+	context.on('Program:exit', function* (program) {
+		for (const importDeclaration of importDeclarations) {
+			let variables = sourceCode.getDeclaredVariables(importDeclaration);
+
+			if (
+				variables.some(
+					(variable) =>
+						variable.defs.length !== 1 ||
+						variable.defs[0].parent !== importDeclaration,
+				)
+			) {
+				continue;
 			}
-		},
-		// `ExportAllDeclaration` and `ExportDefaultDeclaration` can't be reused
-		ExportNamedDeclaration(node) {
-			if (isStringLiteral(node.source)) {
-				exportDeclarations.push(node);
+
+			variables = variables.map((variable) => {
+				const imported = getImported(variable, sourceCode);
+				const exports = getExports(imported, sourceCode);
+
+				return {
+					variable,
+					imported,
+					exports,
+				};
+			});
+
+			if (
+				ignoreUsedVariables &&
+				variables.some(
+					({variable, exports}) =>
+						variable.references.length !== exports.length,
+				)
+			) {
+				continue;
 			}
-		},
-		*'Program:exit'(program) {
-			for (const importDeclaration of importDeclarations) {
-				let variables = sourceCode.getDeclaredVariables(importDeclaration);
 
-				if (
-					variables.some(
-						(variable) =>
-							variable.defs.length !== 1 ||
-							variable.defs[0].parent !== importDeclaration,
-					)
-				) {
-					continue;
-				}
+			const shouldUseSuggestion =
+				ignoreUsedVariables &&
+				variables.some(({variable}) => variable.references.length === 0);
 
-				variables = variables.map((variable) => {
-					const imported = getImported(variable, sourceCode);
-					const exports = getExports(imported, sourceCode);
-
-					return {
-						variable,
-						imported,
-						exports,
+			for (const {imported, exports} of variables) {
+				for (const exported of exports) {
+					const problem = {
+						node: exported.node,
+						messageId: MESSAGE_ID_ERROR,
+						data: {
+							exported: exported.text,
+						},
 					};
-				});
+					const fix = getFixFunction({
+						context,
+						imported,
+						exported,
+						exportDeclarations,
+						program,
+					});
 
-				if (
-					ignoreUsedVariables &&
-					variables.some(
-						({variable, exports}) =>
-							variable.references.length !== exports.length,
-					)
-				) {
-					continue;
-				}
-
-				const shouldUseSuggestion =
-					ignoreUsedVariables &&
-					variables.some(({variable}) => variable.references.length === 0);
-
-				for (const {imported, exports} of variables) {
-					for (const exported of exports) {
-						const problem = {
-							node: exported.node,
-							messageId: MESSAGE_ID_ERROR,
-							data: {
-								exported: exported.text,
+					if (shouldUseSuggestion) {
+						problem.suggest = [
+							{
+								messageId: MESSAGE_ID_SUGGESTION,
+								fix,
 							},
-						};
-						const fix = getFixFunction({
-							sourceCode,
-							imported,
-							exported,
-							exportDeclarations,
-							program,
-						});
-
-						if (shouldUseSuggestion) {
-							problem.suggest = [
-								{
-									messageId: MESSAGE_ID_SUGGESTION,
-									fix,
-								},
-							];
-						} else {
-							problem.fix = fix;
-						}
-
-						yield problem;
+						];
+					} else {
+						problem.fix = fix;
 					}
+
+					yield problem;
 				}
 			}
-		},
-	};
+		}
+	});
 }
 
 /** @type {import('eslint').Rule.RuleModule} */

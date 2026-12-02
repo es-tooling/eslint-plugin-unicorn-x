@@ -1169,6 +1169,27 @@ exports[`invalid(17): 'function a() {\\n\\tfoo.push(1);\\n\\tfoo…' > Output 1`
 "
 `;
 
+exports[`invalid(17): 'importScripts?.("foo.js");\\nimportScr…' > Code 1`] = `
+"
+  1 | importScripts?.("foo.js");
+  2 | importScripts("bar.js");
+"
+`;
+
+exports[`invalid(17): 'importScripts?.("foo.js");\\nimportScr…' > Error 1/1 1`] = `
+"
+  1 | importScripts?.("foo.js");
+> 2 | importScripts("bar.js");
+    | ^^^^^^^^^^^^^ Do not call \`importScripts()\` multiple times.
+"
+`;
+
+exports[`invalid(17): 'importScripts?.("foo.js");\\nimportScr…' > Output 1`] = `
+"
+  1 | importScripts?.("foo.js", "bar.js");
+"
+`;
+
 exports[`invalid(17): 'switch (a) {\\n\\tdefault:\\n\\t\\tfoo.cla…' > Code 1`] = `
 "
   1 | switch (a) {
@@ -1249,6 +1270,27 @@ exports[`invalid(18): 'function _() {\\n\\tfoo.classList.add(a…' > Output 1`] 
 "
 `;
 
+exports[`invalid(18): 'importScripts("foo.js");\\nimportScrip…' > Code 1`] = `
+"
+  1 | importScripts("foo.js");
+  2 | importScripts?.("bar.js");
+"
+`;
+
+exports[`invalid(18): 'importScripts("foo.js");\\nimportScrip…' > Error 1/1 1`] = `
+"
+  1 | importScripts("foo.js");
+> 2 | importScripts?.("bar.js");
+    | ^^^^^^^^^^^^^ Do not call \`importScripts()\` multiple times.
+"
+`;
+
+exports[`invalid(18): 'importScripts("foo.js");\\nimportScrip…' > Output 1`] = `
+"
+  1 | importScripts("foo.js", "bar.js");;
+"
+`;
+
 exports[`invalid(19): 'foo.bar.push(1);\\n(foo)[\\'bar\\'].push…' > Code 1`] = `
 "
   1 | foo.bar.push(1);
@@ -1290,6 +1332,27 @@ exports[`invalid(19): 'foo.classList.add(a)\\nfoo.classList.a…' > Error 1/1 1`
 exports[`invalid(19): 'foo.classList.add(a)\\nfoo.classList.a…' > Output 1`] = `
 "
   1 | foo.classList.add(a, b);[foo].forEach(bar)
+"
+`;
+
+exports[`invalid(19): 'importScripts?.("foo.js");\\nimportScr…' > Code 1`] = `
+"
+  1 | importScripts?.("foo.js");
+  2 | importScripts?.("bar.js");
+"
+`;
+
+exports[`invalid(19): 'importScripts?.("foo.js");\\nimportScr…' > Error 1/1 1`] = `
+"
+  1 | importScripts?.("foo.js");
+> 2 | importScripts?.("bar.js");
+    | ^^^^^^^^^^^^^ Do not call \`importScripts()\` multiple times.
+"
+`;
+
+exports[`invalid(19): 'importScripts?.("foo.js");\\nimportScr…' > Output 1`] = `
+"
+  1 | importScripts?.("foo.js", "bar.js");
 "
 `;
 
@@ -1406,5 +1469,194 @@ exports[`invalid(21): 'foo.bar.push(1);\\nfoo.bar.push(2);\\nf…' > Output 1`] 
   1 | foo.bar.push(1, 2);
   2 | foo.push(1, 2);
   3 | bar.foo.push(1, 2);
+"
+`;
+
+exports[`invalid(21): 'foo?.classList.add("foo");\\nfoo.class…' > Code 1`] = `
+"
+  1 | foo?.classList.add("foo");
+  2 | foo.classList.add("bar");
+"
+`;
+
+exports[`invalid(21): 'foo?.classList.add("foo");\\nfoo.class…' > Error 1/1 1`] = `
+"
+  1 | foo?.classList.add("foo");
+> 2 | foo.classList.add("bar");
+    |               ^^^ Do not call \`Element#classList.add()\` multiple times.
+"
+`;
+
+exports[`invalid(21): 'foo?.classList.add("foo");\\nfoo.class…' > Output 1`] = `
+"
+  1 | foo?.classList.add("foo", "bar");
+"
+`;
+
+exports[`invalid(22): 'foo.classList.add("foo");\\nfoo?.class…' > Code 1`] = `
+"
+  1 | foo.classList.add("foo");
+  2 | foo?.classList.add("bar");
+"
+`;
+
+exports[`invalid(22): 'foo.classList.add("foo");\\nfoo?.class…' > Error 1/1 1`] = `
+"
+  1 | foo.classList.add("foo");
+> 2 | foo?.classList.add("bar");
+    |                ^^^ Do not call \`Element#classList.add()\` multiple times.
+"
+`;
+
+exports[`invalid(22): 'foo.classList.add("foo");\\nfoo?.class…' > Output 1`] = `
+"
+  1 | foo.classList.add("foo", "bar");;
+"
+`;
+
+exports[`invalid(22): 'foo.push(1);\\nfoo?.push(2);' > Code 1`] = `
+"
+  1 | foo.push(1);
+  2 | foo?.push(2);
+"
+`;
+
+exports[`invalid(22): 'foo.push(1);\\nfoo?.push(2);' > Error 1/1 1`] = `
+"
+  1 | foo.push(1);
+> 2 | foo?.push(2);
+    |      ^^^^ Do not call \`Array#push()\` multiple times.
+"
+`;
+
+exports[`invalid(22): 'foo.push(1);\\nfoo?.push(2);' > Output 1`] = `
+"
+  1 | foo.push(1, 2);;
+"
+`;
+
+exports[`invalid(23): 'foo?.classList.add("foo");\\nfoo?.clas…' > Code 1`] = `
+"
+  1 | foo?.classList.add("foo");
+  2 | foo?.classList.add("bar");
+"
+`;
+
+exports[`invalid(23): 'foo?.classList.add("foo");\\nfoo?.clas…' > Error 1/1 1`] = `
+"
+  1 | foo?.classList.add("foo");
+> 2 | foo?.classList.add("bar");
+    |                ^^^ Do not call \`Element#classList.add()\` multiple times.
+"
+`;
+
+exports[`invalid(23): 'foo?.classList.add("foo");\\nfoo?.clas…' > Output 1`] = `
+"
+  1 | foo?.classList.add("foo", "bar");
+"
+`;
+
+exports[`invalid(23): 'foo?.push(1);\\nfoo.push(2);' > Code 1`] = `
+"
+  1 | foo?.push(1);
+  2 | foo.push(2);
+"
+`;
+
+exports[`invalid(23): 'foo?.push(1);\\nfoo.push(2);' > Error 1/1 1`] = `
+"
+  1 | foo?.push(1);
+> 2 | foo.push(2);
+    |     ^^^^ Do not call \`Array#push()\` multiple times.
+"
+`;
+
+exports[`invalid(23): 'foo?.push(1);\\nfoo.push(2);' > Output 1`] = `
+"
+  1 | foo?.push(1, 2);
+"
+`;
+
+exports[`invalid(24): 'foo?.push(1);\\nfoo?.push(2);' > Code 1`] = `
+"
+  1 | foo?.push(1);
+  2 | foo?.push(2);
+"
+`;
+
+exports[`invalid(24): 'foo?.push(1);\\nfoo?.push(2);' > Error 1/1 1`] = `
+"
+  1 | foo?.push(1);
+> 2 | foo?.push(2);
+    |      ^^^^ Do not call \`Array#push()\` multiple times.
+"
+`;
+
+exports[`invalid(24): 'foo?.push(1);\\nfoo?.push(2);' > Output 1`] = `
+"
+  1 | foo?.push(1, 2);
+"
+`;
+
+exports[`invalid(25): 'foo?.bar.push(1);\\nfoo?.bar.push(2);' > Code 1`] = `
+"
+  1 | foo?.bar.push(1);
+  2 | foo?.bar.push(2);
+"
+`;
+
+exports[`invalid(25): 'foo?.bar.push(1);\\nfoo?.bar.push(2);' > Error 1/1 1`] = `
+"
+  1 | foo?.bar.push(1);
+> 2 | foo?.bar.push(2);
+    |          ^^^^ Do not call \`Array#push()\` multiple times.
+"
+`;
+
+exports[`invalid(25): 'foo?.bar.push(1);\\nfoo?.bar.push(2);' > Output 1`] = `
+"
+  1 | foo?.bar.push(1, 2);
+"
+`;
+
+exports[`invalid(26): '(foo as any[]).push(1);\\n(foo as any[…' > Code 1`] = `
+"
+  1 | (foo as any[]).push(1);
+  2 | (foo as any[]).push(2);
+"
+`;
+
+exports[`invalid(26): '(foo as any[]).push(1);\\n(foo as any[…' > Error 1/1 1`] = `
+"
+  1 | (foo as any[]).push(1);
+> 2 | (foo as any[]).push(2);
+    |                ^^^^ Do not call \`Array#push()\` multiple times.
+"
+`;
+
+exports[`invalid(26): '(foo as any[]).push(1);\\n(foo as any[…' > Output 1`] = `
+"
+  1 | (foo as any[]).push(1, 2);
+"
+`;
+
+exports[`invalid(27): 'foo!.push(1);\\nfoo!.push(2);' > Code 1`] = `
+"
+  1 | foo!.push(1);
+  2 | foo!.push(2);
+"
+`;
+
+exports[`invalid(27): 'foo!.push(1);\\nfoo!.push(2);' > Error 1/1 1`] = `
+"
+  1 | foo!.push(1);
+> 2 | foo!.push(2);
+    |      ^^^^ Do not call \`Array#push()\` multiple times.
+"
+`;
+
+exports[`invalid(27): 'foo!.push(1);\\nfoo!.push(2);' > Output 1`] = `
+"
+  1 | foo!.push(1, 2);
 "
 `;

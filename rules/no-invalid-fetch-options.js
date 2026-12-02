@@ -40,7 +40,7 @@ function checkFetchOptions(context, node) {
 	const methodProperty = properties.findLast((property) =>
 		isObjectPropertyWithName(property, 'method'),
 	);
-	// If `method` is omitted but there is an `SpreadElement`, we just ignore the case
+	// If `method` is omitted but there is a `SpreadElement`, we just ignore the case
 	if (!methodProperty) {
 		if (properties.some((node) => node.type === 'SpreadElement')) {
 			return;
@@ -111,7 +111,7 @@ const config = {
 		type: 'problem',
 		docs: {
 			description: 'Disallow invalid options in `fetch()` and `new Request()`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		messages,
 	},

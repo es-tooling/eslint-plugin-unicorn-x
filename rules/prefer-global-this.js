@@ -1,3 +1,5 @@
+import {isStringLiteral} from './ast/index.js';
+
 const MESSAGE_ID_ERROR = 'prefer-global-this/error';
 const messages = {
 	[MESSAGE_ID_ERROR]: 'Prefer `{{replacement}}` over `{{value}}`.',
@@ -33,7 +35,7 @@ Some constructors are occasionally related to window (like Element !== iframe.co
 
 Please use these criteria to decide whether an API should be added here. Context: https://github.com/sindresorhus/eslint-plugin-unicorn/pull/2410#discussion_r1695312427
 */
-const windowSpecificAPIs = new Set([
+const windowSpecificApis = new Set([
 	// Properties and methods
 	// https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-window-object
 	'name',
@@ -58,6 +60,7 @@ const windowSpecificAPIs = new Set([
 	'open',
 	'originAgentCluster',
 	'postMessage',
+	'navigation',
 
 	// Events commonly associated with "window"
 	...[...windowSpecificEvents].map((event) => `on${event}`),
@@ -98,7 +101,7 @@ const windowSpecificAPIs = new Set([
 	'devicePixelRatio',
 ]);
 
-const webWorkerSpecificAPIs = new Set([
+const webWorkerSpecificApis = new Set([
 	// https://html.spec.whatwg.org/multipage/workers.html#the-workerglobalscope-common-interface
 	'addEventListener',
 	'removeEventListener',
@@ -120,13 +123,28 @@ const webWorkerSpecificAPIs = new Set([
 	'onconnect',
 ]);
 
+const environmentSpecificApisByGlobalIdentifier = new Map([
+	['window', windowSpecificApis],
+	['self', webWorkerSpecificApis],
+]);
+
+function getStaticPropertyName(node) {
+	if (isStringLiteral(node)) {
+		return node.value;
+	}
+
+	if (node.type === 'TemplateLiteral' && node.expressions.length === 0) {
+		return node.quasis[0].value.cooked;
+	}
+}
+
 /**
 Check if the node is a window-specific API.
 
 @param {import('estree').MemberExpression} node
 @returns {boolean}
 */
-const isWindowSpecificAPI = (node) => {
+const isWindowSpecificApi = (node) => {
 	if (node.type !== 'MemberExpression') {
 		return false;
 	}
@@ -135,7 +153,7 @@ const isWindowSpecificAPI = (node) => {
 		return false;
 	}
 
-	if (windowSpecificAPIs.has(node.property.name)) {
+	if (windowSpecificApis.has(node.property.name)) {
 		if (
 			['addEventListener', 'removeEventListener', 'dispatchEvent'].includes(
 				node.property.name,
@@ -170,20 +188,51 @@ function isComputedMemberExpressionObject(identifier) {
 }
 
 /**
+Check if the identifier is used in an existence check for a known environment-specific API.
+
+@param {import('estree').Identifier} identifier
+@returns {boolean}
+*/
+function isKnownSpecificApiExistenceCheck(identifier) {
+	const specificApis = environmentSpecificApisByGlobalIdentifier.get(
+		identifier.name,
+	);
+	if (!specificApis) {
+		return false;
+	}
+
+	const {parent} = identifier;
+	if (
+		parent.type !== 'BinaryExpression' ||
+		parent.operator !== 'in' ||
+		parent.right !== identifier
+	) {
+		return false;
+	}
+
+	const propertyName = getStaticPropertyName(parent.left);
+	if (typeof propertyName !== 'string') {
+		return false;
+	}
+
+	return specificApis.has(propertyName);
+}
+
+/**
 Check if the node is a web worker specific API.
 
 @param {import('estree').MemberExpression} node
 @returns {boolean}
 */
-const isWebWorkerSpecificAPI = (node) =>
+const isWebWorkerSpecificApi = (node) =>
 	node.type === 'MemberExpression' &&
 	node.object.name === 'self' &&
 	node.property.type === 'Identifier' &&
-	webWorkerSpecificAPIs.has(node.property.name);
+	webWorkerSpecificApis.has(node.property.name);
 
 /** @param {import('eslint').Rule.RuleContext} context */
-const create = (context) => ({
-	*Program(program) {
+const create = (context) => {
+	context.on('Program', function* (program) {
 		const scope = context.sourceCode.getScope(program);
 
 		const references = [
@@ -200,8 +249,9 @@ const create = (context) => ({
 		for (const {identifier} of references) {
 			if (
 				isComputedMemberExpressionObject(identifier) ||
-				isWindowSpecificAPI(identifier.parent) ||
-				isWebWorkerSpecificAPI(identifier.parent)
+				isKnownSpecificApiExistenceCheck(identifier) ||
+				isWindowSpecificApi(identifier.parent) ||
+				isWebWorkerSpecificApi(identifier.parent)
 			) {
 				continue;
 			}
@@ -223,8 +273,8 @@ const create = (context) => ({
 				fix: (fixer) => fixer.replaceText(identifier, replacement),
 			};
 		}
-	},
-});
+	});
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {
@@ -233,7 +283,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Prefer `globalThis` over `window`, `self`, and `global`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: false,

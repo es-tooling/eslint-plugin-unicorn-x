@@ -156,25 +156,6 @@ Suggestion 1/1: Use \`.at(…)\`.
 "
 `;
 
-exports[`invalid(1): 'array.slice(-1).pop()' > Code 1`] = `
-"
-  1 | array.slice(-1).pop()
-"
-`;
-
-exports[`invalid(1): 'array.slice(-1).pop()' > Error 1/1 1`] = `
-"
-> 1 | array.slice(-1).pop()
-    |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
-"
-`;
-
-exports[`invalid(1): 'array.slice(-1).pop()' > Output 1`] = `
-"
-  1 | array.at(-1)
-"
-`;
-
 exports[`invalid(1): 'array.slice(-9, -0o10)[0]' > Code 1`] = `
 "
   1 | array.slice(-9, -0o10)[0]
@@ -191,6 +172,44 @@ exports[`invalid(1): 'array.slice(-9, -0o10)[0]' > Error 1/1 1`] = `
 exports[`invalid(1): 'array.slice(-9, -0o10)[0]' > Output 1`] = `
 "
   1 | array.at(-9)
+"
+`;
+
+exports[`invalid(1): 'array?.[array.length - 1];' > Code 1`] = `
+"
+  1 | array?.[array.length - 1];
+"
+`;
+
+exports[`invalid(1): 'array?.[array.length - 1];' > Error 1/1 1`] = `
+"
+> 1 | array?.[array.length - 1];
+    |         ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(1): 'array?.[array.length - 1];' > Output 1`] = `
+"
+  1 | array?.at(-1);
+"
+`;
+
+exports[`invalid(1): 'array?.slice(-1)[0]' > Code 1`] = `
+"
+  1 | array?.slice(-1)[0]
+"
+`;
+
+exports[`invalid(1): 'array?.slice(-1)[0]' > Error 1/1 1`] = `
+"
+> 1 | array?.slice(-1)[0]
+    |        ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(1): 'array?.slice(-1)[0]' > Output 1`] = `
+"
+  1 | array?.at(-1)
 "
 `;
 
@@ -223,25 +242,6 @@ exports[`invalid(1): 'array[1]' > Output 1`] = `
 "
 `;
 
-exports[`invalid(1): 'array[array.length -1];' > Code 1`] = `
-"
-  1 | array[array.length -1];
-"
-`;
-
-exports[`invalid(1): 'array[array.length -1];' > Error 1/1 1`] = `
-"
-> 1 | array[array.length -1];
-    |       ^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
-"
-`;
-
-exports[`invalid(1): 'array[array.length -1];' > Output 1`] = `
-"
-  1 | array.at(-1);
-"
-`;
-
 exports[`invalid(1): 'lodash.last(array)' > Code 1`] = `
 "
   1 | lodash.last(array)
@@ -261,39 +261,39 @@ exports[`invalid(1): 'lodash.last(array)' > Output 1`] = `
 "
 `;
 
-exports[`invalid(1): 'string.charAt(string.length - 0o11);' > Code 1`] = `
+exports[`invalid(1): 'string?.charAt(string.length - 1);' > Code 1`] = `
 "
-  1 | string.charAt(string.length - 0o11);
+  1 | string?.charAt(string.length - 1);
 "
 `;
 
-exports[`invalid(1): 'string.charAt(string.length - 0o11);' > Error 1/1 1`] = `
+exports[`invalid(1): 'string?.charAt(string.length - 1);' > Error 1/1 1`] = `
 "
-> 1 | string.charAt(string.length - 0o11);
-    |               ^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+> 1 | string?.charAt(string.length - 1);
+    |                ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Use \`.at(…)\`.
-  1 | string.at(- 0o11);
+  1 | string?.at(- 1);
 "
 `;
 
-exports[`invalid(2): 'array.slice(-1.0).shift()' > Code 1`] = `
+exports[`invalid(2): 'array.slice(-1).pop()' > Code 1`] = `
 "
-  1 | array.slice(-1.0).shift()
+  1 | array.slice(-1).pop()
 "
 `;
 
-exports[`invalid(2): 'array.slice(-1.0).shift()' > Error 1/1 1`] = `
+exports[`invalid(2): 'array.slice(-1).pop()' > Error 1/1 1`] = `
 "
-> 1 | array.slice(-1.0).shift()
+> 1 | array.slice(-1).pop()
     |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(2): 'array.slice(-1.0).shift()' > Output 1`] = `
+exports[`invalid(2): 'array.slice(-1).pop()' > Output 1`] = `
 "
-  1 | array.at(-1.0)
+  1 | array.at(-1)
 "
 `;
 
@@ -362,39 +362,39 @@ exports[`invalid(2): 'array[5 + 9]' > Output 1`] = `
 "
 `;
 
-exports[`invalid(2): 'array[array.length - /* comment */ 1];' > Code 1`] = `
+exports[`invalid(2): 'array[array.length -1];' > Code 1`] = `
 "
-  1 | array[array.length - /* comment */ 1];
-"
-`;
-
-exports[`invalid(2): 'array[array.length - /* comment */ 1];' > Error 1/1 1`] = `
-"
-> 1 | array[array.length - /* comment */ 1];
-    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | array[array.length -1];
 "
 `;
 
-exports[`invalid(2): 'array[array.length - /* comment */ 1];' > Output 1`] = `
+exports[`invalid(2): 'array[array.length -1];' > Error 1/1 1`] = `
 "
-  1 | array.at(- /* comment */ 1);
-"
-`;
-
-exports[`invalid(2): 'some.string.charAt(some.string.length…' > Code 1`] = `
-"
-  1 | some.string.charAt(some.string.length - 1);
+> 1 | array[array.length -1];
+    |       ^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(2): 'some.string.charAt(some.string.length…' > Error 1/1 1`] = `
+exports[`invalid(2): 'array[array.length -1];' > Output 1`] = `
 "
-> 1 | some.string.charAt(some.string.length - 1);
-    |                    ^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+  1 | array.at(-1);
+"
+`;
+
+exports[`invalid(2): 'string.charAt(string.length - 0o11);' > Code 1`] = `
+"
+  1 | string.charAt(string.length - 0o11);
+"
+`;
+
+exports[`invalid(2): 'string.charAt(string.length - 0o11);' > Error 1/1 1`] = `
+"
+> 1 | string.charAt(string.length - 0o11);
+    |               ^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Use \`.at(…)\`.
-  1 | some.string.at(- 1);
+  1 | string.at(- 0o11);
 "
 `;
 
@@ -436,22 +436,22 @@ exports[`invalid(3): '_.last(new Array)' > Output 1`] = `
 "
 `;
 
-exports[`invalid(3): 'array.slice(-1)[(( 0 ))];' > Code 1`] = `
+exports[`invalid(3): 'array.slice(-1.0).shift()' > Code 1`] = `
 "
-  1 | array.slice(-1)[(( 0 ))];
+  1 | array.slice(-1.0).shift()
 "
 `;
 
-exports[`invalid(3): 'array.slice(-1)[(( 0 ))];' > Error 1/1 1`] = `
+exports[`invalid(3): 'array.slice(-1.0).shift()' > Error 1/1 1`] = `
 "
-> 1 | array.slice(-1)[(( 0 ))];
+> 1 | array.slice(-1.0).shift()
     |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(3): 'array.slice(-1)[(( 0 ))];' > Output 1`] = `
+exports[`invalid(3): 'array.slice(-1.0).shift()' > Output 1`] = `
 "
-  1 | array.at(-1);
+  1 | array.at(-1.0)
 "
 `;
 
@@ -474,22 +474,22 @@ exports[`invalid(3): 'array.slice(-9, -8).shift()' > Output 1`] = `
 "
 `;
 
-exports[`invalid(3): 'array[array.length - 1.];' > Code 1`] = `
+exports[`invalid(3): 'array[array.length - /* comment */ 1];' > Code 1`] = `
 "
-  1 | array[array.length - 1.];
-"
-`;
-
-exports[`invalid(3): 'array[array.length - 1.];' > Error 1/1 1`] = `
-"
-> 1 | array[array.length - 1.];
-    |       ^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | array[array.length - /* comment */ 1];
 "
 `;
 
-exports[`invalid(3): 'array[array.length - 1.];' > Output 1`] = `
+exports[`invalid(3): 'array[array.length - /* comment */ 1];' > Error 1/1 1`] = `
 "
-  1 | array.at(- 1.);
+> 1 | array[array.length - /* comment */ 1];
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(3): 'array[array.length - /* comment */ 1];' > Output 1`] = `
+"
+  1 | array.at(- /* comment */ 1);
 "
 `;
 
@@ -539,20 +539,20 @@ exports[`invalid(3): 'const offset = 5;array[offset + 9]' > Output 1`] = `
 "
 `;
 
-exports[`invalid(3): 'string.charAt((( string.length )) - 0…' > Code 1`] = `
+exports[`invalid(3): 'some.string.charAt(some.string.length…' > Code 1`] = `
 "
-  1 | string.charAt((( string.length )) - 0xFF);
+  1 | some.string.charAt(some.string.length - 1);
 "
 `;
 
-exports[`invalid(3): 'string.charAt((( string.length )) - 0…' > Error 1/1 1`] = `
+exports[`invalid(3): 'some.string.charAt(some.string.length…' > Error 1/1 1`] = `
 "
-> 1 | string.charAt((( string.length )) - 0xFF);
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+> 1 | some.string.charAt(some.string.length - 1);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Use \`.at(…)\`.
-  1 | string.at(- 0xFF);
+  1 | some.string.at(- 1);
 "
 `;
 
@@ -575,22 +575,22 @@ exports[`invalid(4): 'array.slice((( -9 )), (( -8 )), ).shi…' > Output 1`] = `
 "
 `;
 
-exports[`invalid(4): 'array.slice(-(( 1 )))[0];' > Code 1`] = `
+exports[`invalid(4): 'array.slice(-1)[(( 0 ))];' > Code 1`] = `
 "
-  1 | array.slice(-(( 1 )))[0];
+  1 | array.slice(-1)[(( 0 ))];
 "
 `;
 
-exports[`invalid(4): 'array.slice(-(( 1 )))[0];' > Error 1/1 1`] = `
+exports[`invalid(4): 'array.slice(-1)[(( 0 ))];' > Error 1/1 1`] = `
 "
-> 1 | array.slice(-(( 1 )))[0];
+> 1 | array.slice(-1)[(( 0 ))];
     |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(4): 'array.slice(-(( 1 )))[0];' > Output 1`] = `
+exports[`invalid(4): 'array.slice(-1)[(( 0 ))];' > Output 1`] = `
 "
-  1 | array.at(-(( 1 )));
+  1 | array.at(-1);
 "
 `;
 
@@ -611,22 +611,22 @@ Suggestion 1/1: Use \`.at(…)\`.
 "
 `;
 
-exports[`invalid(4): 'array[array.length - 0b1];' > Code 1`] = `
+exports[`invalid(4): 'array[array.length - 1.];' > Code 1`] = `
 "
-  1 | array[array.length - 0b1];
-"
-`;
-
-exports[`invalid(4): 'array[array.length - 0b1];' > Error 1/1 1`] = `
-"
-> 1 | array[array.length - 0b1];
-    |       ^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | array[array.length - 1.];
 "
 `;
 
-exports[`invalid(4): 'array[array.length - 0b1];' > Output 1`] = `
+exports[`invalid(4): 'array[array.length - 1.];' > Error 1/1 1`] = `
 "
-  1 | array.at(- 0b1);
+> 1 | array[array.length - 1.];
+    |       ^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(4): 'array[array.length - 1.];' > Output 1`] = `
+"
+  1 | array.at(- 1.);
 "
 `;
 
@@ -681,20 +681,20 @@ exports[`invalid(4): 'const foo = []\\n_.last([bar])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(4): 'string.charAt(string.length - (( 1 ))…' > Code 1`] = `
+exports[`invalid(4): 'string.charAt((( string.length )) - 0…' > Code 1`] = `
 "
-  1 | string.charAt(string.length - (( 1 )));
+  1 | string.charAt((( string.length )) - 0xFF);
 "
 `;
 
-exports[`invalid(4): 'string.charAt(string.length - (( 1 ))…' > Error 1/1 1`] = `
+exports[`invalid(4): 'string.charAt((( string.length )) - 0…' > Error 1/1 1`] = `
 "
-> 1 | string.charAt(string.length - (( 1 )));
-    |               ^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+> 1 | string.charAt((( string.length )) - 0xFF);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Use \`.at(…)\`.
-  1 | string.at(- (( 1 )));
+  1 | string.at(- 0xFF);
 "
 `;
 
@@ -734,41 +734,41 @@ exports[`invalid(5): '(( array.slice(-9, -8).shift ))()' > Output 1`] = `
 "
 `;
 
-exports[`invalid(5): 'array.slice((( -1 )))[0];' > Code 1`] = `
+exports[`invalid(5): 'array.slice(-(( 1 )))[0];' > Code 1`] = `
 "
-  1 | array.slice((( -1 )))[0];
+  1 | array.slice(-(( 1 )))[0];
 "
 `;
 
-exports[`invalid(5): 'array.slice((( -1 )))[0];' > Error 1/1 1`] = `
+exports[`invalid(5): 'array.slice(-(( 1 )))[0];' > Error 1/1 1`] = `
 "
-> 1 | array.slice((( -1 )))[0];
+> 1 | array.slice(-(( 1 )))[0];
     |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(5): 'array.slice((( -1 )))[0];' > Output 1`] = `
+exports[`invalid(5): 'array.slice(-(( 1 )))[0];' > Output 1`] = `
 "
-  1 | array.at((( -1 )));
-"
-`;
-
-exports[`invalid(5): 'array[array.length - 9];' > Code 1`] = `
-"
-  1 | array[array.length - 9];
+  1 | array.at(-(( 1 )));
 "
 `;
 
-exports[`invalid(5): 'array[array.length - 9];' > Error 1/1 1`] = `
+exports[`invalid(5): 'array[array.length - 0b1];' > Code 1`] = `
 "
-> 1 | array[array.length - 9];
-    |       ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | array[array.length - 0b1];
 "
 `;
 
-exports[`invalid(5): 'array[array.length - 9];' > Output 1`] = `
+exports[`invalid(5): 'array[array.length - 0b1];' > Error 1/1 1`] = `
 "
-  1 | array.at(-9);
+> 1 | array[array.length - 0b1];
+    |       ^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(5): 'array[array.length - 0b1];' > Output 1`] = `
+"
+  1 | array.at(- 0b1);
 "
 `;
 
@@ -791,23 +791,6 @@ exports[`invalid(5): 'const foo = []\\n_.last( new Array )' > Output 1`] = `
 "
   1 | const foo = []
   2 | ;(new Array).at(-1)
-"
-`;
-
-exports[`invalid(5): 'string.charAt((( string.length - 1 ))…' > Code 1`] = `
-"
-  1 | string.charAt((( string.length - 1 )));
-"
-`;
-
-exports[`invalid(5): 'string.charAt((( string.length - 1 ))…' > Error 1/1 1`] = `
-"
-> 1 | string.charAt((( string.length - 1 )));
-    |                  ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
-
---------------------------------------------------------------------------------
-Suggestion 1/1: Use \`.at(…)\`.
-  1 | string.at((( - 1 )));
 "
 `;
 
@@ -838,39 +821,39 @@ exports[`invalid(5): 'string.charAt(9)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(6): '(( array.slice(-1) ))[0];' > Code 1`] = `
+exports[`invalid(5): 'string.charAt(string.length - (( 1 ))…' > Code 1`] = `
 "
-  1 | (( array.slice(-1) ))[0];
-"
-`;
-
-exports[`invalid(6): '(( array.slice(-1) ))[0];' > Error 1/1 1`] = `
-"
-> 1 | (( array.slice(-1) ))[0];
-    |          ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+  1 | string.charAt(string.length - (( 1 )));
 "
 `;
 
-exports[`invalid(6): '(( array.slice(-1) ))[0];' > Output 1`] = `
+exports[`invalid(5): 'string.charAt(string.length - (( 1 ))…' > Error 1/1 1`] = `
 "
-  1 | (( array.at(-1) ));
-"
-`;
-
-exports[`invalid(6): '(( string )).charAt(string.length - 1…' > Code 1`] = `
-"
-  1 | (( string )).charAt(string.length - 1);
-"
-`;
-
-exports[`invalid(6): '(( string )).charAt(string.length - 1…' > Error 1/1 1`] = `
-"
-> 1 | (( string )).charAt(string.length - 1);
-    |                     ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+> 1 | string.charAt(string.length - (( 1 )));
+    |               ^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Use \`.at(…)\`.
-  1 | (( string )).at(- 1);
+  1 | string.at(- (( 1 )));
+"
+`;
+
+exports[`invalid(6): 'array.slice((( -1 )))[0];' > Code 1`] = `
+"
+  1 | array.slice((( -1 )))[0];
+"
+`;
+
+exports[`invalid(6): 'array.slice((( -1 )))[0];' > Error 1/1 1`] = `
+"
+> 1 | array.slice((( -1 )))[0];
+    |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(6): 'array.slice((( -1 )))[0];' > Output 1`] = `
+"
+  1 | array.at((( -1 )));
 "
 `;
 
@@ -891,22 +874,22 @@ Suggestion 1/1: Use \`.at(…)\`.
 "
 `;
 
-exports[`invalid(6): 'array[0][array[0].length - 1];' > Code 1`] = `
+exports[`invalid(6): 'array[array.length - 9];' > Code 1`] = `
 "
-  1 | array[0][array[0].length - 1];
-"
-`;
-
-exports[`invalid(6): 'array[0][array[0].length - 1];' > Error 1/1 1`] = `
-"
-> 1 | array[0][array[0].length - 1];
-    |          ^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | array[array.length - 9];
 "
 `;
 
-exports[`invalid(6): 'array[0][array[0].length - 1];' > Output 1`] = `
+exports[`invalid(6): 'array[array.length - 9];' > Error 1/1 1`] = `
 "
-  1 | array[0].at(-1);
+> 1 | array[array.length - 9];
+    |       ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(6): 'array[array.length - 9];' > Output 1`] = `
+"
+  1 | array.at(-9);
 "
 `;
 
@@ -929,6 +912,23 @@ exports[`invalid(6): 'const foo = []\\n_.last( (( new Array …' > Output 1`] = 
 "
   1 | const foo = []
   2 | ;(( new Array )).at(-1)
+"
+`;
+
+exports[`invalid(6): 'string.charAt((( string.length - 1 ))…' > Code 1`] = `
+"
+  1 | string.charAt((( string.length - 1 )));
+"
+`;
+
+exports[`invalid(6): 'string.charAt((( string.length - 1 ))…' > Error 1/1 1`] = `
+"
+> 1 | string.charAt((( string.length - 1 )));
+    |                  ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Use \`.at(…)\`.
+  1 | string.at((( - 1 )));
 "
 `;
 
@@ -959,58 +959,58 @@ exports[`invalid(6): 'string.charAt(5 + 9)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(7): '(( array )).slice(-1)[0];' > Code 1`] = `
+exports[`invalid(7): '(( array.slice(-1) ))[0];' > Code 1`] = `
 "
-  1 | (( array )).slice(-1)[0];
-"
-`;
-
-exports[`invalid(7): '(( array )).slice(-1)[0];' > Error 1/1 1`] = `
-"
-> 1 | (( array )).slice(-1)[0];
-    |             ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+  1 | (( array.slice(-1) ))[0];
 "
 `;
 
-exports[`invalid(7): '(( array )).slice(-1)[0];' > Output 1`] = `
+exports[`invalid(7): '(( array.slice(-1) ))[0];' > Error 1/1 1`] = `
 "
-  1 | (( array )).at(-1);
-"
-`;
-
-exports[`invalid(7): '(( string.charAt ))(string.length - 1…' > Code 1`] = `
-"
-  1 | (( string.charAt ))(string.length - 1);
+> 1 | (( array.slice(-1) ))[0];
+    |          ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(7): '(( string.charAt ))(string.length - 1…' > Error 1/1 1`] = `
+exports[`invalid(7): '(( array.slice(-1) ))[0];' > Output 1`] = `
 "
-> 1 | (( string.charAt ))(string.length - 1);
+  1 | (( array.at(-1) ));
+"
+`;
+
+exports[`invalid(7): '(( string )).charAt(string.length - 1…' > Code 1`] = `
+"
+  1 | (( string )).charAt(string.length - 1);
+"
+`;
+
+exports[`invalid(7): '(( string )).charAt(string.length - 1…' > Error 1/1 1`] = `
+"
+> 1 | (( string )).charAt(string.length - 1);
     |                     ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Use \`.at(…)\`.
-  1 | (( string.at ))(- 1);
+  1 | (( string )).at(- 1);
 "
 `;
 
-exports[`invalid(7): 'array[(( array.length )) - 1];' > Code 1`] = `
+exports[`invalid(7): 'array[0][array[0].length - 1];' > Code 1`] = `
 "
-  1 | array[(( array.length )) - 1];
-"
-`;
-
-exports[`invalid(7): 'array[(( array.length )) - 1];' > Error 1/1 1`] = `
-"
-> 1 | array[(( array.length )) - 1];
-    |       ^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | array[0][array[0].length - 1];
 "
 `;
 
-exports[`invalid(7): 'array[(( array.length )) - 1];' > Output 1`] = `
+exports[`invalid(7): 'array[0][array[0].length - 1];' > Error 1/1 1`] = `
 "
-  1 | array.at(-1);
+> 1 | array[0][array[0].length - 1];
+    |          ^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(7): 'array[0][array[0].length - 1];' > Output 1`] = `
+"
+  1 | array[0].at(-1);
 "
 `;
 
@@ -1060,39 +1060,39 @@ exports[`invalid(7): 'if (foo) _.last([bar])' > Output 1`] = `
 "
 `;
 
-exports[`invalid(8): '(( array.slice(-1)[0] ));' > Code 1`] = `
+exports[`invalid(8): '(( array )).slice(-1)[0];' > Code 1`] = `
 "
-  1 | (( array.slice(-1)[0] ));
-"
-`;
-
-exports[`invalid(8): '(( array.slice(-1)[0] ));' > Error 1/1 1`] = `
-"
-> 1 | (( array.slice(-1)[0] ));
-    |          ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+  1 | (( array )).slice(-1)[0];
 "
 `;
 
-exports[`invalid(8): '(( array.slice(-1)[0] ));' > Output 1`] = `
+exports[`invalid(8): '(( array )).slice(-1)[0];' > Error 1/1 1`] = `
 "
-  1 | (( array.at(-1) ));
-"
-`;
-
-exports[`invalid(8): '(( string.charAt(string.length - 1) )…' > Code 1`] = `
-"
-  1 | (( string.charAt(string.length - 1) ));
+> 1 | (( array )).slice(-1)[0];
+    |             ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(8): '(( string.charAt(string.length - 1) )…' > Error 1/1 1`] = `
+exports[`invalid(8): '(( array )).slice(-1)[0];' > Output 1`] = `
 "
-> 1 | (( string.charAt(string.length - 1) ));
-    |                  ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+  1 | (( array )).at(-1);
+"
+`;
+
+exports[`invalid(8): '(( string.charAt ))(string.length - 1…' > Code 1`] = `
+"
+  1 | (( string.charAt ))(string.length - 1);
+"
+`;
+
+exports[`invalid(8): '(( string.charAt ))(string.length - 1…' > Error 1/1 1`] = `
+"
+> 1 | (( string.charAt ))(string.length - 1);
+    |                     ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
 
 --------------------------------------------------------------------------------
 Suggestion 1/1: Use \`.at(…)\`.
-  1 | (( string.at(- 1) ));
+  1 | (( string.at ))(- 1);
 "
 `;
 
@@ -1142,22 +1142,22 @@ exports[`invalid(8): '_.last(getLast(utils.lastOne(array)))' > Output 1`] = `
 "
 `;
 
-exports[`invalid(8): 'array[array.length - (( 1 ))];' > Code 1`] = `
+exports[`invalid(8): 'array[(( array.length )) - 1];' > Code 1`] = `
 "
-  1 | array[array.length - (( 1 ))];
+  1 | array[(( array.length )) - 1];
 "
 `;
 
-exports[`invalid(8): 'array[array.length - (( 1 ))];' > Error 1/1 1`] = `
+exports[`invalid(8): 'array[(( array.length )) - 1];' > Error 1/1 1`] = `
 "
-> 1 | array[array.length - (( 1 ))];
+> 1 | array[(( array.length )) - 1];
     |       ^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(8): 'array[array.length - (( 1 ))];' > Output 1`] = `
+exports[`invalid(8): 'array[(( array.length )) - 1];' > Output 1`] = `
 "
-  1 | array.at(- (( 1 )));
+  1 | array.at(-1);
 "
 `;
 
@@ -1188,41 +1188,58 @@ exports[`invalid(8): 'string.charAt(unknown)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(9): '(( array.slice(-1) )).pop();' > Code 1`] = `
+exports[`invalid(9): '(( array.slice(-1)[0] ));' > Code 1`] = `
 "
-  1 | (( array.slice(-1) )).pop();
+  1 | (( array.slice(-1)[0] ));
 "
 `;
 
-exports[`invalid(9): '(( array.slice(-1) )).pop();' > Error 1/1 1`] = `
+exports[`invalid(9): '(( array.slice(-1)[0] ));' > Error 1/1 1`] = `
 "
-> 1 | (( array.slice(-1) )).pop();
+> 1 | (( array.slice(-1)[0] ));
     |          ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(9): '(( array.slice(-1) )).pop();' > Output 1`] = `
+exports[`invalid(9): '(( array.slice(-1)[0] ));' > Output 1`] = `
 "
   1 | (( array.at(-1) ));
 "
 `;
 
-exports[`invalid(9): 'array[(( array.length - 1 ))];' > Code 1`] = `
+exports[`invalid(9): '(( string.charAt(string.length - 1) )…' > Code 1`] = `
 "
-  1 | array[(( array.length - 1 ))];
-"
-`;
-
-exports[`invalid(9): 'array[(( array.length - 1 ))];' > Error 1/1 1`] = `
-"
-> 1 | array[(( array.length - 1 ))];
-    |          ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | (( string.charAt(string.length - 1) ));
 "
 `;
 
-exports[`invalid(9): 'array[(( array.length - 1 ))];' > Output 1`] = `
+exports[`invalid(9): '(( string.charAt(string.length - 1) )…' > Error 1/1 1`] = `
 "
-  1 | array.at((( -1 )));
+> 1 | (( string.charAt(string.length - 1) ));
+    |                  ^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Use \`.at(…)\`.
+  1 | (( string.at(- 1) ));
+"
+`;
+
+exports[`invalid(9): 'array[array.length - (( 1 ))];' > Code 1`] = `
+"
+  1 | array[array.length - (( 1 ))];
+"
+`;
+
+exports[`invalid(9): 'array[array.length - (( 1 ))];' > Error 1/1 1`] = `
+"
+> 1 | array[array.length - (( 1 ))];
+    |       ^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(9): 'array[array.length - (( 1 ))];' > Output 1`] = `
+"
+  1 | array.at(- (( 1 )));
 "
 `;
 
@@ -1266,41 +1283,58 @@ exports[`invalid(9): 'string.charAt(-1)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(10): '(( array ))[array.length - 1];' > Code 1`] = `
+exports[`invalid(10): '(( array.slice(-1) )).pop();' > Code 1`] = `
 "
-  1 | (( array ))[array.length - 1];
-"
-`;
-
-exports[`invalid(10): '(( array ))[array.length - 1];' > Error 1/1 1`] = `
-"
-> 1 | (( array ))[array.length - 1];
-    |             ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | (( array.slice(-1) )).pop();
 "
 `;
 
-exports[`invalid(10): '(( array ))[array.length - 1];' > Output 1`] = `
+exports[`invalid(10): '(( array.slice(-1) )).pop();' > Error 1/1 1`] = `
 "
-  1 | (( array )).at(-1);
-"
-`;
-
-exports[`invalid(10): '(( array.slice(-1).pop ))();' > Code 1`] = `
-"
-  1 | (( array.slice(-1).pop ))();
-"
-`;
-
-exports[`invalid(10): '(( array.slice(-1).pop ))();' > Error 1/1 1`] = `
-"
-> 1 | (( array.slice(-1).pop ))();
+> 1 | (( array.slice(-1) )).pop();
     |          ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(10): '(( array.slice(-1).pop ))();' > Output 1`] = `
+exports[`invalid(10): '(( array.slice(-1) )).pop();' > Output 1`] = `
 "
   1 | (( array.at(-1) ));
+"
+`;
+
+exports[`invalid(10): '(string as string).charAt((string as …' > Code 1`] = `
+"
+  1 | (string as string).charAt((string as string).length - 1);
+"
+`;
+
+exports[`invalid(10): '(string as string).charAt((string as …' > Error 1/1 1`] = `
+"
+> 1 | (string as string).charAt((string as string).length - 1);
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Use \`.at(…)\`.
+  1 | (string as string).at(- 1);
+"
+`;
+
+exports[`invalid(10): 'array[(( array.length - 1 ))];' > Code 1`] = `
+"
+  1 | array[(( array.length - 1 ))];
+"
+`;
+
+exports[`invalid(10): 'array[(( array.length - 1 ))];' > Error 1/1 1`] = `
+"
+> 1 | array[(( array.length - 1 ))];
+    |          ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(10): 'array[(( array.length - 1 ))];' > Output 1`] = `
+"
+  1 | array.at((( -1 )));
 "
 `;
 
@@ -1331,41 +1365,58 @@ exports[`invalid(10): 'string.charAt(1.5)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(11): '(( array.slice(-1).pop() ));' > Code 1`] = `
+exports[`invalid(11): '(( array ))[array.length - 1];' > Code 1`] = `
 "
-  1 | (( array.slice(-1).pop() ));
+  1 | (( array ))[array.length - 1];
 "
 `;
 
-exports[`invalid(11): '(( array.slice(-1).pop() ));' > Error 1/1 1`] = `
+exports[`invalid(11): '(( array ))[array.length - 1];' > Error 1/1 1`] = `
 "
-> 1 | (( array.slice(-1).pop() ));
+> 1 | (( array ))[array.length - 1];
+    |             ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(11): '(( array ))[array.length - 1];' > Output 1`] = `
+"
+  1 | (( array )).at(-1);
+"
+`;
+
+exports[`invalid(11): '(( array.slice(-1).pop ))();' > Code 1`] = `
+"
+  1 | (( array.slice(-1).pop ))();
+"
+`;
+
+exports[`invalid(11): '(( array.slice(-1).pop ))();' > Error 1/1 1`] = `
+"
+> 1 | (( array.slice(-1).pop ))();
     |          ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(11): '(( array.slice(-1).pop() ));' > Output 1`] = `
+exports[`invalid(11): '(( array.slice(-1).pop ))();' > Output 1`] = `
 "
   1 | (( array.at(-1) ));
 "
 `;
 
-exports[`invalid(11): '(( array[array.length - 1] ));' > Code 1`] = `
+exports[`invalid(11): '<string>string.charAt((<string>string…' > Code 1`] = `
 "
-  1 | (( array[array.length - 1] ));
-"
-`;
-
-exports[`invalid(11): '(( array[array.length - 1] ));' > Error 1/1 1`] = `
-"
-> 1 | (( array[array.length - 1] ));
-    |          ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | <string>string.charAt((<string>string).length - 1);
 "
 `;
 
-exports[`invalid(11): '(( array[array.length - 1] ));' > Output 1`] = `
+exports[`invalid(11): '<string>string.charAt((<string>string…' > Error 1/1 1`] = `
 "
-  1 | (( array.at(-1) ));
+> 1 | <string>string.charAt((<string>string).length - 1);
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Use \`.at(…)\`.
+  1 | <string>string.at(- 1);
 "
 `;
 
@@ -1396,41 +1447,58 @@ exports[`invalid(11): 'string.charAt(1n)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(12): 'array.slice(-1)[0].pop().shift().slic…' > Code 1`] = `
+exports[`invalid(12): '(( array.slice(-1).pop() ));' > Code 1`] = `
 "
-  1 | array.slice(-1)[0].pop().shift().slice(-1)
-"
-`;
-
-exports[`invalid(12): 'array.slice(-1)[0].pop().shift().slic…' > Error 1/1 1`] = `
-"
-> 1 | array.slice(-1)[0].pop().shift().slice(-1)
-    |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+  1 | (( array.slice(-1).pop() ));
 "
 `;
 
-exports[`invalid(12): 'array.slice(-1)[0].pop().shift().slic…' > Output 1`] = `
+exports[`invalid(12): '(( array.slice(-1).pop() ));' > Error 1/1 1`] = `
 "
-  1 | array.at(-1).pop().shift().slice(-1)
-"
-`;
-
-exports[`invalid(12): 'array[array.length - 1].pop().shift()…' > Code 1`] = `
-"
-  1 | array[array.length - 1].pop().shift()[0];
+> 1 | (( array.slice(-1).pop() ));
+    |          ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
 "
 `;
 
-exports[`invalid(12): 'array[array.length - 1].pop().shift()…' > Error 1/1 1`] = `
+exports[`invalid(12): '(( array.slice(-1).pop() ));' > Output 1`] = `
 "
-> 1 | array[array.length - 1].pop().shift()[0];
-    |       ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | (( array.at(-1) ));
 "
 `;
 
-exports[`invalid(12): 'array[array.length - 1].pop().shift()…' > Output 1`] = `
+exports[`invalid(12): '(( array[array.length - 1] ));' > Code 1`] = `
 "
-  1 | array.at(-1).pop().shift()[0];
+  1 | (( array[array.length - 1] ));
+"
+`;
+
+exports[`invalid(12): '(( array[array.length - 1] ));' > Error 1/1 1`] = `
+"
+> 1 | (( array[array.length - 1] ));
+    |          ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(12): '(( array[array.length - 1] ));' > Output 1`] = `
+"
+  1 | (( array.at(-1) ));
+"
+`;
+
+exports[`invalid(12): 'string!.charAt(string!.length - 1);' > Code 1`] = `
+"
+  1 | string!.charAt(string!.length - 1);
+"
+`;
+
+exports[`invalid(12): 'string!.charAt(string!.length - 1);' > Error 1/1 1`] = `
+"
+> 1 | string!.charAt(string!.length - 1);
+    |                ^^^^^^^^^^^^^^^^^^ Prefer \`String#at(…)\` over \`String#charAt(….length - index)\`.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Use \`.at(…)\`.
+  1 | string!.at(- 1);
 "
 `;
 
@@ -1461,22 +1529,41 @@ exports[`invalid(12): 'string.charAt(string.length - 1)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(13): 'a = array[array.length - 1]' > Code 1`] = `
+exports[`invalid(13): 'array.slice(-1)[0].pop().shift().slic…' > Code 1`] = `
 "
-  1 | a = array[array.length - 1]
-"
-`;
-
-exports[`invalid(13): 'a = array[array.length - 1]' > Error 1/1 1`] = `
-"
-> 1 | a = array[array.length - 1]
-    |           ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+  1 | array.slice(-1)[0].pop().shift().slice(-1)
 "
 `;
 
-exports[`invalid(13): 'a = array[array.length - 1]' > Output 1`] = `
+exports[`invalid(13): 'array.slice(-1)[0].pop().shift().slic…' > Error 1/1 1`] = `
 "
-  1 | a = array.at(-1)
+> 1 | array.slice(-1)[0].pop().shift().slice(-1)
+    |       ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(13): 'array.slice(-1)[0].pop().shift().slic…' > Output 1`] = `
+"
+  1 | array.at(-1).pop().shift().slice(-1)
+"
+`;
+
+exports[`invalid(13): 'array[array.length - 1].pop().shift()…' > Code 1`] = `
+"
+  1 | array[array.length - 1].pop().shift()[0];
+"
+`;
+
+exports[`invalid(13): 'array[array.length - 1].pop().shift()…' > Error 1/1 1`] = `
+"
+> 1 | array[array.length - 1].pop().shift()[0];
+    |       ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(13): 'array[array.length - 1].pop().shift()…' > Output 1`] = `
+"
+  1 | array.at(-1).pop().shift()[0];
 "
 `;
 
@@ -1507,110 +1594,357 @@ exports[`invalid(13): 'foo.charAt(bar.length - 1)' > Options 1`] = `
 "
 `;
 
-exports[`invalid(14): 'const a = array[array.length - 1]' > Code 1`] = `
+exports[`invalid(14): '(array as Foo[]).slice(-1)[0]' > Code 1`] = `
+"
+  1 | (array as Foo[]).slice(-1)[0]
+"
+`;
+
+exports[`invalid(14): '(array as Foo[]).slice(-1)[0]' > Error 1/1 1`] = `
+"
+> 1 | (array as Foo[]).slice(-1)[0]
+    |                  ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(14): '(array as Foo[]).slice(-1)[0]' > Output 1`] = `
+"
+  1 | (array as Foo[]).at(-1)
+"
+`;
+
+exports[`invalid(14): 'a = array[array.length - 1]' > Code 1`] = `
+"
+  1 | a = array[array.length - 1]
+"
+`;
+
+exports[`invalid(14): 'a = array[array.length - 1]' > Error 1/1 1`] = `
+"
+> 1 | a = array[array.length - 1]
+    |           ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(14): 'a = array[array.length - 1]' > Output 1`] = `
+"
+  1 | a = array.at(-1)
+"
+`;
+
+exports[`invalid(15): '(array as Foo[]).slice(-1).pop()' > Code 1`] = `
+"
+  1 | (array as Foo[]).slice(-1).pop()
+"
+`;
+
+exports[`invalid(15): '(array as Foo[]).slice(-1).pop()' > Error 1/1 1`] = `
+"
+> 1 | (array as Foo[]).slice(-1).pop()
+    |                  ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(15): '(array as Foo[]).slice(-1).pop()' > Output 1`] = `
+"
+  1 | (array as Foo[]).at(-1)
+"
+`;
+
+exports[`invalid(15): 'const a = array[array.length - 1]' > Code 1`] = `
 "
   1 | const a = array[array.length - 1]
 "
 `;
 
-exports[`invalid(14): 'const a = array[array.length - 1]' > Error 1/1 1`] = `
+exports[`invalid(15): 'const a = array[array.length - 1]' > Error 1/1 1`] = `
 "
 > 1 | const a = array[array.length - 1]
     |                 ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(14): 'const a = array[array.length - 1]' > Output 1`] = `
+exports[`invalid(15): 'const a = array[array.length - 1]' > Output 1`] = `
 "
   1 | const a = array.at(-1)
 "
 `;
 
-exports[`invalid(15): 'const {a = array[array.length - 1]} =…' > Code 1`] = `
+exports[`invalid(16): '<Foo[]>array.slice(-1)[0]' > Code 1`] = `
+"
+  1 | <Foo[]>array.slice(-1)[0]
+"
+`;
+
+exports[`invalid(16): '<Foo[]>array.slice(-1)[0]' > Error 1/1 1`] = `
+"
+> 1 | <Foo[]>array.slice(-1)[0]
+    |              ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(16): '<Foo[]>array.slice(-1)[0]' > Output 1`] = `
+"
+  1 | <Foo[]>array.at(-1)
+"
+`;
+
+exports[`invalid(16): 'const {a = array[array.length - 1]} =…' > Code 1`] = `
 "
   1 | const {a = array[array.length - 1]} = {}
 "
 `;
 
-exports[`invalid(15): 'const {a = array[array.length - 1]} =…' > Error 1/1 1`] = `
+exports[`invalid(16): 'const {a = array[array.length - 1]} =…' > Error 1/1 1`] = `
 "
 > 1 | const {a = array[array.length - 1]} = {}
     |                  ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(15): 'const {a = array[array.length - 1]} =…' > Output 1`] = `
+exports[`invalid(16): 'const {a = array[array.length - 1]} =…' > Output 1`] = `
 "
   1 | const {a = array.at(-1)} = {}
 "
 `;
 
-exports[`invalid(16): 'typeof array[array.length - 1]' > Code 1`] = `
+exports[`invalid(17): '<Foo[]>array.slice(-1).shift()' > Code 1`] = `
+"
+  1 | <Foo[]>array.slice(-1).shift()
+"
+`;
+
+exports[`invalid(17): '<Foo[]>array.slice(-1).shift()' > Error 1/1 1`] = `
+"
+> 1 | <Foo[]>array.slice(-1).shift()
+    |              ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(17): '<Foo[]>array.slice(-1).shift()' > Output 1`] = `
+"
+  1 | <Foo[]>array.at(-1)
+"
+`;
+
+exports[`invalid(17): 'typeof array[array.length - 1]' > Code 1`] = `
 "
   1 | typeof array[array.length - 1]
 "
 `;
 
-exports[`invalid(16): 'typeof array[array.length - 1]' > Error 1/1 1`] = `
+exports[`invalid(17): 'typeof array[array.length - 1]' > Error 1/1 1`] = `
 "
 > 1 | typeof array[array.length - 1]
     |              ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(16): 'typeof array[array.length - 1]' > Output 1`] = `
+exports[`invalid(17): 'typeof array[array.length - 1]' > Output 1`] = `
 "
   1 | typeof array.at(-1)
 "
 `;
 
-exports[`invalid(17): 'function foo() {return arguments[argu…' > Code 1`] = `
+exports[`invalid(18): 'array!.slice(-1)[0]' > Code 1`] = `
+"
+  1 | array!.slice(-1)[0]
+"
+`;
+
+exports[`invalid(18): 'array!.slice(-1)[0]' > Error 1/1 1`] = `
+"
+> 1 | array!.slice(-1)[0]
+    |        ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(18): 'array!.slice(-1)[0]' > Output 1`] = `
+"
+  1 | array!.at(-1)
+"
+`;
+
+exports[`invalid(18): 'function foo() {return arguments[argu…' > Code 1`] = `
 "
   1 | function foo() {return arguments[arguments.length - 1]}
 "
 `;
 
-exports[`invalid(17): 'function foo() {return arguments[argu…' > Error 1/1 1`] = `
+exports[`invalid(18): 'function foo() {return arguments[argu…' > Error 1/1 1`] = `
 "
 > 1 | function foo() {return arguments[arguments.length - 1]}
     |                                  ^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(18): 'class Foo {bar; baz() {return this.ba…' > Code 1`] = `
+exports[`invalid(19): 'array!.slice(-1).pop()' > Code 1`] = `
+"
+  1 | array!.slice(-1).pop()
+"
+`;
+
+exports[`invalid(19): 'array!.slice(-1).pop()' > Error 1/1 1`] = `
+"
+> 1 | array!.slice(-1).pop()
+    |        ^^^^^ Prefer \`.at(…)\` over the first element from \`.slice(…)\`.
+"
+`;
+
+exports[`invalid(19): 'array!.slice(-1).pop()' > Output 1`] = `
+"
+  1 | array!.at(-1)
+"
+`;
+
+exports[`invalid(19): 'class Foo {bar; baz() {return this.ba…' > Code 1`] = `
 "
   1 | class Foo {bar; baz() {return this.bar[this.bar.length - 1]}}
 "
 `;
 
-exports[`invalid(18): 'class Foo {bar; baz() {return this.ba…' > Error 1/1 1`] = `
+exports[`invalid(19): 'class Foo {bar; baz() {return this.ba…' > Error 1/1 1`] = `
 "
 > 1 | class Foo {bar; baz() {return this.bar[this.bar.length - 1]}}
     |                                        ^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(18): 'class Foo {bar; baz() {return this.ba…' > Output 1`] = `
+exports[`invalid(19): 'class Foo {bar; baz() {return this.ba…' > Output 1`] = `
 "
   1 | class Foo {bar; baz() {return this.bar.at(-1)}}
 "
 `;
 
-exports[`invalid(19): 'class Foo {#bar; baz() {return this.#…' > Code 1`] = `
+exports[`invalid(20): 'class Foo {#bar; baz() {return this.#…' > Code 1`] = `
 "
   1 | class Foo {#bar; baz() {return this.#bar[this.#bar.length - 1]}}
 "
 `;
 
-exports[`invalid(19): 'class Foo {#bar; baz() {return this.#…' > Error 1/1 1`] = `
+exports[`invalid(20): 'class Foo {#bar; baz() {return this.#…' > Error 1/1 1`] = `
 "
 > 1 | class Foo {#bar; baz() {return this.#bar[this.#bar.length - 1]}}
     |                                          ^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
 "
 `;
 
-exports[`invalid(19): 'class Foo {#bar; baz() {return this.#…' > Output 1`] = `
+exports[`invalid(20): 'class Foo {#bar; baz() {return this.#…' > Output 1`] = `
 "
   1 | class Foo {#bar; baz() {return this.#bar.at(-1)}}
+"
+`;
+
+exports[`invalid(21): '(array as Foo[])[array.length - 1]' > Code 1`] = `
+"
+  1 | (array as Foo[])[array.length - 1]
+"
+`;
+
+exports[`invalid(21): '(array as Foo[])[array.length - 1]' > Error 1/1 1`] = `
+"
+> 1 | (array as Foo[])[array.length - 1]
+    |                  ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(21): '(array as Foo[])[array.length - 1]' > Output 1`] = `
+"
+  1 | (array as Foo[]).at(-1)
+"
+`;
+
+exports[`invalid(22): '(array as Foo[])[(array as Foo[]).len…' > Code 1`] = `
+"
+  1 | (array as Foo[])[(array as Foo[]).length - 1]
+"
+`;
+
+exports[`invalid(22): '(array as Foo[])[(array as Foo[]).len…' > Error 1/1 1`] = `
+"
+> 1 | (array as Foo[])[(array as Foo[]).length - 1]
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(22): '(array as Foo[])[(array as Foo[]).len…' > Output 1`] = `
+"
+  1 | (array as Foo[]).at(-1)
+"
+`;
+
+exports[`invalid(23): '<Foo[]>array[array.length - 1]' > Code 1`] = `
+"
+  1 | <Foo[]>array[array.length - 1]
+"
+`;
+
+exports[`invalid(23): '<Foo[]>array[array.length - 1]' > Error 1/1 1`] = `
+"
+> 1 | <Foo[]>array[array.length - 1]
+    |              ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(23): '<Foo[]>array[array.length - 1]' > Output 1`] = `
+"
+  1 | <Foo[]>array.at(-1)
+"
+`;
+
+exports[`invalid(24): '<Foo[]>array[(<Foo[]>array).length - …' > Code 1`] = `
+"
+  1 | <Foo[]>array[(<Foo[]>array).length - 1]
+"
+`;
+
+exports[`invalid(24): '<Foo[]>array[(<Foo[]>array).length - …' > Error 1/1 1`] = `
+"
+> 1 | <Foo[]>array[(<Foo[]>array).length - 1]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(24): '<Foo[]>array[(<Foo[]>array).length - …' > Output 1`] = `
+"
+  1 | <Foo[]>array.at(-1)
+"
+`;
+
+exports[`invalid(25): 'array![array.length - 1]' > Code 1`] = `
+"
+  1 | array![array.length - 1]
+"
+`;
+
+exports[`invalid(25): 'array![array.length - 1]' > Error 1/1 1`] = `
+"
+> 1 | array![array.length - 1]
+    |        ^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(25): 'array![array.length - 1]' > Output 1`] = `
+"
+  1 | array!.at(-1)
+"
+`;
+
+exports[`invalid(26): 'array![array!.length - 1]' > Code 1`] = `
+"
+  1 | array![array!.length - 1]
+"
+`;
+
+exports[`invalid(26): 'array![array!.length - 1]' > Error 1/1 1`] = `
+"
+> 1 | array![array!.length - 1]
+    |        ^^^^^^^^^^^^^^^^^ Prefer \`.at(…)\` over \`[….length - index]\`.
+"
+`;
+
+exports[`invalid(26): 'array![array!.length - 1]' > Output 1`] = `
+"
+  1 | array!.at(-1)
 "
 `;

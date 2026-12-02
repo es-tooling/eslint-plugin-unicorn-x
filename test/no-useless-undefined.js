@@ -61,6 +61,7 @@ test({
 		'props.setState?.(undefined)',
 		'array.includes(undefined)',
 		'set.has(undefined)',
+		'set.delete(undefined)',
 
 		// `Function#bind()`
 		'foo.bind(bar, undefined)',
@@ -149,7 +150,7 @@ test({
 		},
 		{
 			code: 'foo(undefined, undefined);',
-			output: 'foo();',
+			output: 'foo(undefined);',
 			errors,
 		},
 		{
@@ -159,7 +160,7 @@ test({
 		},
 		{
 			code: 'foo(undefined, undefined,);',
-			output: 'foo();',
+			output: 'foo(undefined,);',
 			errors,
 		},
 		{
@@ -169,7 +170,7 @@ test({
 		},
 		{
 			code: 'foo(bar, undefined, undefined);',
-			output: 'foo(bar);',
+			output: 'foo(bar, undefined);',
 			errors,
 		},
 		{
@@ -189,43 +190,13 @@ test({
 		},
 		{
 			code: 'foo(bar, undefined, undefined,);',
-			output: 'foo(bar,);',
+			output: 'foo(bar, undefined,);',
 			errors,
 		},
 		{
 			code: 'foo(undefined, bar, undefined, undefined,);',
-			output: 'foo(undefined, bar,);',
+			output: 'foo(undefined, bar, undefined,);',
 			errors,
-		},
-		// Test report range
-		{
-			code: outdent`
-				foo(
-					undefined,
-					bar,
-					undefined,
-					undefined,
-					undefined,
-					undefined,
-				)
-			`,
-			output: outdent`
-				foo(
-					undefined,
-					bar,
-				)
-			`,
-			errors: [
-				{
-					messageId,
-					// The second `undefined`
-					line: 4,
-					column: 2,
-					// The last `undefined`
-					endLine: 7,
-					endColumn: 11,
-				},
-			],
 		},
 		{
 			code: 'const {foo = undefined} = {};',
@@ -303,71 +274,163 @@ test.typescript({
 				return undefined;
 			}
 		`,
-		'const foo = (): undefined => {return undefined;}',
 		'const foo = (): undefined => undefined;',
 		'const foo = (): string => undefined;',
-		'const foo = function (): undefined {return undefined}',
-		'export function foo(): undefined {return undefined}',
-		outdent`
-			const object = {
-				method(): undefined {
-					return undefined;
-				}
-			}
-		`,
-		outdent`
-			class A {
-				method(): undefined {
-					return undefined;
-				}
-			}
-		`,
-		outdent`
-			const A = class A {
-				method(): undefined {
-					return undefined
-				}
-			};
-		`,
-		outdent`
-			class A {
-				static method(): undefined {
-					return undefined
-				}
-			}
-		`,
-		outdent`
-			class A {
-				get method(): undefined {
-					return undefined;
-				}
-			}
-		`,
-		outdent`
-			class A {
-				static get method(): undefined {
-					return undefined;
-				}
-			}
-		`,
-		outdent`
-			class A {
-				#method(): undefined {
-					return undefined;
-				}
-			}
-		`,
-		outdent`
-			class A {
-				private method(): undefined {
-					return undefined;
-				}
-			}
-		`,
 		'createContext<T>(undefined);',
 		'React.createContext<T>(undefined);',
 	],
 	invalid: [
+		{
+			code: 'function shouldBeFlagged(): undefined {return undefined;}',
+			output: 'function shouldBeFlagged(): undefined {return;}',
+			errors,
+		},
+		{
+			code: 'const foo = function (): undefined {return undefined};',
+			output: 'const foo = function (): undefined {return};',
+			errors,
+		},
+		{
+			code: outdent`
+				class A {
+					method(): undefined {
+						return undefined;
+					}
+				}
+			`,
+			output: outdent`
+				class A {
+					method(): undefined {
+						return;
+					}
+				}
+			`,
+			errors,
+		},
+		{
+			code: 'export function foo(): undefined {return undefined}',
+			output: 'export function foo(): undefined {return}',
+			errors,
+		},
+		{
+			code: outdent`
+				const object = {
+					method(): undefined {
+						return undefined;
+					}
+				}
+			`,
+			output: outdent`
+				const object = {
+					method(): undefined {
+						return;
+					}
+				}
+			`,
+			errors,
+		},
+		{
+			code: outdent`
+				const A = class A {
+					method(): undefined {
+						return undefined
+					}
+				};
+			`,
+			output: outdent`
+				const A = class A {
+					method(): undefined {
+						return
+					}
+				};
+			`,
+			errors,
+		},
+		{
+			code: outdent`
+				class A {
+					static method(): undefined {
+						return undefined
+					}
+				}
+			`,
+			output: outdent`
+				class A {
+					static method(): undefined {
+						return
+					}
+				}
+			`,
+			errors,
+		},
+		{
+			code: outdent`
+				class A {
+					get method(): undefined {
+						return undefined;
+					}
+				}
+			`,
+			output: outdent`
+				class A {
+					get method(): undefined {
+						return;
+					}
+				}
+			`,
+			errors,
+		},
+		{
+			code: outdent`
+				class A {
+					static get method(): undefined {
+						return undefined;
+					}
+				}
+			`,
+			output: outdent`
+				class A {
+					static get method(): undefined {
+						return;
+					}
+				}
+			`,
+			errors,
+		},
+		{
+			code: outdent`
+				class A {
+					#method(): undefined {
+						return undefined;
+					}
+				}
+			`,
+			output: outdent`
+				class A {
+					#method(): undefined {
+						return;
+					}
+				}
+			`,
+			errors,
+		},
+		{
+			code: outdent`
+				class A {
+					private method(): undefined {
+						return undefined;
+					}
+				}
+			`,
+			output: outdent`
+				class A {
+					private method(): undefined {
+						return;
+					}
+				}
+			`,
+			errors,
+		},
 		{
 			code: outdent`
 				function foo():undefined {
@@ -450,6 +513,16 @@ test.snapshot({
 		'foo.bind?.(bar, undefined)',
 		'foo[bind](bar, undefined)',
 		'foo.notBind(bar, undefined)',
+		// https://github.com/webpack/webpack/blob/0f84d1e3bf69915dc060f23ced9dfa468a884a42/lib/wasm-sync/WasmFinalizeExportsPlugin.js#L49
+		outdent`
+			const referencedExports =
+				compilation.getDependencyReferencedExports(
+					/** @type {Dependency} */ (connection.dependency),
+					undefined
+				);
+		`,
+		'foo( ((a)), ((undefined)), ((undefined)), )',
+		'foo( ((undefined)), ((undefined)), )',
 	],
 });
 

@@ -171,7 +171,7 @@ const config = {
 		docs: {
 			description:
 				'Require non-empty specifier list in import and export statements.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

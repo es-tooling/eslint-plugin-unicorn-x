@@ -1,4 +1,5 @@
 import {replaceStringRaw} from './fix/index.js';
+import {isNewExpression} from './ast/index.js';
 
 const MESSAGE_ID_ERROR = 'text-encoding-identifier/error';
 const MESSAGE_ID_SUGGESTION = 'text-encoding-identifier/suggestion';
@@ -7,12 +8,13 @@ const messages = {
 	[MESSAGE_ID_SUGGESTION]: 'Replace `{{value}}` with `{{replacement}}`.',
 };
 
-const getReplacement = (encoding) => {
+const getReplacement = (encoding, withDash) => {
 	switch (encoding.toLowerCase()) {
 		// eslint-disable-next-line unicorn-x/text-encoding-identifier-case
 		case 'utf-8':
 		case 'utf8': {
-			return 'utf8';
+			// eslint-disable-next-line unicorn-x/text-encoding-identifier-case
+			return withDash ? 'utf-8' : 'utf8';
 		}
 
 		case 'ascii': {
@@ -35,38 +37,65 @@ const isFsReadFileEncoding = (node) =>
 	(node.parent.callee.property.name === 'readFile' ||
 		node.parent.callee.property.name === 'readFileSync');
 
-/** @param {import('eslint').Rule.RuleContext} context */
-const create = () => ({
-	Literal(node) {
+const isJsxElementAttributes = (node, {element, attributes}) =>
+	node.parent.type === 'JSXAttribute' &&
+	node.parent.value === node &&
+	node.parent.name.type === 'JSXIdentifier' &&
+	attributes.includes(node.parent.name.name.toLowerCase()) &&
+	node.parent.parent.type === 'JSXOpeningElement' &&
+	node.parent.parent.attributes.includes(node.parent) &&
+	node.parent.parent.name.type === 'JSXIdentifier' &&
+	node.parent.parent.name.name.toLowerCase() === element;
+
+const shouldEnforceDash = (node) =>
+	isJsxElementAttributes(node, {element: 'meta', attributes: ['charset']}) ||
+	isJsxElementAttributes(node, {
+		element: 'form',
+		attributes: ['acceptCharset', 'accept-charset'].map((attribute) =>
+			attribute.toLowerCase(),
+		),
+	}) ||
+	(isNewExpression(node.parent, {name: 'TextDecoder'}) &&
+		node.parent.arguments[0] === node);
+
+const getStringLiteralValue = (node) => {
+	if (node.type === 'Literal') {
 		if (typeof node.value !== 'string') {
 			return;
 		}
 
-		if (
-			// eslint-disable-next-line unicorn-x/text-encoding-identifier-case
-			node.value === 'utf-8' &&
-			node.parent.type === 'JSXAttribute' &&
-			node.parent.value === node &&
-			node.parent.name.type === 'JSXIdentifier' &&
-			node.parent.name.name.toLowerCase() === 'charset' &&
-			node.parent.parent.type === 'JSXOpeningElement' &&
-			node.parent.parent.attributes.includes(node.parent) &&
-			node.parent.parent.name.type === 'JSXIdentifier' &&
-			node.parent.parent.name.name.toLowerCase() === 'meta'
-		) {
+		return node.raw.slice(1, -1);
+	}
+
+	if (
+		node.type === 'TemplateLiteral' &&
+		node.parent.type !== 'TaggedTemplateExpression' &&
+		node.expressions.length === 0 &&
+		node.quasis.length === 1
+	) {
+		return node.quasis[0].value.raw;
+	}
+};
+
+/** @param {import('eslint').Rule.RuleContext} context */
+const create = (context) => {
+	const options = context.options[0];
+
+	context.on(['Literal', 'TemplateLiteral'], (node) => {
+		const value = getStringLiteralValue(node);
+		if (!value) {
 			return;
 		}
 
-		const {raw} = node;
-		const value = raw.slice(1, -1);
+		const withDash = options.withDash || shouldEnforceDash(node);
 
-		const replacement = getReplacement(value);
+		const replacement = getReplacement(value, withDash);
 		if (!replacement || replacement === value) {
 			return;
 		}
 
 		/** @param {import('eslint').Rule.RuleFixer} fixer */
-		const fix = (fixer) => replaceStringRaw(fixer, node, replacement);
+		const fix = (fixer) => replaceStringRaw(node, replacement, context, fixer);
 
 		const problem = {
 			node,
@@ -85,13 +114,27 @@ const create = () => ({
 		problem.suggest = [
 			{
 				messageId: MESSAGE_ID_SUGGESTION,
-				fix: (fixer) => replaceStringRaw(fixer, node, replacement),
+				fix: (fixer) => replaceStringRaw(node, replacement, context, fixer),
 			},
 		];
 
 		return problem;
+	});
+};
+
+const schema = [
+	{
+		type: 'object',
+		additionalProperties: false,
+		properties: {
+			withDash: {
+				type: 'boolean',
+				description:
+					'Whether to prefer identifiers with a dash, like `utf-8` instead of `utf8`.',
+			},
+		},
 	},
-});
+];
 
 /** @type {import('eslint').Rule.RuleModule} */
 const config = {
@@ -100,10 +143,16 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Enforce consistent case for text encoding identifiers.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,
+		schema,
+		defaultOptions: [
+			{
+				withDash: false,
+			},
+		],
 		messages,
 	},
 };

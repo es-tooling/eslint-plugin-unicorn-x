@@ -1,4 +1,4 @@
-import {isParenthesized, findVariable} from '@eslint-community/eslint-utils';
+import {findVariable} from '@eslint-community/eslint-utils';
 import {
 	extendFixRange,
 	removeMemberExpressionProperty,
@@ -6,6 +6,7 @@ import {
 	renameVariable,
 } from './fix/index.js';
 import {
+	isParenthesized,
 	isLeftHandSide,
 	singular,
 	getScopes,
@@ -43,22 +44,22 @@ const messages = {
 		'Replace `.filter(…)` with `.find(…) || …`.',
 };
 
-const isArrayFilterCall = (node) =>
+const isArrayFilterCall = (node, options) =>
 	isMethodCall(node, {
 		method: 'filter',
 		minimumArguments: 1,
 		maximumArguments: 2,
 		optionalCall: false,
-		optionalMember: false,
+		...options,
 	});
 
 // Need add `()` to the `AssignmentExpression`
 // - `ObjectExpression`: `[{foo}] = array.filter(bar)` fix to `{foo} = array.find(bar)`
 // - `ObjectPattern`: `[{foo = baz}] = array.filter(bar)`
-const assignmentNeedParenthesize = (node, sourceCode) => {
+const assignmentNeedParenthesize = (node, context) => {
 	const isAssign = node.type === 'AssignmentExpression';
 
-	if (!isAssign || isParenthesized(node, sourceCode)) {
+	if (!isAssign || isParenthesized(node, context)) {
 		return false;
 	}
 
@@ -103,7 +104,8 @@ const getDestructuringLeftAndRight = (node) => {
 	return {};
 };
 
-function* fixDestructuring(node, sourceCode, fixer) {
+function* fixDestructuring(node, context, fixer) {
+	const {sourceCode} = context;
 	const {left} = getDestructuringLeftAndRight(node);
 	const [element] = left.elements;
 
@@ -113,7 +115,7 @@ function* fixDestructuring(node, sourceCode, fixer) {
 	yield fixer.replaceText(left, leftText);
 
 	// `AssignmentExpression` always starts with `[` or `(`, so we don't need check ASI
-	if (assignmentNeedParenthesize(node, sourceCode)) {
+	if (assignmentNeedParenthesize(node, context)) {
 		yield fixer.insertTextBefore(node, '(');
 		yield fixer.insertTextAfter(node, ')');
 	}
@@ -123,14 +125,15 @@ const hasDefaultValue = (node) =>
 	getDestructuringLeftAndRight(node).left.elements[0].type ===
 	'AssignmentPattern';
 
-const fixDestructuringDefaultValue = (node, sourceCode, fixer, operator) => {
+const fixDestructuringDefaultValue = (node, context, fixer, operator) => {
+	const {sourceCode} = context;
 	const {left, right} = getDestructuringLeftAndRight(node);
 	const [element] = left.elements;
 	const defaultValue = element.right;
 	let defaultValueText = sourceCode.getText(defaultValue);
 
 	if (
-		isParenthesized(defaultValue, sourceCode) ||
+		isParenthesized(defaultValue, context) ||
 		hasLowerPrecedence(defaultValue, operator)
 	) {
 		defaultValueText = `(${defaultValueText})`;
@@ -139,7 +142,8 @@ const fixDestructuringDefaultValue = (node, sourceCode, fixer, operator) => {
 	return fixer.insertTextAfter(right, ` ${operator} ${defaultValueText}`);
 };
 
-const fixDestructuringAndReplaceFilter = (sourceCode, node) => {
+const fixDestructuringAndReplaceFilter = (context, node) => {
+	const {sourceCode} = context;
 	const {property} = getDestructuringLeftAndRight(node).right.callee;
 
 	let suggest;
@@ -153,14 +157,14 @@ const fixDestructuringAndReplaceFilter = (sourceCode, node) => {
 			messageId,
 			*fix(fixer) {
 				yield fixer.replaceText(property, 'find');
-				yield fixDestructuringDefaultValue(node, sourceCode, fixer, operator);
-				yield* fixDestructuring(node, sourceCode, fixer);
+				yield fixDestructuringDefaultValue(node, context, fixer, operator);
+				yield* fixDestructuring(node, context, fixer);
 			},
 		}));
 	} else {
 		fix = function* (fixer) {
 			yield fixer.replaceText(property, 'find');
-			yield* fixDestructuring(node, sourceCode, fixer);
+			yield* fixDestructuring(node, context, fixer);
 		};
 	}
 
@@ -190,12 +194,11 @@ const isDestructuringFirstElement = (node) => {
 /** @param {import('eslint').Rule.RuleContext} context */
 const create = (context) => {
 	const {sourceCode} = context;
-	const {checkFromLast} = {
-		checkFromLast: true,
-		...context.options[0],
-	};
+	const {checkFromLast} = context.options[0];
 
 	// Zero index access
+	// `array.filter()[0]`
+	// `array?.filter()[0]`
 	context.on('MemberExpression', (node) => {
 		if (
 			!(
@@ -214,12 +217,13 @@ const create = (context) => {
 			messageId: ERROR_ZERO_INDEX,
 			fix: (fixer) => [
 				fixer.replaceText(node.object.callee.property, 'find'),
-				removeMemberExpressionProperty(fixer, node, sourceCode),
+				removeMemberExpressionProperty(fixer, node, context),
 			],
 		};
 	});
 
 	// `array.filter().shift()`
+	// `array?.filter().shift()`
 	context.on('CallExpression', (node) => {
 		if (
 			!(
@@ -239,7 +243,7 @@ const create = (context) => {
 			messageId: ERROR_SHIFT,
 			fix: (fixer) => [
 				fixer.replaceText(node.callee.object.callee.property, 'find'),
-				...removeMethodCall(fixer, node, sourceCode),
+				...removeMethodCall(fixer, node, context),
 			],
 		};
 	});
@@ -252,7 +256,7 @@ const create = (context) => {
 				node.id.elements.length === 1 &&
 				node.id.elements[0] &&
 				node.id.elements[0].type !== 'RestElement' &&
-				isArrayFilterCall(node.init)
+				isArrayFilterCall(node.init, {optionalMember: false})
 			)
 		) {
 			return;
@@ -261,7 +265,7 @@ const create = (context) => {
 		return {
 			node: node.init.callee.property,
 			messageId: ERROR_DESTRUCTURING_DECLARATION,
-			...fixDestructuringAndReplaceFilter(sourceCode, node),
+			...fixDestructuringAndReplaceFilter(context, node),
 		};
 	});
 
@@ -273,7 +277,7 @@ const create = (context) => {
 				node.left.elements.length === 1 &&
 				node.left.elements[0] &&
 				node.left.elements[0].type !== 'RestElement' &&
-				isArrayFilterCall(node.right)
+				isArrayFilterCall(node.right, {optionalMember: false})
 			)
 		) {
 			return;
@@ -282,7 +286,7 @@ const create = (context) => {
 		return {
 			node: node.right.callee.property,
 			messageId: ERROR_DESTRUCTURING_ASSIGNMENT,
-			...fixDestructuringAndReplaceFilter(sourceCode, node),
+			...fixDestructuringAndReplaceFilter(context, node),
 		};
 	});
 
@@ -291,7 +295,7 @@ const create = (context) => {
 		if (
 			!(
 				node.id.type === 'Identifier' &&
-				isArrayFilterCall(node.init) &&
+				isArrayFilterCall(node.init, {optionalMember: false}) &&
 				node.parent.type === 'VariableDeclaration' &&
 				node.parent.declarations.includes(node) &&
 				// Exclude `export const foo = [];`
@@ -343,18 +347,18 @@ const create = (context) => {
 						singularName,
 						getScopes(scope),
 					);
-					yield* renameVariable(variable, singularizedName, fixer);
+					yield* renameVariable(variable, singularizedName, context, fixer);
 
 					// Prevent possible variable conflicts
 					yield* extendFixRange(fixer, sourceCode.getRange(sourceCode.ast));
 				}
 
 				for (const node of zeroIndexNodes) {
-					yield removeMemberExpressionProperty(fixer, node, sourceCode);
+					yield removeMemberExpressionProperty(fixer, node, context);
 				}
 
 				for (const node of destructuringNodes) {
-					yield* fixDestructuring(node, sourceCode, fixer);
+					yield* fixDestructuring(node, context, fixer);
 				}
 			};
 		}
@@ -363,6 +367,7 @@ const create = (context) => {
 	});
 
 	// `array.filter().at(0)`
+	// `array?.filter().at(0)`
 	context.on('CallExpression', (node) => {
 		if (
 			!(
@@ -385,7 +390,7 @@ const create = (context) => {
 			messageId: ERROR_AT_ZERO,
 			fix: (fixer) => [
 				fixer.replaceText(node.callee.object.callee.property, 'find'),
-				...removeMethodCall(fixer, node, sourceCode),
+				...removeMethodCall(fixer, node, context),
 			],
 		};
 	});
@@ -395,6 +400,7 @@ const create = (context) => {
 	}
 
 	// `array.filter().pop()`
+	// `array?.filter().pop()`
 	context.on('CallExpression', (node) => {
 		if (
 			!(
@@ -414,12 +420,13 @@ const create = (context) => {
 			messageId: ERROR_POP,
 			fix: (fixer) => [
 				fixer.replaceText(node.callee.object.callee.property, 'findLast'),
-				...removeMethodCall(fixer, node, sourceCode),
+				...removeMethodCall(fixer, node, context),
 			],
 		};
 	});
 
 	// `array.filter().at(-1)`
+	// `array?.filter().at(-1)`
 	context.on('CallExpression', (node) => {
 		if (
 			!(
@@ -445,7 +452,7 @@ const create = (context) => {
 			messageId: ERROR_AT_MINUS_ONE,
 			fix: (fixer) => [
 				fixer.replaceText(node.callee.object.callee.property, 'findLast'),
-				...removeMethodCall(fixer, node, sourceCode),
+				...removeMethodCall(fixer, node, context),
 			],
 		};
 	});
@@ -458,6 +465,8 @@ const schema = [
 		properties: {
 			checkFromLast: {
 				type: 'boolean',
+				description:
+					'Whether to also check for patterns that can be replaced with `findLast()`.',
 			},
 		},
 	},
@@ -471,7 +480,7 @@ const config = {
 		docs: {
 			description:
 				'Prefer `.find(…)` and `.findLast(…)` over the first or last element from `.filter(…)`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		hasSuggestions: true,

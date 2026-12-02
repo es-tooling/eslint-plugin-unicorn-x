@@ -33,6 +33,29 @@ Suggestion 1/1: Insert \`await\`.
 "
 `;
 
+exports[`invalid(0): 'const runAsync = async () => {};\\ncon…' > Code 1`] = `
+"
+  1 | const runAsync = async () => {};
+  2 | const value = true;
+  3 | await Promise.all([runAsync() && value]);
+"
+`;
+
+exports[`invalid(0): 'const runAsync = async () => {};\\ncon…' > Error 1/1 1`] = `
+"
+  1 | const runAsync = async () => {};
+  2 | const value = true;
+> 3 | await Promise.all([runAsync() && value]);
+    |                    ^^^^^^^^^^ Prefer top-level await over an async function \`runAsync\` call.
+
+--------------------------------------------------------------------------------
+Suggestion 1/1: Insert \`await\`.
+  1 | const runAsync = async () => {};
+  2 | const value = true;
+  3 | await Promise.all([await runAsync() && value]);
+"
+`;
+
 exports[`invalid(0): 'foo.then(bar)' > Code 1`] = `
 "
   1 | foo.then(bar)

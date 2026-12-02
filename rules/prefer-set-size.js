@@ -1,6 +1,10 @@
 import {findVariable} from '@eslint-community/eslint-utils';
 import {fixSpaceAroundKeyword} from './fix/index.js';
-import {isNewExpression, isMemberExpression} from './ast/index.js';
+import {
+	isNewExpression,
+	isMemberExpression,
+	isMethodCall,
+} from './ast/index.js';
 
 const MESSAGE_ID = 'prefer-set-size';
 const messages = {
@@ -38,13 +42,36 @@ function isSet(node, scope) {
 	);
 }
 
-// `[...set].length` -> `set.size`
-function fix(sourceCode, lengthAccessNodes) {
-	const {object: arrayExpression, property} = lengthAccessNodes;
-	const set = arrayExpression.elements[0].argument;
+function getSetNode(memberExpressionObject) {
+	// `[...set].length`
+	if (
+		memberExpressionObject.type === 'ArrayExpression' &&
+		memberExpressionObject.elements.length === 1 &&
+		memberExpressionObject.elements[0]?.type === 'SpreadElement'
+	) {
+		return memberExpressionObject.elements[0].argument;
+	}
+
+	// `Array.from(set).length`
+	if (
+		isMethodCall(memberExpressionObject, {
+			object: 'Array',
+			method: 'from',
+			argumentsLength: 1,
+			optionalCall: false,
+			optionalMember: false,
+		})
+	) {
+		return memberExpressionObject.arguments[0];
+	}
+}
+
+function createFix(context, lengthAccessNode, set) {
+	const {sourceCode} = context;
+	const {object: array, property} = lengthAccessNode;
 
 	if (
-		sourceCode.getCommentsInside(arrayExpression).length >
+		sourceCode.getCommentsInside(array).length >
 		sourceCode.getCommentsInside(set).length
 	) {
 		return;
@@ -53,8 +80,11 @@ function fix(sourceCode, lengthAccessNodes) {
 	/** @param {import('eslint').Rule.RuleFixer} fixer */
 	return function* (fixer) {
 		yield fixer.replaceText(property, 'size');
-		yield fixer.replaceText(arrayExpression, sourceCode.getText(set));
-		yield* fixSpaceAroundKeyword(fixer, lengthAccessNodes, sourceCode);
+		yield fixer.replaceText(array, sourceCode.getText(set));
+
+		if (array.type === 'ArrayExpression') {
+			yield* fixSpaceAroundKeyword(fixer, lengthAccessNode, context);
+		}
 	};
 }
 
@@ -62,33 +92,28 @@ function fix(sourceCode, lengthAccessNodes) {
 const create = (context) => {
 	const {sourceCode} = context;
 
-	return {
-		MemberExpression(node) {
-			if (
-				!isMemberExpression(node, {
-					properties: 'length',
-					optional: false,
-					computed: undefined,
-				}) ||
-				node.object.type !== 'ArrayExpression' ||
-				node.object.elements.length !== 1 ||
-				node.object.elements[0]?.type !== 'SpreadElement'
-			) {
-				return;
-			}
+	context.on('MemberExpression', (node) => {
+		if (
+			!isMemberExpression(node, {
+				properties: 'length',
+				optional: false,
+				computed: undefined,
+			})
+		) {
+			return;
+		}
 
-			const maybeSet = node.object.elements[0].argument;
-			if (!isSet(maybeSet, sourceCode.getScope(maybeSet))) {
-				return;
-			}
+		const set = getSetNode(node.object);
+		if (!set || !isSet(set, sourceCode.getScope(set))) {
+			return;
+		}
 
-			return {
-				node: node.property,
-				messageId: MESSAGE_ID,
-				fix: fix(sourceCode, node),
-			};
-		},
-	};
+		return {
+			node: node.property,
+			messageId: MESSAGE_ID,
+			fix: createFix(context, node, set),
+		};
+	});
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
@@ -98,7 +123,7 @@ const config = {
 		type: 'suggestion',
 		docs: {
 			description: 'Prefer using `Set#size` instead of `Array#length`.',
-			recommended: true,
+			recommended: 'unopinionated',
 		},
 		fixable: 'code',
 		messages,

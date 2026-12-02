@@ -1,6 +1,8 @@
-# Enforce proper case for numeric literals
+# number-literal-case
 
-💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config).
+📝 Enforce proper case for numeric literals.
+
+💼 This rule is enabled in the following [configs](https://github.com/es-tooling/eslint-plugin-unicorn-x#recommended-config): ✅ `recommended`, ☑️ `unopinionated`.
 
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
@@ -13,19 +15,29 @@ Differentiating the casing of the identifier and value clearly separates them an
 - Uppercase or lowercase hexadecimal value for [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) and [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#BigInt_type).
 - Lowercase `e` for exponential notation.
 
-## Fail
+## Examples
 
 [Hexadecimal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#Hexadecimal)
 
 ```js
 // ❌
 const foo = 0XFF;
+
+// ❌
 const foo = 0xff;
+
+// ❌
 const foo = 0Xff;
-const foo = 0Xffn;
 
 // ✅
 const foo = 0xFF;
+```
+
+```js
+// ❌
+const foo = 0Xffn;
+
+// ✅
 const foo = 0xFFn;
 ```
 
@@ -34,10 +46,16 @@ const foo = 0xFFn;
 ```js
 // ❌
 const foo = 0B10;
-const foo = 0B10n;
 
 // ✅
 const foo = 0b10;
+```
+
+```js
+// ❌
+const foo = 0B10n;
+
+// ✅
 const foo = 0b10n;
 ```
 
@@ -46,10 +64,16 @@ const foo = 0b10n;
 ```js
 // ❌
 const foo = 0O76;
-const foo = 0O76n;
 
 // ✅
 const foo = 0o76;
+```
+
+```js
+// ❌
+const foo = 0O76n;
+
+// ✅
 const foo = 0o76n;
 ```
 
@@ -58,12 +82,24 @@ const foo = 0o76n;
 ```js
 // ❌
 const foo = 2E-5;
-const foo = 2E+5;
-const foo = 2E5;
 
 // ✅
 const foo = 2e-5;
+```
+
+```js
+// ❌
+const foo = 2E+5;
+
+// ✅
 const foo = 2e+5;
+```
+
+```js
+// ❌
+const foo = 2E5;
+
+// ✅
 const foo = 2e5;
 ```
 

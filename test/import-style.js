@@ -117,6 +117,11 @@ test({
 		"export {x} from 'named'",
 		"export {x as y} from 'named'",
 
+		// `export` without `from` should not crash
+		'const foo = 1; export {foo}',
+		'export const foo = 1;',
+		'export function foo() {}',
+
 		{
 			code: "import {inspect} from 'util'",
 			options: [],
@@ -711,22 +716,45 @@ test({
 	].map((test) => addDefaultOptions(test)),
 });
 
-test.babel({
-	valid: ['const {...rest2} = require("named")'],
+test.typescript({
+	valid: [
+		{
+			code: "import type chalk from 'chalk'",
+			options: [],
+		},
+		{
+			code: "import type {x} from 'named'",
+			options: [options],
+		},
+	],
 	invalid: [
 		{
-			code: 'const {...rest2} = require("unassigned")',
-			errors: [unassignedError],
+			code: "import {type ChalkInstance} from 'chalk'",
+			options: [],
+			errors: [
+				{
+					messageId: 'importStyle',
+					data: {
+						allowedStyles: 'default',
+						moduleName: 'chalk',
+					},
+				},
+			],
 		},
 		{
-			code: 'const {...rest2} = require("default")',
-			errors: [defaultError],
+			code: "import type {ChalkInstance} from 'chalk'",
+			options: [],
+			errors: [
+				{
+					messageId: 'importStyle',
+					data: {
+						allowedStyles: 'default',
+						moduleName: 'chalk',
+					},
+				},
+			],
 		},
-		{
-			code: 'const {...rest2} = require("namespace")',
-			errors: [namespaceError],
-		},
-	].map((test) => addDefaultOptions(test)),
+	],
 });
 
 test.snapshot({
